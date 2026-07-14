@@ -1,0 +1,6 @@
+# source images — already embedded in index.html as data URIs
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.ico
