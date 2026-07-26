@@ -11,3 +11,4 @@
 .vercel
 !photos/
 !photos/*.jpg
+!banner-warm.jpg
