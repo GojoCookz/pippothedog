@@ -7,3 +7,7 @@
 
 # share card must ship
 !og.jpg
+
+.vercel
+!photos/
+!photos/*.jpg
