@@ -1268,6 +1268,150 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
   .credit-box b{font-size:.88rem}
   .credit-box p{font-size:.79rem}
 }
+
+/* =====================================================================
+   LAYOUT SYSTEM — one container, one alignment.
+   Fixes: text blocks were pinned left at ~550px while cards centred at
+   1180px, so nothing lined up on wide screens.
+   ===================================================================== */
+#cause, #roster{
+  padding-inline:clamp(1.25rem, 5vw, 3rem);
+  max-width:none;margin-inline:0;
+}
+/* every direct child shares the exact same box */
+#cause > *, #roster > *{
+  width:100%;max-width:1200px;
+  margin-inline:auto;
+}
+/* kill the old per-element overrides that caused the split */
+#cause > .cause-hed, #cause > .mfm-quote, #cause > .lede,
+#cause > .why-us, #cause > .beats, #cause > .odds, #cause > .eyebrow,
+#roster .cause-hed, .roster-lede, .credit-box, #roster .cause-cta{
+  max-width:1200px;margin-inline:auto;
+}
+/* measure now lives on the TEXT, not the block, so edges stay aligned */
+#cause .lede p{max-width:60ch}
+#cause .why-us{max-width:1200px}
+#cause .why-us{font-size:clamp(1rem,1.6vw,1.22rem)}
+#roster .cause-hed{text-align:left;max-width:22ch}
+.roster-lede{max-width:64ch;margin-inline:0}
+.credit-box{margin-inline:0}
+#roster .cause-cta{justify-content:flex-start}
+
+/* ---------- cause hero: photo + copy ---------- */
+.cause-top{
+  display:grid;grid-template-columns:1.02fr .98fr;
+  gap:clamp(2rem,4vw,4rem);align-items:center;
+  margin-bottom:clamp(3rem,5vw,4.5rem);
+}
+.cause-top-copy > *{max-width:46ch}
+.cause-top-copy .cause-hed{max-width:14ch;margin-bottom:1.8rem}
+.cause-top-copy .mfm-quote{margin-bottom:1.8rem;padding-left:1.5rem}
+.cause-top-copy .mfm-quote p{max-width:22ch}
+.cause-top-copy .lede{margin-bottom:0}
+
+.cause-photo{
+  position:relative;margin:0;border-radius:22px;overflow:hidden;
+  border:1px solid rgba(240,185,95,.28);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,1), var(--inset);
+}
+.cause-photo img{
+  width:100%;height:100%;display:block;object-fit:cover;
+  aspect-ratio:4/3;
+}
+.cause-photo figcaption{
+  position:absolute;left:0;right:0;bottom:0;
+  padding:2.6rem 1.3rem 1.1rem;
+  background:linear-gradient(to top, rgba(8,6,4,.94) 22%, rgba(8,6,4,.7) 55%, transparent);
+  font-size:.82rem;line-height:1.55;color:#c8c1b6;
+}
+.cause-photo figcaption b{color:var(--warm-hi);font-weight:800}
+.cause-photo figcaption a{
+  display:inline-block;margin-top:.3rem;color:var(--warm);
+  font-weight:700;font-size:.74rem;text-decoration:none;
+}
+.cause-photo figcaption a:hover{color:var(--warm-hi)}
+
+/* ---------- odds ---------- */
+.odds{
+  display:grid;grid-template-columns:auto 1fr;gap:clamp(1.6rem,3vw,3rem);
+  align-items:center;margin-bottom:clamp(3rem,5vw,4.5rem);
+}
+.odds-copy p{max-width:52ch}
+
+/* ---------- beats: photo cards, not a text list ---------- */
+.beats{
+  list-style:none;display:grid;
+  grid-template-columns:repeat(3,1fr);gap:1.2rem;
+  margin-bottom:clamp(2.5rem,4vw,3.6rem);padding:0;
+}
+.beats li{
+  display:flex;flex-direction:column;gap:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+  border:1px solid rgba(240,185,95,.18);border-radius:20px;overflow:hidden;
+  box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.95);
+  padding:0;border-top:1px solid rgba(240,185,95,.18);
+}
+.beats li:last-child{border-bottom:1px solid rgba(240,185,95,.18)}
+.beat-photo{margin:0;overflow:hidden;border-bottom:1px solid rgba(240,185,95,.16)}
+.beat-photo img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover}
+.beat-copy{padding:1.25rem 1.35rem 1.5rem}
+.beats .n{
+  display:block;font-size:.68rem;font-weight:800;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--warm);margin-bottom:.5rem;padding:0;
+}
+.beats h3{font-size:1.16rem;font-weight:800;letter-spacing:-.028em;color:#fff;margin-bottom:.4rem}
+.beats p{font-size:.9rem;line-height:1.62;color:var(--cream-dim);max-width:none}
+.beats em{font-style:normal;color:var(--warm-hi);font-weight:600}
+
+/* ---------- roster grid: never squeeze ---------- */
+@media(min-width:1024px){
+  .roster{grid-template-columns:repeat(4,1fr);max-width:1200px}
+}
+@media(min-width:1600px){
+  #cause > *, #roster > *{max-width:1320px}
+  .roster{max-width:1320px}
+}
+
+/* ---------- stacking ---------- */
+@media(max-width:960px){
+  .cause-top{grid-template-columns:1fr;gap:2.2rem}
+  .cause-top-copy > *{max-width:none}
+  .cause-top-copy .cause-hed{max-width:none}
+  .cause-top-copy .mfm-quote p{max-width:none}
+  .beats{grid-template-columns:1fr;gap:1rem}
+  .beat-photo img{aspect-ratio:21/9}
+}
+@media(max-width:860px){
+  .odds{grid-template-columns:1fr;gap:1.6rem}
+}
+@media(max-width:640px){
+  #cause, #roster{padding-inline:1.15rem}
+  .cause-photo{border-radius:16px}
+  .cause-photo figcaption{font-size:.76rem;padding:2.2rem 1rem .9rem}
+  .beat-photo img{aspect-ratio:16/9}
+  .beat-copy{padding:1.05rem 1.1rem 1.25rem}
+  .roster{padding-inline:1.15rem}
+}
+
+/* single source of truth for content width — no more drift */
+#cause, #roster{ --measure:1200px; }
+@media(min-width:1600px){ #cause, #roster{ --measure:1360px; } }
+#cause > *, #roster > *,
+#cause > .cause-hed, #cause > .mfm-quote, #cause > .lede,
+#cause > .why-us, #cause > .beats, #cause > .odds, #cause > .eyebrow,
+#roster .cause-hed, .roster-lede, .credit-box, #roster .cause-cta, .roster{
+  max-width:var(--measure);
+}
+.roster-lede, .credit-box, #roster .cause-hed{margin-inline:0}
+
+/* keep faces in frame when the slot crops vertically */
+.beat-photo img{object-position:center 22%}
+.dog-photo img{object-position:center 26%}
+.cause-photo img{object-position:center 28%}
+/* memorial cards carry baked-in SDF text, show more of the plate */
+.dog.memorial .dog-photo img{object-position:center 42%}
+.beats li:last-child .beat-photo img{object-position:center 45%}
 </style>
 </head>
 <body>
@@ -1350,20 +1494,27 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
 
 <!-- cause -->
 <section id="cause" class="reveal">
-  <span class="eyebrow">The Cause</span>
-  <h2 class="cause-hed">They said he was <em>too much.</em></h2>
 
-  <blockquote class="mfm-quote">
-    <p><span class="dim">&#8220;Others say they&#8217;re &#8216;too much.&#8217;</span><br>We say they&#8217;re <span class="hit">MEANT FOR MORE.&#8221;</span></p>
-    <cite>National Disaster Search Dog Foundation &middot; <a href="https://www.searchdogfoundation.org/" target="_blank" rel="noopener">searchdogfoundation.org</a></cite>
-  </blockquote>
+  <div class="cause-top">
+    <div class="cause-top-copy">
+      <span class="eyebrow">The Cause</span>
+      <h2 class="cause-hed">They said he was <em>too much.</em></h2>
+      <blockquote class="mfm-quote">
+        <p><span class="dim">&#8220;Others say they&#8217;re &#8216;too much.&#8217;</span><br>We say they&#8217;re <span class="hit">MEANT FOR MORE.&#8221;</span></p>
+        <cite>National Disaster Search Dog Foundation</cite>
+      </blockquote>
+      <div class="lede">
+        <p>Too loud. Too intense. Too obsessive. Returned twice, surrendered, written off &#8212; the exact traits that get a dog abandoned at a shelter are the exact traits that let it find a living person under ten feet of collapsed concrete.</p>
+        <p class="kick">Nobody wanted him. Now he is the reason somebody&#8217;s kid came home.</p>
+      </div>
+    </div>
 
-  <div class="lede">
-    <p>Too loud. Too intense. Too obsessive. Returned twice, surrendered, written off &#8212; the exact traits that get a dog abandoned at a shelter are the exact traits that let it find a living person under ten feet of collapsed concrete.</p>
-    <p class="kick">Nobody wanted him. Now he is the reason somebody&#8217;s kid came home.</p>
+    <figure class="cause-photo">
+      <img src="photos/echo.jpg" alt="Search Dog Echo with handler Brook Rowley on a rubble training pile" width="800" height="600">
+      <figcaption><b>Echo</b> was surrendered in Tennessee for having too much energy. He now deploys with New York Task Force 2. <a href="https://www.searchdogfoundation.org/echo-brook-rowley/" target="_blank" rel="noopener">Photo &amp; story: SDF &#8594;</a></figcaption>
+    </figure>
   </div>
 
-  <!-- 1 in 30 -->
   <div class="odds">
     <div class="odds-grid" id="dots30" aria-hidden="true"></div>
     <div class="odds-copy">
@@ -1373,22 +1524,30 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     </div>
   </div>
 
-  <!-- three beats -->
   <ol class="beats">
     <li>
-      <span class="n">01</span>
-      <h3>Rescued</h3>
-      <p>Found in a shelter. Sometimes hours from being put down. Chosen <em>because</em> he is too much.</p>
+      <figure class="beat-photo"><img src="photos/lennie.jpg" alt="Search Dog Lennie with handler Alma Lowry" width="800" height="600"></figure>
+      <div class="beat-copy">
+        <span class="n">01 &#183; Rescued</span>
+        <h3>Found in a shelter</h3>
+        <p>Sometimes hours from being put down. Chosen <em>because</em> he is too much.</p>
+      </div>
     </li>
     <li>
-      <span class="n">02</span>
-      <h3>Trained</h3>
-      <p>Eight months at the National Training Center, then a year to certification. Handed to a fire department at <em>zero cost</em>.</p>
+      <figure class="beat-photo"><img src="photos/bond.jpg" alt="Search Dog Bond with handler J.P. Hilsabeck" width="800" height="600"></figure>
+      <div class="beat-copy">
+        <span class="n">02 &#183; Trained</span>
+        <h3>Eight months, then a year</h3>
+        <p>Foundation skills at the National Training Center, then certification. Handed to a fire department at <em>zero cost</em>.</p>
+      </div>
     </li>
     <li>
-      <span class="n">03</span>
-      <h3>Deployed</h3>
-      <p>15,000 square feet of rubble searched in <em>twenty minutes</em>. Texas floods. Venezuela earthquakes. Off leash, into the part no human can reach.</p>
+      <figure class="beat-photo"><img src="photos/keila.jpg" alt="Search Dog Keila working a rubble pile" width="800" height="600"></figure>
+      <div class="beat-copy">
+        <span class="n">03 &#183; Deployed</span>
+        <h3>15,000 sq ft in twenty minutes</h3>
+        <p>Texas floods. Venezuela earthquakes. Off leash, into the part <em>no human can reach</em>.</p>
+      </div>
     </li>
   </ol>
 
@@ -1428,14 +1587,12 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     <span class="vault-tag">Public donation wallet</span>
     <h3>Watch every dollar move.</h3>
     <p>Community funds land in one address. They leave that address for SDF. Nothing else touches it, and you can audit the whole thing yourself without asking us for anything.</p>
-
     <div class="vault-addr">
       <span class="label">WALLET</span>
       <code id="vaultAddr" class="pending">wallet address posting shortly</code>
       <button class="copy-btn" id="vaultCopy" style="display:none">Copy</button>
     </div>
     <a class="vault-link" id="vaultLink" href="#" target="_blank" rel="noopener" style="display:none">View on explorer &#8594;</a>
-
     <div class="vault-stats">
       <div><b id="trkIn">$0</b><span>received</span></div>
       <div><b id="trkOut">$0</b><span>sent to SDF</span></div>
@@ -1448,17 +1605,16 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     <span>every donation posted here, in real time</span>
   </div>
   <div class="rcpt-list" id="receipts">
-    <!-- ADD RECEIPTS IN THE CAUSE CONFIG AT THE BOTTOM OF THIS FILE, NOT HERE -->
     <div class="rcpt-empty">First receipts drop today. Posted here the moment they clear.</div>
   </div>
 
   <div class="cause-cta">
     <a class="btn warm" href="https://donate.searchdogfoundation.org/1170" target="_blank" rel="noopener">Donate to SDF directly</a>
-    <a class="btn ghost-warm" href="https://www.searchdogfoundation.org/" target="_blank" rel="noopener">Read their mission</a>
+    <a class="btn ghost-warm" href="#roster">Meet the dogs</a>
   </div>
 
   <div class="cause-note">
-    <b>Please read this part.</b> $PIPPO is not affiliated with, endorsed by, sponsored by or connected to the National Disaster Search Dog Foundation. We are an independent community that chose to support them. The quoted line is theirs and is linked to its source. SDF has made no statement about $PIPPO and has approved nothing. If they ask us to stop, we stop the same day.
+    <b>Please read this part.</b> $PIPPO is not affiliated with, endorsed by, sponsored by or connected to the National Disaster Search Dog Foundation. We are an independent community that chose to support them. SDF has made no statement about $PIPPO and has approved nothing. If they ask us to stop, we stop the same day.
     <br><br>
     <b>Nothing here is an investment case.</b> Donations are gifts. They do not accrue to token holders, they are not returns, and they are not a reason to buy anything. Never invest more than you can afford to lose.
   </div>
@@ -1473,7 +1629,7 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
   <div class="roster" id="roster-rail">
 
     <article class="dog">
-      <figure class="dog-photo" data-initial="L"><img src="photos/lennie.jpg" alt="Search Dog Lennie with handler Alma Lowry on a rubble training pile" loading="lazy" width="800" height="600"></figure>
+      <figure class="dog-photo" data-initial="L"><img src="photos/lennie.jpg" alt="Search Dog Lennie with handler Alma Lowry on a rubble training pile" width="800" height="600"></figure>
       <div class="dog-body">
         <h3>Lennie</h3>
         <p class="meta">Lab / German Shorthaired Pointer &middot; Tooele City Animal Shelter, Utah</p>
@@ -1485,7 +1641,7 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     </article>
 
     <article class="dog">
-      <figure class="dog-photo" data-initial="E"><img src="photos/emmett.jpg" alt="Search Dog Emmett with handler Kristine Priebe on rubble" loading="lazy" width="800" height="600"></figure>
+      <figure class="dog-photo" data-initial="E"><img src="photos/emmett.jpg" alt="Search Dog Emmett with handler Kristine Priebe on rubble" width="800" height="600"></figure>
       <div class="dog-body">
         <h3>Emmett</h3>
         <p class="meta">American Staffordshire Terrier mix &middot; Southern Oregon Humane Society</p>
@@ -1497,7 +1653,7 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     </article>
 
     <article class="dog">
-      <figure class="dog-photo" data-initial="B"><img src="photos/bond.jpg" alt="Search Dog Bond with handler J.P. Hilsabeck on rubble" loading="lazy" width="800" height="600"></figure>
+      <figure class="dog-photo" data-initial="B"><img src="photos/bond.jpg" alt="Search Dog Bond with handler J.P. Hilsabeck on rubble" width="800" height="600"></figure>
       <div class="dog-body">
         <h3>Bond</h3>
         <p class="meta">Black Labrador &middot; Dogs for Better Lives, Oregon</p>
@@ -1509,7 +1665,7 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     </article>
 
     <article class="dog">
-      <figure class="dog-photo" data-initial="D"><img src="photos/dee.jpg" alt="Search Dog Dee with handler Captain Eric Gray on rubble" loading="lazy" width="800" height="600"></figure>
+      <figure class="dog-photo" data-initial="D"><img src="photos/dee.jpg" alt="Search Dog Dee with handler Captain Eric Gray on rubble" width="800" height="600"></figure>
       <div class="dog-body">
         <h3>Dee</h3>
         <p class="meta">Labrador Retriever &middot; donated by her owners</p>
@@ -1521,7 +1677,7 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     </article>
 
     <article class="dog">
-      <figure class="dog-photo" data-initial="E"><img src="photos/echo.jpg" alt="Search Dog Echo with handler Brook Rowley on rubble" loading="lazy" width="800" height="600"></figure>
+      <figure class="dog-photo" data-initial="E"><img src="photos/echo.jpg" alt="Search Dog Echo with handler Brook Rowley on rubble" width="800" height="600"></figure>
       <div class="dog-body">
         <h3>Echo</h3>
         <p class="meta">Black Labrador &middot; Mohawk Hudson Humane Society, New York</p>
@@ -1533,7 +1689,7 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     </article>
 
     <article class="dog">
-      <figure class="dog-photo" data-initial="B"><img src="photos/barney.jpg" alt="Search Dog Barney with handler Lauren Canning on rubble" loading="lazy" width="800" height="600"></figure>
+      <figure class="dog-photo" data-initial="B"><img src="photos/barney.jpg" alt="Search Dog Barney with handler Lauren Canning on rubble" width="800" height="600"></figure>
       <div class="dog-body">
         <h3>Barney</h3>
         <p class="meta">Black Labrador &middot; Retrieving Freedom, Inc.</p>
@@ -1545,7 +1701,7 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     </article>
 
     <article class="dog memorial">
-      <figure class="dog-photo" data-initial="C"><img src="photos/cole.jpg" alt="Search Dog Cole, in loving memory" loading="lazy" width="800" height="600"></figure>
+      <figure class="dog-photo" data-initial="C"><img src="photos/cole.jpg" alt="Search Dog Cole, in loving memory" width="800" height="600"></figure>
       <div class="dog-body">
         <h3>Cole <span class="years">2012 &#8211; 2026</span></h3>
         <p class="meta">Black Labrador &middot; El Dorado County Animal Services, California</p>
@@ -1557,7 +1713,7 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(0,200,5,.85)}
     </article>
 
     <article class="dog memorial">
-      <figure class="dog-photo" data-initial="K"><img src="photos/keila.jpg" alt="Search Dog Keila working a rubble pile, in loving memory" loading="lazy" width="800" height="600"></figure>
+      <figure class="dog-photo" data-initial="K"><img src="photos/keila.jpg" alt="Search Dog Keila working a rubble pile, in loving memory" width="800" height="600"></figure>
       <div class="dog-body">
         <h3>Keila <span class="years">2013 &#8211; 2026</span></h3>
         <p class="meta">Brightside Animal Shelter, Redmond, Oregon</p>
