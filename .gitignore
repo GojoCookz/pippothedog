@@ -4,3 +4,6 @@
 *.png
 *.webp
 *.ico
+
+# share card must ship
+!og.jpg
