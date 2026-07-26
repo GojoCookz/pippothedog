@@ -163,18 +163,27 @@
   }
   .copy-btn:active{transform:scale(.93)}
 
-  .hero-img{position:relative;text-align:center}
-  .hero-img img{
-    width:min(100%,430px);border-radius:24px;border:1px solid var(--border);
-    box-shadow:0 0 60px rgba(219,176,140,.18);
-    animation:float 5s ease-in-out infinite;
+  .hero-img{
+    position:relative;display:flex;justify-content:center;
+    isolation:isolate;line-height:0;
   }
-  @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-14px) rotate(1deg)}}
+  .hero-img::before{
+    content:"";position:absolute;z-index:0;
+    left:50%;top:50%;translate:-50% -50%;
+    width:min(100%,470px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(closest-side,rgba(219,176,140,.30),transparent 70%);
+    filter:blur(34px);pointer-events:none;
+  }
+  .hero-img img{
+    position:relative;z-index:1;display:block;
+    width:min(100%,430px);height:auto;
+    border-radius:24px;border:1px solid var(--border);
+  }
   .hero-badge{
-    position:absolute;top:-14px;right:6%;
-    background:var(--rh-lime);color:#000;font-weight:900;font-size:.85rem;
-    padding:.5rem 1rem;border-radius:999px;transform:rotate(6deg);
-    box-shadow:0 4px 20px rgba(240,217,190,.35);
+    position:absolute;z-index:3;
+    bottom:14px;left:50%;translate:-50% 0;
+    font-weight:800;font-size:.82rem;white-space:nowrap;
+    padding:.5rem 1rem;border-radius:999px;
   }
 
   /* ---------- sections ---------- */
@@ -497,7 +506,7 @@
     .tl-item p{font-size:.9rem}
     .gallery figcaption{font-size:.8rem;padding:.7rem .9rem}
     footer{padding:2rem 5vw}
-    .hero-badge{right:2%;font-size:.75rem;padding:.4rem .8rem}
+    .hero-badge{font-size:.72rem;padding:.4rem .85rem;bottom:11px}
   }
 /* =====================================================================
    $PIPPO — DESIGN REFRESH
@@ -666,12 +675,15 @@ nav .links{gap:1.6rem}
 .hero-img img{
   border-radius:26px;
   border:1px solid var(--line);
-  box-shadow:0 40px 90px -40px rgba(219,176,140,.55),var(--inset);
+  box-shadow:0 34px 80px -44px rgba(0,0,0,.95),var(--inset);
 }
 .hero-badge{
-  background:rgba(255,255,255,.95);color:#07080a;
-  font-weight:800;font-size:.78rem;letter-spacing:-.01em;
-  box-shadow:0 10px 26px -10px rgba(0,0,0,.9);
+  background:rgba(11,9,8,.78);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  color:var(--fur-hi,#F0D9BE);
+  border:1px solid rgba(219,176,140,.32);
+  font-weight:700;font-size:.76rem;letter-spacing:.01em;
+  box-shadow:0 12px 28px -14px rgba(0,0,0,.95);
 }
 .banner img{border-radius:24px;border:1px solid var(--line);box-shadow:0 40px 80px -44px rgba(219,176,140,.5)}
 
@@ -1460,8 +1472,8 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(219,176,140,.85)}
     </div>
   </div>
   <div class="hero-img">
-    <span class="hero-badge">certified good boy ✅</span>
-    <img src="pippo-token.jpg" alt="Pippo the dog holding an Allbirds shoe">
+    <span class="hero-badge">certified good boy 🐾</span>
+    <img src="pippo-token.jpg" alt="Pippo, a scruffy tan and white terrier, smiling at the camera">
   </div>
 </header>
 
