@@ -1433,6 +1433,110 @@ header .hero-img{align-self:center}
   header{align-items:center}
   header + section{padding-top:2.1rem}
 }
+
+/* =====================================================================
+   HALL OF FAME - inductee plates, rank numerals, service records
+   ===================================================================== */
+#roster{position:relative}
+
+.hof-head{text-align:center;margin-bottom:2.6rem}
+#roster .hof-title{
+  font-size:clamp(2.5rem,7.4vw,5rem);font-weight:900;letter-spacing:-.055em;
+  line-height:.94;color:#fff;text-transform:uppercase;margin:0;
+}
+#roster .hof-title em{
+  font-style:normal;
+  background:linear-gradient(180deg,#F6E7D3 0%,#DBB08C 46%,#B87F3C 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hof-rule{
+  display:flex;align-items:center;justify-content:center;gap:.9rem;
+  margin:1.15rem auto 1.5rem;max-width:430px;font-size:1.05rem;line-height:1;
+}
+.hof-rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(219,176,140,.6))}
+.hof-rule i{font-style:normal;color:#C08444;font-size:.95rem;line-height:1}
+.hof-rule span:last-child{background:linear-gradient(270deg,transparent,rgba(219,176,140,.6))}
+.hof-head .roster-lede{margin-inline:auto;text-align:center}
+
+.hof-stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;
+  max-width:840px;margin:2.1rem auto 0;
+}
+.hof-stat{
+  background:linear-gradient(180deg,rgba(219,176,140,.1),rgba(255,255,255,.02));
+  border:1px solid rgba(219,176,140,.24);border-radius:16px;
+  padding:1.15rem .8rem;box-shadow:var(--inset);
+}
+.hof-stat b{
+  display:block;font-size:clamp(1.9rem,4vw,2.7rem);font-weight:900;
+  letter-spacing:-.05em;line-height:1;
+  background:linear-gradient(180deg,#F6E7D3,#C08444);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.hof-stat span{
+  display:block;margin-top:.5rem;font-size:.66rem;font-weight:800;
+  letter-spacing:.11em;text-transform:uppercase;color:#94897C;line-height:1.45;
+}
+
+/* ---- rank numerals + photo treatment ---- */
+.roster{counter-reset:hof}
+.dog{counter-increment:hof;position:relative}
+.dog .dog-photo{isolation:isolate}
+.dog .dog-photo::before{
+  content:counter(hof,decimal-leading-zero);
+  position:absolute;top:.6rem;left:.9rem;z-index:3;
+  font-size:2.5rem;font-weight:900;letter-spacing:-.06em;line-height:1;
+  color:rgba(255,255,255,.95);text-shadow:0 2px 16px rgba(0,0,0,.9);
+  pointer-events:none;
+}
+/* repurpose the initial-letter fallback as a legibility scrim */
+.dog .dog-photo::after{
+  content:"";font-size:0;
+  position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(0,0,0,.55) 0%,transparent 30%,transparent 66%,rgba(11,9,8,.66) 100%);
+}
+.dog .dog-photo img{transition:transform .55s cubic-bezier(.2,.8,.3,1)}
+.dog:hover .dog-photo img{transform:scale(1.055)}
+
+/* gold edge lights up on hover */
+.dog::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:2px;z-index:6;
+  background:linear-gradient(90deg,transparent,rgba(230,190,140,.9),transparent);
+  opacity:0;transition:opacity .25s;pointer-events:none;
+}
+.dog:hover::before{opacity:1}
+
+/* ---- labelled service record ---- */
+.dog .reject::before{
+  content:"Rejected for";display:block;margin-bottom:.4rem;
+  font-size:.59rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:#C08444;
+}
+.dog .turn::before{
+  content:"What happened next";display:block;margin-bottom:.4rem;
+  font-size:.59rem;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--warm);
+}
+.dog.memorial .turn::before{content:"Service record"}
+
+/* ---- memorial inductees ---- */
+.dog.memorial::after{
+  content:"In memoriam";
+  position:absolute;top:.85rem;right:.85rem;z-index:6;
+  font-size:.57rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;
+  color:#17110A;background:linear-gradient(180deg,#F6E7D3,#D9B387);
+  border-radius:999px;padding:.28rem .62rem;
+  box-shadow:0 4px 16px rgba(0,0,0,.6);
+}
+.dog.memorial .dog-photo::before{color:rgba(255,255,255,.8)}
+
+@media(max-width:680px){
+  .hof-stats{grid-template-columns:repeat(2,1fr);gap:.7rem}
+  .hof-stat{padding:.95rem .6rem}
+  .hof-stat span{font-size:.61rem;letter-spacing:.09em}
+  .dog .dog-photo::before{font-size:2.1rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .dog:hover .dog-photo img{transform:none}
+}
 </style>
 </head>
 <body>
@@ -1445,7 +1549,7 @@ header .hero-img{align-self:center}
 <nav>
   <div class="logo"><img src="logo-pippo.jpg" alt="Pippo"><span>$<em>PIPPO</em></span></div>
   <div class="links">
-    <a href="#roster">The Dogs</a>
+    <a href="#roster">Hall of Fame</a>
     <a href="#cause">The Cause</a>
     <a href="#trade">Trade</a>
     <a href="#lore">Lore</a>
@@ -1643,9 +1747,18 @@ header .hero-img{align-self:center}
 
 <!-- roster -->
 <section id="roster" class="reveal">
-  <span class="eyebrow">The Roster</span>
-  <h2 class="cause-hed">Robinhood named three dogs.<br><em>Here are eight nobody tweeted about.</em></h2>
-  <p class="roster-lede">Every one of them was given up, surrendered, or washed out for being <b>too much</b>. Every one of them now does a job no human can do. Swipe.</p>
+  <div class="hof-head">
+    <span class="eyebrow">Inductees &middot; the class nobody wanted</span>
+    <h2 class="hof-title">Hall of <em>Fame</em></h2>
+    <div class="hof-rule"><span></span><i>&#10022;</i><span></span></div>
+    <p class="roster-lede">Robinhood named three dogs. <b>Here are eight nobody tweeted about.</b> Every one was given up, surrendered, or washed out for being <b>too much</b>. Every one now does a job no human can do.</p>
+    <div class="hof-stats">
+      <div class="hof-stat"><b>8</b><span>Inductees</span></div>
+      <div class="hof-stat"><b>8</b><span>Given up by someone</span></div>
+      <div class="hof-stat"><b>0</b><span>Ever sent back</span></div>
+      <div class="hof-stat"><b>2</b><span>On the memorial wall</span></div>
+    </div>
+  </div>
 
   <div class="roster" id="roster-rail">
 
