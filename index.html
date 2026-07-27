@@ -1537,7 +1537,60 @@ header .hero-img{align-self:center}
 @media(prefers-reduced-motion:reduce){
   .dog:hover .dog-photo img{transform:none}
 }
+
+/* =====================================================================
+   CLOSER - final emotional beat, then an abrupt stop
+   ===================================================================== */
+.closer{
+  --warm:#DBB08C;
+  --warm-hi:#F0D9BE;
+  --cream:#F2E9DC;
+  --cream-dim:#A99B89;
+  color:var(--cream);
+  text-align:center;
+  padding-top:clamp(3.4rem,7vw,5.4rem);
+  padding-bottom:clamp(3rem,6vw,4.6rem);
+  border-top:1px solid rgba(219,176,140,.16);
+  position:relative;
+}
+.closer::before{
+  content:"";position:absolute;top:0;left:50%;translate:-50% 0;
+  width:min(560px,80%);height:1px;
+  background:linear-gradient(90deg,transparent,rgba(219,176,140,.75),transparent);
+}
+.closer-kicker{
+  display:block;font-size:.68rem;font-weight:800;letter-spacing:.22em;
+  text-transform:uppercase;color:#94897C;margin-bottom:1.6rem;
+}
+.closer-line{
+  font-size:clamp(1.15rem,2.5vw,1.6rem);line-height:1.55;font-weight:500;
+  color:var(--cream-dim);max-width:26ch;margin:0 auto 1.1rem;
+}
+.closer-line em{
+  font-style:normal;font-weight:800;color:var(--cream);
+  border-bottom:2px solid rgba(219,176,140,.55);
+}
+.closer-punch{
+  font-size:clamp(1.85rem,5.2vw,3.5rem);line-height:1.08;font-weight:900;
+  letter-spacing:-.045em;max-width:19ch;margin:0 auto;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F0D9BE 52%,#C08444 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.closer-cta{margin-top:2.2rem}
+.closer-cta .btn{font-size:1rem;padding:.95rem 2rem}
+.closer-src{
+  margin-top:1.6rem;font-size:.72rem;letter-spacing:.03em;color:#7E756A;
+}
+.closer-src a{color:#94897C;text-decoration:none;border-bottom:1px solid rgba(219,176,140,.26)}
+.closer-src a:hover{color:var(--warm-hi)}
+
+/* footer is legal fine print now, not a farewell */
+footer .big.small-print{
+  font-size:.95rem;font-weight:700;letter-spacing:-.01em;
+  color:#94897C;opacity:.9;
+}
 </style>
+
 </head>
 <body>
 
@@ -1972,8 +2025,19 @@ header .hero-img{align-self:center}
 
 </section>
 
+<!-- closer: the payoff. nothing follows but legal. -->
+<section class="closer reveal">
+  <span class="closer-kicker">One last thing</span>
+  <p class="closer-line">Somewhere tonight there is a dog in a shelter with a note on the kennel that says <em>too much</em>.</p>
+  <p class="closer-punch">In eighteen months he could be the reason a stranger&#8217;s kid comes home.</p>
+  <div class="closer-cta">
+    <a class="btn warm" href="https://donate.searchdogfoundation.org/1170" target="_blank" rel="noopener">Fund the next one</a>
+  </div>
+  <p class="closer-src">National Disaster Search Dog Foundation &middot; <a href="https://www.searchdogfoundation.org/" target="_blank" rel="noopener">searchdogfoundation.org</a></p>
+</section>
+
 <footer>
-  <div class="big">$PIPPO 🐾 do only good every day</div>
+  <div class="big small-print">$PIPPO 🐾 do only good every day</div>
   <div style="margin:.4rem 0 1.2rem"><a href="#cause" class="btn ghost" style="font-size:.85rem">See the Cause</a></div>
   <div class="socials" style="margin:0 0 1.4rem">
     <a class="social-btn" href="#" title="X - link coming soon">𝕏 Follow on X <span class="soon">SOON</span></a>
