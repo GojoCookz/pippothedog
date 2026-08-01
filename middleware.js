@@ -3,9 +3,9 @@
 // Three tiers, two passwords, and the tier is signed INTO the cookie so a
 // Tier 2 login can never open Tier 1.
 //
-//   /marketing  Tier 1  main account only   PippoMain67   scope "main"
-//   /amplify    Tier 2  community           Pippo67       scope "comm"
-//   /raid       Tier 3  community           Pippo67       scope "comm"
+//   /marketing  Tier 1  main account only   KIT_PW_MAIN   scope "main"
+//   /amplify    Tier 2  community           KIT_PW_COMM   scope "comm"
+//   /raid       Tier 3  community           KIT_PW_COMM   scope "comm"
 //
 // The kit HTML is never sent to the browser without a valid, correctly
 // scoped cookie, so this is real server-side protection.
@@ -18,14 +18,16 @@ export const config = {
   ],
 };
 
-const SECRET = "pippo-kit-9f3a1c7e-do-only-good-everyday";
+// Secrets live in Vercel environment variables, never in source.
+// If any are missing the gate fails CLOSED (503), it never falls open.
+const SECRET = process.env.KIT_SECRET;
 const COOKIE = "pippo_kit";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 const TIERS = {
-  "/marketing": { password: "PippoMain67", scope: "main", allows: ["main"] },
-  "/amplify":   { password: "Pippo67",     scope: "comm", allows: ["main", "comm"] },
-  "/raid":      { password: "Pippo67",     scope: "comm", allows: ["main", "comm"] },
+  "/marketing": { password: process.env.KIT_PW_MAIN, scope: "main", allows: ["main"] },
+  "/amplify":   { password: process.env.KIT_PW_COMM, scope: "comm", allows: ["main", "comm"] },
+  "/raid":      { password: process.env.KIT_PW_COMM, scope: "comm", allows: ["main", "comm"] },
 };
 
 function tierFor(path) {
@@ -177,6 +179,14 @@ export default async function middleware(request) {
   const path = new URL(request.url).pathname;
   const tier = tierFor(path);
   if (!tier) return; // not a gated path
+
+  // fail closed if the deployment is misconfigured
+  if (!SECRET || !tier.password) {
+    return new Response("Gate not configured.", {
+      status: 503,
+      headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
+    });
+  }
 
   const name = TIER_NAME[tier.scope] || "Internal";
 
