@@ -1,12 +1,14 @@
-// Edge Middleware - branded password gate for the internal marketing kits.
+// Edge Middleware - branded password gate for the internal kits.
 //
-// Flow:
-//   GET  with a valid signed cookie  -> pass through to the static file
-//   GET  without one                 -> return the styled login page
-//   POST with the right password     -> set a signed cookie, redirect back
+// Three tiers, two passwords, and the tier is signed INTO the cookie so a
+// Tier 2 login can never open Tier 1.
 //
-// The kit HTML is never sent to the browser without a valid cookie, so this
-// is real server-side protection, not a client-side prompt.
+//   /marketing  Tier 1  main account only   PippoMain67   scope "main"
+//   /amplify    Tier 2  community           Pippo67       scope "comm"
+//   /raid       Tier 3  community           Pippo67       scope "comm"
+//
+// The kit HTML is never sent to the browser without a valid, correctly
+// scoped cookie, so this is real server-side protection.
 
 export const config = {
   matcher: [
@@ -16,19 +18,19 @@ export const config = {
   ],
 };
 
-// Tier 1 is deliberately on its own password. If the community password
-// leaks, the main-account kit is still closed.
-const PASSWORDS = {
-  "/marketing": "PippoMain67",
-  "/amplify": "Pippo67",
-  "/raid": "Pippo67",
-};
-function passwordFor(path) {
-  return PASSWORDS[path.replace(/\.html$/, "")] || null;
-}
 const SECRET = "pippo-kit-9f3a1c7e-do-only-good-everyday";
 const COOKIE = "pippo_kit";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
+
+const TIERS = {
+  "/marketing": { password: "PippoMain67", scope: "main", allows: ["main"] },
+  "/amplify":   { password: "Pippo67",     scope: "comm", allows: ["main", "comm"] },
+  "/raid":      { password: "Pippo67",     scope: "comm", allows: ["main", "comm"] },
+};
+
+function tierFor(path) {
+  return TIERS[path.replace(/\.html$/, "")] || null;
+}
 
 const enc = new TextEncoder();
 
@@ -47,18 +49,21 @@ function safeEqual(a, b) {
   return diff === 0;
 }
 
-async function makeToken() {
-  const exp = String(Date.now() + MAX_AGE * 1000);
-  return exp + "." + (await hmac(exp));
+async function makeToken(scope) {
+  const payload = scope + "." + String(Date.now() + MAX_AGE * 1000);
+  return payload + "." + (await hmac(payload));
 }
 
-async function validToken(token) {
-  if (!token || token.indexOf(".") === -1) return false;
-  const i = token.indexOf(".");
-  const exp = token.slice(0, i);
-  const sig = token.slice(i + 1);
-  if (!/^\d+$/.test(exp) || Number(exp) < Date.now()) return false;
-  return safeEqual(sig, await hmac(exp));
+/** returns the scope string if the token is authentic and unexpired, else null */
+async function tokenScope(token) {
+  if (!token) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  const [scope, exp, sig] = parts;
+  if (!/^[a-z]{1,12}$/.test(scope)) return null;
+  if (!/^\d{10,16}$/.test(exp) || Number(exp) < Date.now()) return null;
+  if (!safeEqual(sig, await hmac(scope + "." + exp))) return null;
+  return scope;
 }
 
 function readCookie(request, name) {
@@ -71,7 +76,7 @@ function readCookie(request, name) {
   return null;
 }
 
-function loginPage(path, failed) {
+function loginPage(path, failed, tierName) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -110,7 +115,7 @@ function loginPage(path, failed) {
     display:block;font-size:.63rem;font-weight:800;letter-spacing:.22em;
     text-transform:uppercase;color:#A99B89;margin-bottom:.6rem;
   }
-  h1{font-size:1.5rem;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+  h1{font-size:1.42rem;font-weight:800;letter-spacing:-.035em;line-height:1.18}
   h1 em{font-style:normal;color:#DBB08C}
   p.sub{font-size:.85rem;line-height:1.6;color:#A99B89;margin:.6rem auto 1.5rem;max-width:30ch}
   form{display:flex;flex-direction:column;gap:.7rem}
@@ -121,10 +126,7 @@ function loginPage(path, failed) {
     text-align:center;letter-spacing:.06em;transition:border-color .16s,box-shadow .16s;
   }
   input::placeholder{color:#7E756A;letter-spacing:.02em}
-  input:focus{
-    outline:none;border-color:#DBB08C;
-    box-shadow:0 0 0 3px rgba(219,176,140,.16);
-  }
+  input:focus{outline:none;border-color:#DBB08C;box-shadow:0 0 0 3px rgba(219,176,140,.16)}
   button{
     width:100%;font-family:inherit;font-size:.94rem;font-weight:800;cursor:pointer;
     background:#DBB08C;color:#1A1208;border:none;border-radius:999px;
@@ -148,10 +150,10 @@ function loginPage(path, failed) {
 <body>
   <main class="box">
     <img class="avatar" src="/logo-pippo.jpg" alt="Pippo">
-    <span class="kicker">Internal</span>
-    <h1>$PIPPO <em>marketing kit</em></h1>
+    <span class="kicker">${tierName}</span>
+    <h1>$PIPPO <em>internal kit</em></h1>
     <p class="sub">This one is not public. Enter the password to continue.</p>
-    <div class="err">Wrong password. Try again.</div>
+    <div class="err">Wrong password for this kit. Try again.</div>
     <form method="POST" action="${path}">
       <input type="password" name="password" placeholder="Password" autocomplete="current-password"
              autofocus required aria-label="Password">
@@ -169,41 +171,43 @@ const NO_STORE = {
   "X-Robots-Tag": "noindex, nofollow",
 };
 
+const TIER_NAME = { main: "Tier 1 - main account", comm: "Tier 2 - community" };
+
 export default async function middleware(request) {
-  const url = new URL(request.url);
-  const path = url.pathname;
-  const expected = passwordFor(path);
-  if (!expected) return; // not a gated path
+  const path = new URL(request.url).pathname;
+  const tier = tierFor(path);
+  if (!tier) return; // not a gated path
+
+  const name = TIER_NAME[tier.scope] || "Internal";
 
   // 1. submitted the form
   if (request.method === "POST") {
     let supplied = "";
     try {
-      const form = await request.formData();
-      supplied = String(form.get("password") || "");
+      supplied = String((await request.formData()).get("password") || "");
     } catch (_) {
       supplied = "";
     }
 
-    if (expected && safeEqual(supplied, expected)) {
-      const token = await makeToken();
+    if (safeEqual(supplied, tier.password)) {
       return new Response(null, {
         status: 303,
         headers: {
           Location: path,
           "Cache-Control": "no-store",
           "Set-Cookie":
-            `${COOKIE}=${encodeURIComponent(token)}; Path=/; Max-Age=${MAX_AGE}; ` +
-            `HttpOnly; Secure; SameSite=Lax`,
+            `${COOKIE}=${encodeURIComponent(await makeToken(tier.scope))}; Path=/; ` +
+            `Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
         },
       });
     }
-    return new Response(loginPage(path, true), { status: 401, headers: NO_STORE });
+    return new Response(loginPage(path, true, name), { status: 401, headers: NO_STORE });
   }
 
-  // 2. already unlocked
-  if (await validToken(readCookie(request, COOKIE))) return;
+  // 2. already unlocked at a sufficient tier
+  const scope = await tokenScope(readCookie(request, COOKIE));
+  if (scope && tier.allows.indexOf(scope) !== -1) return;
 
   // 3. locked
-  return new Response(loginPage(path, false), { status: 401, headers: NO_STORE });
+  return new Response(loginPage(path, false, name), { status: 401, headers: NO_STORE });
 }
