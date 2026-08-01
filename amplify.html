@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - Amplify Kit</title>
+<link rel="icon" href="logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{
+    font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--copper);margin-bottom:.1rem;
+  }
+  .reply{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.75rem .9rem;font-size:.88rem;line-height:1.5;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;display:flex;gap:.7rem;align-items:flex-start;
+  }
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{
+    flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem;
+  }
+  .reply .rt{flex:1 1 auto}
+  .reply button{
+    flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px;
+  }
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Tier 2 &middot; Replying to our own posts</span>
+    <h1>When we post, <em>you reply.</em></h1>
+    <p class="sub">Find the post the main account just put out, pick <b>one</b> of its three replies, and change the words before you send it. Every card here maps to a specific main-account post by number.</p>
+    <div class="tabs">
+      <span class="tab on">Tier 2</span>
+      <a class="tab" href="/raid">Tier 3 &middot; KOL replies</a>
+      <a class="tab ghost" href="/">&#8592; site</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>How to run an amplify pass</h2>
+    <div class="rules">
+      <div class="rule"><b>Stagger, do not swarm</b><p>First reply within 5 minutes, then spread the rest over an hour. Thirty replies in ninety seconds reads as a bot farm, because it is one.</p></div>
+      <div class="rule"><b>One reply each</b><p>Pick one of the three. Never post two. Never post all three.</p></div>
+      <div class="rule"><b>Retype it</b><p>Change the wording into your own voice. Identical replies stacked under one post is the exact pattern X down-ranks.</p></div>
+      <div class="rule"><b>No ticker here</b><p>These are replies to our own posts. Everyone already knows the ticker. Adding it makes organic support look purchased.</p></div>
+      <div class="rule"><b>Memorial posts</b><p>Cards 13 and 14 are dead dogs. No emoji beyond the candle, no ticker, no enthusiasm.</p></div>
+    </div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+
+  <div class="note"><b>The three replies per card are alternatives, not a script.</b> If you and two others reply to the same post, you should each pick a different one and each reword it. If four people want to reply, the fourth should write something original or skip it.
+    <br><br>
+    <b>Never reply to a main-account post with the ticker.</b> The main account is building a case. Replies stacked with $PIPPO underneath make it look bought.
+    <br><br>
+    <b>If you have nothing to add, like it and move on.</b> A quiet reply section beats an obviously coordinated one.</div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KIND = "replies";
+  var LABEL = "Pick one and retype it";
+  var DATA = [{"n":1,"cat":"Identity","hook":"Too loud. Too intense. Too much.","t":"Main account posts the \"too much\" identity post","r":["been called all three","the note on the kennel is the job description","nine words and the whole thing is explained"]},{"n":2,"cat":"Identity","hook":"We're not a dog coin. We're a rescue.","t":"Main account posts the positioning line","r":["say it louder","first dog coin i've seen with a memorial wall","this is the pinned tweet"]},{"n":3,"cat":"Lore","hook":"Robinhood has only ever acknowledged three dogs.","t":"Main account posts the three-dogs setup","r":["doge. shiba. pippo. that's the list.","8,000 > 3","and the third one is the one with a hall of fame"]},{"n":4,"cat":"Identity","hook":"Every dog that pulls people out of rubble was given up.","t":"Main account posts the reframe","r":["this reframed the entire thing for me","somebody's problem became somebody's rescue","read that twice"]},{"n":5,"cat":"Identity","hook":"The traits that get a dog abandoned are the traits the job needs.","t":"Main account posts the thesis","r":["same dog. different question.","not too much. under-employed.","screenshotting this one"]},{"n":6,"cat":"Identity","hook":"Nobody wanted him. Now he's the reason somebody's kid came home.","t":"Main account posts the payoff line","r":["ok this one actually got me","not me welling up at a dog account","🐾"]},{"n":7,"cat":"Dog","hook":"Bond - rejected as too energetic, then Turkey.","t":"Main account posts Bond's story","r":["rejected for the exact trait the job requires","february 2023. he was there.","bond is 03 in the hall of fame if you want the full card"]},{"n":8,"cat":"Dog","hook":"Emmett - pit bull stray, now LAFD.","t":"Main account posts Emmett's story","r":["the breed most likely to be put down. now LA county relies on him.","a stray searching collapsed buildings","emmett is 02"]},{"n":9,"cat":"Dog","hook":"Lennie - uncatchable for a week.","t":"Main account posts Lennie's story","r":["he got in the truck on his own terms and i respect it","a full week uncatchable then just decided he was ready","lennie is 01"]},{"n":10,"cat":"Dog","hook":"Echo - shipped a thousand miles.","t":"Main account posts Echo's story","r":["someone drove him 1,000 miles on a hunch","one phone call changed the whole outcome","echo is 05"]},{"n":11,"cat":"Dog","hook":"Dee - bold and boisterous.","t":"Main account posts Dee's story","r":["bold and boisterous did all of that","too much for a living room. exactly right for a mudslide.","dee is 04"]},{"n":12,"cat":"Dog","hook":"Barney - no natural off switch.","t":"Main account posts Barney's story","r":["no off switch is a feature not a bug","playing with him was a full contact sport","barney is 06"]},{"n":13,"cat":"Memorial","hook":"Cole - 2012 to 2026. Handle with care.","t":"Main account posts Cole's memorial","r":["\"my gut feeling is to go with the dog\"","harvey. laura. almeda. rest easy.","🕯️"]},{"n":14,"cat":"Memorial","hook":"Keila - 2013 to 2026. Handle with care.","t":"Main account posts Keila's memorial","r":["wasn't even listed for adoption","the recruiter said she'd be dynamite and she was","🕯️"]},{"n":15,"cat":"Stat","hook":"1 in 30 make it. The other 29 still get homes.","t":"Main account posts the 1-in-30 stat","r":["the 29 part is what nobody expects","no dog it rescues is ever rescued twice","this is the stat that did it for me"]},{"n":16,"cat":"Stat","hook":"15,000 sq ft in twenty minutes.","t":"Main account posts the speed stat","r":["off leash into the part no human can reach","twenty minutes","genuinely hard to believe until you watch it"]},{"n":17,"cat":"Proof","hook":"Donation receipt post.","t":"Main account posts a donation receipt","r":["receipts not roadmaps","before asking anyone for anything. respect.","verified 🐾"]},{"n":18,"cat":"Proof","hook":"We donated first, then told them.","t":"Main account posts the order-of-operations","r":["the order matters more than the amount","anyone can promise. this is the other thing.","correct"]},{"n":19,"cat":"Proof","hook":"One wallet, public, in and out.","t":"Main account posts the wallet transparency","r":["read the chain","one wallet. money in, money out. nothing else touches it.","transparency beats trust-me-bro every time"]},{"n":20,"cat":"Proof","hook":"Monday outreach to SDF.","t":"Main account posts the outreach plan","r":["not a pitch. just donors saying hello.","offering to onboard them to crypto for free is the actual move","following this one"]},{"n":21,"cat":"Proof","hook":"Say the negatives. Highest-trust post in the set.","t":"Main account posts the not-affiliated disclosure","r":["saying this out loud unprompted is why i trust it","no invented partnership. rare.","save this for the next project that lies about a partner"]},{"n":22,"cat":"Proof","hook":"Running donation total.","t":"Main account posts the running total","r":["the only number i care about going up","every receipt is on the site","🐾"]},{"n":23,"cat":"Lore","hook":"The 2015 conference room.","t":"Main account posts the conference room lore","r":["ten years later somebody finally did what the sign said","#DoOnlyGoodEveryday","the lore is real and that's the funny part"]},{"n":24,"cat":"Lore","hook":"Dogecoin Foundation donated 1M DOGE.","t":"Main account posts the Doge precedent","r":["dog one gave. dog three is giving.","precedent already set","good company to be in"]},{"n":25,"cat":"Lore","hook":"\"Pippo we have a lot in common.\"","t":"Main account posts the origin tweet","r":["one sentence, tweeted at a dog, and here we are","best origin story in the category honestly","that's it. that's the whole thing."]},{"n":26,"cat":"Safety","hook":"Relaunch on Pons. Signal-boost hard.","t":"Main account posts the relaunch notice","r":["new address goes on the site and nowhere else","anything circulating before then is not us","bookmark this before someone gets got"]},{"n":27,"cat":"CTA","hook":"Donate directly, skip us.","t":"Main account posts the direct donate link","r":["skip us entirely. that's genuinely the point.","donate.searchdogfoundation.org","you don't need to hold anything to help"]},{"n":28,"cat":"CTA","hook":"Post your rescue. Reply with a real photo.","t":"Main account asks people to post their rescue","r":["[attach a photo of your actual dog]","here's mine 🐾","the ones nobody wanted are the best ones"]},{"n":29,"cat":"CTA","hook":"Name a dog that was too much for someone else.","t":"Main account posts the quote-tweet bait","r":["mine was returned twice before i got him","[your dog's name and one line about them]","every good dog was too much for somebody first"]},{"n":30,"cat":"CTA","hook":"The closer. Quote it, don't just like it.","t":"Main account posts the closing line","r":["quote this one, don't just like it","the chart and the counter. only relationship that matters.","🐾"]}];
+
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,btn){navigator.clipboard.writeText(t).then(function(){
+    var o=btn.textContent;btn.textContent="Copied";setTimeout(function(){btn.textContent=o;},1300);});}
+
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var c=document.createElement("div");
+      c.className="card"+(d.cat==="NEVER"?" never":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+
+      if(KIND==="replies"){
+        c.innerHTML=head+
+          '<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(txt,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(txt)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(txt,this);});
+          box.appendChild(row);
+        });
+      } else {
+        var isNever=d.cat==="NEVER";
+        c.innerHTML=head+
+          '<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (isNever?'':'<div class="count">'+d.t.length+' / 280</div>')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (isNever?'':'<div class="btns">'+
+            '<button class="b-main">Copy reply</button>'+
+            '<button class="b-alt">Copy notes</button>'+
+            '<a class="b-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(d.t)+'">Open in X</a>'+
+          '</div>');
+        if(!isNever){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){
+      active=cat;
+      [].forEach.call(filters.children,function(x){x.className="";});
+      b.className="on";render();
+    });
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

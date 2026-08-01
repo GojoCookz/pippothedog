@@ -9,10 +9,23 @@
 // is real server-side protection, not a client-side prompt.
 
 export const config = {
-  matcher: ["/marketing", "/community", "/marketing.html", "/community.html"],
+  matcher: [
+    "/marketing", "/marketing.html",
+    "/amplify", "/amplify.html",
+    "/raid", "/raid.html",
+  ],
 };
 
-const PASSWORD = "Pippo67";
+// Tier 1 is deliberately on its own password. If the community password
+// leaks, the main-account kit is still closed.
+const PASSWORDS = {
+  "/marketing": "PippoMain67",
+  "/amplify": "Pippo67",
+  "/raid": "Pippo67",
+};
+function passwordFor(path) {
+  return PASSWORDS[path.replace(/\.html$/, "")] || null;
+}
 const SECRET = "pippo-kit-9f3a1c7e-do-only-good-everyday";
 const COOKIE = "pippo_kit";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
@@ -159,6 +172,8 @@ const NO_STORE = {
 export default async function middleware(request) {
   const url = new URL(request.url);
   const path = url.pathname;
+  const expected = passwordFor(path);
+  if (!expected) return; // not a gated path
 
   // 1. submitted the form
   if (request.method === "POST") {
@@ -170,7 +185,7 @@ export default async function middleware(request) {
       supplied = "";
     }
 
-    if (safeEqual(supplied, PASSWORD)) {
+    if (expected && safeEqual(supplied, expected)) {
       const token = await makeToken();
       return new Response(null, {
         status: 303,
