@@ -1,47 +1,194 @@
-// Edge Middleware - HTTP Basic Auth for the internal marketing kits.
-// Runs on Vercel's edge before any file is served, so the HTML never
-// reaches the browser unless the password is correct.
+// Edge Middleware - branded password gate for the internal marketing kits.
+//
+// Flow:
+//   GET  with a valid signed cookie  -> pass through to the static file
+//   GET  without one                 -> return the styled login page
+//   POST with the right password     -> set a signed cookie, redirect back
+//
+// The kit HTML is never sent to the browser without a valid cookie, so this
+// is real server-side protection, not a client-side prompt.
 
 export const config = {
   matcher: ["/marketing", "/community", "/marketing.html", "/community.html"],
 };
 
 const PASSWORD = "Pippo67";
-const REALM = 'Basic realm="PIPPO internal kit", charset="UTF-8"';
+const SECRET = "pippo-kit-9f3a1c7e-do-only-good-everyday";
+const COOKIE = "pippo_kit";
+const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
-/** constant-time-ish compare so the response time does not leak the password */
+const enc = new TextEncoder();
+
+async function hmac(value) {
+  const key = await crypto.subtle.importKey(
+    "raw", enc.encode(SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, enc.encode(value));
+  return Array.from(new Uint8Array(sig)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 function safeEqual(a, b) {
-  if (typeof a !== "string" || typeof b !== "string") return false;
-  if (a.length !== b.length) return false;
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
   let diff = 0;
   for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
 
-export default function middleware(request) {
-  const header = request.headers.get("authorization") || "";
-  const [scheme, encoded] = header.split(" ");
+async function makeToken() {
+  const exp = String(Date.now() + MAX_AGE * 1000);
+  return exp + "." + (await hmac(exp));
+}
 
-  if (scheme === "Basic" && encoded) {
-    let decoded = "";
+async function validToken(token) {
+  if (!token || token.indexOf(".") === -1) return false;
+  const i = token.indexOf(".");
+  const exp = token.slice(0, i);
+  const sig = token.slice(i + 1);
+  if (!/^\d+$/.test(exp) || Number(exp) < Date.now()) return false;
+  return safeEqual(sig, await hmac(exp));
+}
+
+function readCookie(request, name) {
+  const raw = request.headers.get("cookie") || "";
+  for (const part of raw.split(";")) {
+    const kv = part.trim();
+    const eq = kv.indexOf("=");
+    if (eq !== -1 && kv.slice(0, eq) === name) return decodeURIComponent(kv.slice(eq + 1));
+  }
+  return null;
+}
+
+function loginPage(path, failed) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B0908">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - Internal</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    min-height:100dvh;display:grid;place-items:center;padding:1.5rem;
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;color:#F2E9DC;
+    background:
+      radial-gradient(900px 520px at 50% -10%, rgba(219,176,140,.16), transparent 62%),
+      radial-gradient(620px 380px at 82% 18%, rgba(201,142,73,.09), transparent 60%),
+      #0B0908;
+  }
+  .box{
+    width:min(100%,384px);text-align:center;
+    background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
+    border:1px solid rgba(219,176,140,.22);border-radius:22px;
+    padding:2.3rem 1.8rem 1.9rem;
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 40px 80px -40px rgba(0,0,0,.95);
+  }
+  .avatar{
+    width:66px;height:66px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1.15rem;
+    border:1px solid rgba(219,176,140,.35);box-shadow:0 10px 30px -14px rgba(219,176,140,.7);
+  }
+  .kicker{
+    display:block;font-size:.63rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:#A99B89;margin-bottom:.6rem;
+  }
+  h1{font-size:1.5rem;font-weight:800;letter-spacing:-.035em;line-height:1.15}
+  h1 em{font-style:normal;color:#DBB08C}
+  p.sub{font-size:.85rem;line-height:1.6;color:#A99B89;margin:.6rem auto 1.5rem;max-width:30ch}
+  form{display:flex;flex-direction:column;gap:.7rem}
+  input{
+    width:100%;font-family:inherit;font-size:1rem;color:#F2E9DC;
+    background:rgba(0,0,0,.42);border:1px solid rgba(219,176,140,.28);
+    border-radius:12px;padding:.92rem 1.05rem;min-height:50px;
+    text-align:center;letter-spacing:.06em;transition:border-color .16s,box-shadow .16s;
+  }
+  input::placeholder{color:#7E756A;letter-spacing:.02em}
+  input:focus{
+    outline:none;border-color:#DBB08C;
+    box-shadow:0 0 0 3px rgba(219,176,140,.16);
+  }
+  button{
+    width:100%;font-family:inherit;font-size:.94rem;font-weight:800;cursor:pointer;
+    background:#DBB08C;color:#1A1208;border:none;border-radius:999px;
+    padding:.9rem 1rem;min-height:50px;
+    box-shadow:0 12px 30px -12px rgba(219,176,140,.85);
+    transition:background .16s,transform .12s;
+  }
+  button:hover{background:#F0D9BE}
+  button:active{transform:scale(.98)}
+  .err{
+    display:${failed ? "block" : "none"};
+    margin-bottom:.9rem;font-size:.8rem;font-weight:700;color:#F0B5A0;
+    background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.34);
+    border-radius:10px;padding:.6rem .8rem;
+  }
+  .foot{margin-top:1.3rem;font-size:.68rem;letter-spacing:.03em;color:#6E6659}
+  .foot a{color:#94897C;text-decoration:none;border-bottom:1px solid rgba(219,176,140,.24)}
+  .foot a:hover{color:#DBB08C}
+</style>
+</head>
+<body>
+  <main class="box">
+    <img class="avatar" src="/logo-pippo.jpg" alt="Pippo">
+    <span class="kicker">Internal</span>
+    <h1>$PIPPO <em>marketing kit</em></h1>
+    <p class="sub">This one is not public. Enter the password to continue.</p>
+    <div class="err">Wrong password. Try again.</div>
+    <form method="POST" action="${path}">
+      <input type="password" name="password" placeholder="Password" autocomplete="current-password"
+             autofocus required aria-label="Password">
+      <button type="submit">Unlock</button>
+    </form>
+    <p class="foot"><a href="/">&#8592; back to pippothedog.vercel.app</a></p>
+  </main>
+</body>
+</html>`;
+}
+
+const NO_STORE = {
+  "Content-Type": "text/html; charset=utf-8",
+  "Cache-Control": "no-store, max-age=0",
+  "X-Robots-Tag": "noindex, nofollow",
+};
+
+export default async function middleware(request) {
+  const url = new URL(request.url);
+  const path = url.pathname;
+
+  // 1. submitted the form
+  if (request.method === "POST") {
+    let supplied = "";
     try {
-      decoded = atob(encoded);
+      const form = await request.formData();
+      supplied = String(form.get("password") || "");
     } catch (_) {
-      decoded = "";
+      supplied = "";
     }
-    // accept any username, only the password matters
-    const separator = decoded.indexOf(":");
-    const supplied = separator === -1 ? "" : decoded.slice(separator + 1);
-    if (safeEqual(supplied, PASSWORD)) return; // continue to the static file
+
+    if (safeEqual(supplied, PASSWORD)) {
+      const token = await makeToken();
+      return new Response(null, {
+        status: 303,
+        headers: {
+          Location: path,
+          "Cache-Control": "no-store",
+          "Set-Cookie":
+            `${COOKIE}=${encodeURIComponent(token)}; Path=/; Max-Age=${MAX_AGE}; ` +
+            `HttpOnly; Secure; SameSite=Lax`,
+        },
+      });
+    }
+    return new Response(loginPage(path, true), { status: 401, headers: NO_STORE });
   }
 
-  return new Response("Authentication required.", {
-    status: 401,
-    headers: {
-      "WWW-Authenticate": REALM,
-      "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "no-store",
-      "X-Robots-Tag": "noindex, nofollow",
-    },
-  });
+  // 2. already unlocked
+  if (await validToken(readCookie(request, COOKIE))) return;
+
+  // 3. locked
+  return new Response(loginPage(path, false), { status: 401, headers: NO_STORE });
 }
