@@ -1,37 +1,53 @@
-// Edge Middleware - branded password gate for the internal kits.
+// Edge Middleware - layered access control for the campaign kit system.
 //
-// Three tiers, two passwords, and the tier is signed INTO the cookie so a
-// Tier 2 login can never open Tier 1.
+//   /login      PUBLIC. One password field. The password decides your scope.
+//   /hub        Shows only the tiers your scope unlocks.
+//   /marketing  T1  brand voice          scope: main,  admin
+//   /amplify    T2  reply to our posts   scope: comm,  admin
+//   /raid       T3  KOL replies          scope: comm,  admin
+//   /press      T4  journalists          scope: press, admin
+//   /ops        ADMIN ONLY  playbooks, scripts, homework, gameplay
 //
-//   /marketing  Tier 1  main account only   KIT_PW_MAIN   scope "main"
-//   /amplify    Tier 2  community           KIT_PW_COMM   scope "comm"
-//   /raid       Tier 3  community           KIT_PW_COMM   scope "comm"
-//
-// The kit HTML is never sent to the browser without a valid, correctly
-// scoped cookie, so this is real server-side protection.
+// The scope is signed into the cookie, so a lower tier can never open a
+// higher one. Passwords live in Vercel env vars and the gate fails CLOSED.
 
 export const config = {
   matcher: [
+    "/login", "/login.html",
+    "/hub", "/hub.html",
     "/marketing", "/marketing.html",
     "/amplify", "/amplify.html",
     "/raid", "/raid.html",
+    "/press", "/press.html",
+    "/ops", "/ops.html",
   ],
 };
 
-// Secrets live in Vercel environment variables, never in source.
-// If any are missing the gate fails CLOSED (503), it never falls open.
 const SECRET = process.env.KIT_SECRET;
 const COOKIE = "pippo_kit";
 const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
-const TIERS = {
-  "/marketing": { password: process.env.KIT_PW_MAIN, scope: "main", allows: ["main"] },
-  "/amplify":   { password: process.env.KIT_PW_COMM, scope: "comm", allows: ["main", "comm"] },
-  "/raid":      { password: process.env.KIT_PW_COMM, scope: "comm", allows: ["main", "comm"] },
+// scope -> which paths it may open
+const GRANTS = {
+  admin: ["/hub", "/marketing", "/amplify", "/raid", "/press", "/ops"],
+  main:  ["/hub", "/marketing"],
+  press: ["/hub", "/press"],
+  comm:  ["/hub", "/amplify", "/raid"],
 };
 
-function tierFor(path) {
-  return TIERS[path.replace(/\.html$/, "")] || null;
+// password env var -> scope it grants
+function scopeForPassword(pw) {
+  if (!pw) return null;
+  const map = [
+    [process.env.KIT_PW_ADMIN, "admin"],
+    [process.env.KIT_PW_MAIN, "main"],
+    [process.env.KIT_PW_PRESS, "press"],
+    [process.env.KIT_PW_COMM, "comm"],
+  ];
+  for (const [expected, scope] of map) {
+    if (expected && safeEqual(pw, expected)) return scope;
+  }
+  return null;
 }
 
 const enc = new TextEncoder();
@@ -56,13 +72,12 @@ async function makeToken(scope) {
   return payload + "." + (await hmac(payload));
 }
 
-/** returns the scope string if the token is authentic and unexpired, else null */
 async function tokenScope(token) {
   if (!token) return null;
   const parts = token.split(".");
   if (parts.length !== 3) return null;
   const [scope, exp, sig] = parts;
-  if (!/^[a-z]{1,12}$/.test(scope)) return null;
+  if (!GRANTS[scope]) return null;
   if (!/^\d{10,16}$/.test(exp) || Number(exp) < Date.now()) return null;
   if (!safeEqual(sig, await hmac(scope + "." + exp))) return null;
   return scope;
@@ -78,7 +93,13 @@ function readCookie(request, name) {
   return null;
 }
 
-function loginPage(path, failed, tierName) {
+const NO_STORE = {
+  "Content-Type": "text/html; charset=utf-8",
+  "Cache-Control": "no-store, max-age=0",
+  "X-Robots-Tag": "noindex, nofollow",
+};
+
+function loginPage(failed, note) {
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -86,7 +107,7 @@ function loginPage(path, failed, tierName) {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#0B0908">
 <meta name="robots" content="noindex, nofollow">
-<title>$PIPPO - Internal</title>
+<title>$PIPPO - Campaign Kit</title>
 <link rel="icon" href="/logo-pippo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -103,23 +124,23 @@ function loginPage(path, failed, tierName) {
       #0B0908;
   }
   .box{
-    width:min(100%,384px);text-align:center;
+    width:min(100%,388px);text-align:center;
     background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.02));
     border:1px solid rgba(219,176,140,.22);border-radius:22px;
     padding:2.3rem 1.8rem 1.9rem;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 40px 80px -40px rgba(0,0,0,.95);
   }
   .avatar{
-    width:66px;height:66px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1.15rem;
+    width:64px;height:64px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 1.1rem;
     border:1px solid rgba(219,176,140,.35);box-shadow:0 10px 30px -14px rgba(219,176,140,.7);
   }
   .kicker{
-    display:block;font-size:.63rem;font-weight:800;letter-spacing:.22em;
-    text-transform:uppercase;color:#A99B89;margin-bottom:.6rem;
+    display:block;font-size:.62rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:#A99B89;margin-bottom:.55rem;
   }
-  h1{font-size:1.42rem;font-weight:800;letter-spacing:-.035em;line-height:1.18}
+  h1{font-size:1.4rem;font-weight:800;letter-spacing:-.035em;line-height:1.2}
   h1 em{font-style:normal;color:#DBB08C}
-  p.sub{font-size:.85rem;line-height:1.6;color:#A99B89;margin:.6rem auto 1.5rem;max-width:30ch}
+  p.sub{font-size:.84rem;line-height:1.6;color:#A99B89;margin:.6rem auto 1.5rem;max-width:31ch}
   form{display:flex;flex-direction:column;gap:.7rem}
   input{
     width:100%;font-family:inherit;font-size:1rem;color:#F2E9DC;
@@ -140,11 +161,17 @@ function loginPage(path, failed, tierName) {
   button:active{transform:scale(.98)}
   .err{
     display:${failed ? "block" : "none"};
-    margin-bottom:.9rem;font-size:.8rem;font-weight:700;color:#F0B5A0;
+    margin-bottom:.9rem;font-size:.79rem;font-weight:700;color:#F0B5A0;
     background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.34);
     border-radius:10px;padding:.6rem .8rem;
   }
-  .foot{margin-top:1.3rem;font-size:.68rem;letter-spacing:.03em;color:#6E6659}
+  .note{
+    display:${note ? "block" : "none"};
+    margin-bottom:.9rem;font-size:.79rem;font-weight:600;color:#E8C9A6;
+    background:rgba(219,176,140,.1);border:1px solid rgba(219,176,140,.3);
+    border-radius:10px;padding:.6rem .8rem;
+  }
+  .foot{margin-top:1.25rem;font-size:.67rem;letter-spacing:.03em;color:#6E6659}
   .foot a{color:#94897C;text-decoration:none;border-bottom:1px solid rgba(219,176,140,.24)}
   .foot a:hover{color:#DBB08C}
 </style>
@@ -152,72 +179,74 @@ function loginPage(path, failed, tierName) {
 <body>
   <main class="box">
     <img class="avatar" src="/logo-pippo.jpg" alt="Pippo">
-    <span class="kicker">${tierName}</span>
-    <h1>$PIPPO <em>internal kit</em></h1>
-    <p class="sub">This one is not public. Enter the password to continue.</p>
-    <div class="err">Wrong password for this kit. Try again.</div>
-    <form method="POST" action="${path}">
+    <span class="kicker">Campaign Kit</span>
+    <h1>$PIPPO <em>internal</em></h1>
+    <p class="sub">Your password decides what you can see. One field, no username.</p>
+    <div class="note">${note || ""}</div>
+    <div class="err">Not a valid password.</div>
+    <form method="POST" action="/login">
       <input type="password" name="password" placeholder="Password" autocomplete="current-password"
              autofocus required aria-label="Password">
-      <button type="submit">Unlock</button>
+      <button type="submit">Enter</button>
     </form>
-    <p class="foot"><a href="/">&#8592; back to pippothedog.vercel.app</a></p>
+    <p class="foot"><a href="/">&#8592; pippothedog.vercel.app</a></p>
   </main>
 </body>
 </html>`;
 }
 
-const NO_STORE = {
-  "Content-Type": "text/html; charset=utf-8",
-  "Cache-Control": "no-store, max-age=0",
-  "X-Robots-Tag": "noindex, nofollow",
-};
-
-const TIER_NAME = { main: "Tier 1 - main account", comm: "Tier 2 - community" };
-
 export default async function middleware(request) {
-  const path = new URL(request.url).pathname;
-  const tier = tierFor(path);
-  if (!tier) return; // not a gated path
+  const path = new URL(request.url).pathname.replace(/\.html$/, "") || "/";
 
-  // fail closed if the deployment is misconfigured
-  if (!SECRET || !tier.password) {
+  if (!SECRET) {
     return new Response("Gate not configured.", {
       status: 503,
       headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex" },
     });
   }
 
-  const name = TIER_NAME[tier.scope] || "Internal";
-
-  // 1. submitted the form
-  if (request.method === "POST") {
+  // ---- login form submitted ----
+  if (path === "/login" && request.method === "POST") {
     let supplied = "";
     try {
       supplied = String((await request.formData()).get("password") || "");
     } catch (_) {
       supplied = "";
     }
-
-    if (safeEqual(supplied, tier.password)) {
-      return new Response(null, {
-        status: 303,
-        headers: {
-          Location: path,
-          "Cache-Control": "no-store",
-          "Set-Cookie":
-            `${COOKIE}=${encodeURIComponent(await makeToken(tier.scope))}; Path=/; ` +
-            `Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
-        },
-      });
+    const scope = scopeForPassword(supplied);
+    if (scope) {
+      const h = new Headers({ Location: "/hub", "Cache-Control": "no-store" });
+      h.append("Set-Cookie",
+        `${COOKIE}=${encodeURIComponent(await makeToken(scope))}; Path=/; ` +
+        `Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`);
+      h.append("Set-Cookie",
+        `pippo_scope=${scope}; Path=/; Max-Age=${MAX_AGE}; Secure; SameSite=Lax`);
+      return new Response(null, { status: 303, headers: h });
     }
-    return new Response(loginPage(path, true, name), { status: 401, headers: NO_STORE });
+    return new Response(loginPage(true, ""), { status: 401, headers: NO_STORE });
   }
 
-  // 2. already unlocked at a sufficient tier
   const scope = await tokenScope(readCookie(request, COOKIE));
-  if (scope && tier.allows.indexOf(scope) !== -1) return;
 
-  // 3. locked
-  return new Response(loginPage(path, false, name), { status: 401, headers: NO_STORE });
+  // ---- the login page itself ----
+  if (path === "/login") {
+    if (scope) {
+      return new Response(null, { status: 303, headers: { Location: "/hub", "Cache-Control": "no-store" } });
+    }
+    return new Response(loginPage(false, ""), { status: 200, headers: NO_STORE });
+  }
+
+  // ---- everything else needs a scope that grants this path ----
+  if (!scope) {
+    return new Response(loginPage(false, ""), { status: 401, headers: NO_STORE });
+  }
+  if ((GRANTS[scope] || []).indexOf(path) === -1) {
+    return new Response(
+      loginPage(false, "Your access level does not include that page. Sign in with a different password."),
+      { status: 403, headers: NO_STORE }
+    );
+  }
+
+  // authorised - let the static file through
+  return;
 }

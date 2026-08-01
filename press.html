@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - Tier 4 Press</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Tier 4 &middot; journalists &middot; handle with care</span>
+    <h1>The <em>press kit.</em></h1>
+    <p class="sub">Targets ranked by likelihood, templates per vertical, and the rules that decide whether this lands or backfires. The token is never the story - the dogs are.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>Before you email anyone</h2>
+    <div class="rules">
+      <div class="rule"><b>A receipt, or nothing</b><p>"We plan to donate" is not a story. "We donated $X, here is the hash" is. You get one first impression per outlet.</p></div>
+      <div class="rule"><b>Dogs first, token last</b><p>No journalist writes about a fee split. They write about a shelter dog that found someone alive.</p></div>
+      <div class="rule"><b>Volunteer the conflict</b><p>Say plainly that you benefit from coverage. Admitting it is what makes the rest credible.</p></div>
+      <div class="rule"><b>Never send SDF photos</b><p>Attribution is not a licence. Offer to connect them to SDF and let them request images properly.</p></div>
+      <div class="rule"><b>Sequence, do not blast</b><p>Warmest two outlets first. One outlet covering it makes the next pitch ten times easier.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>Warmest lead is the Ventura County Star</b> - SDF is headquartered in Santa Paula, CA. Local paper, local charity, unusual funding source.<br><br><b>Second is Protos</b> - they already covered Hank Wyatt's testimony, so the reporter knows the name.<br><br><b>Card 16 is the gate.</b> Nothing else on this page matters until a real donation has cleared.</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="Notes before sending", DATA=[{"n":1,"cat":"Tier A target","hook":"WARMEST LEAD. SDF is headquartered in Santa Paula, CA - this is their local paper.","t":"Ventura County Star / VCStar.com\nDesk: local news, community\nAngle: local nonprofit receives unusual funding from an internet community\nWhy they bite: hyper-local charity story with a novel hook. Low crypto literacy required.\nApproach: lead with SDF and the dogs. Mention the token in the final line only.","img":"Send only after a receipt exists. Attach the tx and the SDF acknowledgement."},{"n":2,"cat":"Tier A target","hook":"Already covered Hank Wyatt's testimony. The reporter knows the name.","t":"Protos (protos.com)\nDesk: crypto investigations\nAngle: SafeMoon's former CTO resurfaces building a charity token\nWhy they bite: they covered the Karony trial and quoted Wyatt directly. Continuity story.\nApproach: honest framing only - \"left in 2021, never charged, testified for the prosecution.\" Do not overstate.","img":"Expect them to raise the leaked audio. Have an answer ready before you send."},{"n":3,"cat":"Tier A target","hook":"The single best emotional-story outlet for the dogs.","t":"The Dodo (thedodo.com)\nDesk: animal stories\nAngle: the shelter dogs called \"too much\" that became disaster search dogs\nWhy they bite: this is exactly their format. Emotional, visual, shareable.\nApproach: pitch the DOGS. Cole and Keila. Do not mention crypto in the subject line.","img":"Needs SDF photo permission first. Do not send SDF images without it."},{"n":4,"cat":"Tier A target","hook":"Crypto press with an appetite for the counter-narrative.","t":"DL News (dlnews.com)\nDesk: crypto features\nAngle: a memecoin that actually donated, with on-chain proof\nWhy they bite: they cover the industry critically and like verifiable claims.\nApproach: lead with the receipt and the fact SDF has NOT endorsed you. The disclosure is the story.","img":"The transparency angle is the pitch. Do not dress it up."},{"n":5,"cat":"Tier B target","hook":"Large reach, harder to land, needs a real number.","t":"Decrypt (decrypt.co)\nDesk: culture / features\nAngle: Robinhood named three dogs. Doge, Shiba, Pippo.\nWhy they bite: strong lore hook and a named brand in the headline.\nApproach: the Robinhood angle is the door. The charity is the substance.","img":"Screenshot the 2023 Robinhood reply to Pippo. That is the artifact."},{"n":6,"cat":"Tier B target","hook":"Covers charity/impact in crypto specifically.","t":"Cointelegraph (cointelegraph.com)\nDesk: adoption / social impact\nAngle: creator fees routed to a disaster search dog nonprofit\nWhy they bite: they run charity-crypto stories regularly.\nApproach: mechanism first. Explain the fee split in one sentence.","img":"Have a diagram of the fee flow ready as an image."},{"n":7,"cat":"Tier B target","hook":"Newsletter, huge open rates, informal tone.","t":"Milk Road (milkroad.com)\nDesk: daily newsletter\nAngle: the dog coin funding actual rescue dogs\nWhy they bite: light, human, shareable. Fits their voice perfectly.\nApproach: keep the pitch under 120 words. They skim.","img":"One dog photo, one number, one link. Nothing else."},{"n":8,"cat":"Tier B target","hook":"Local to Phoenix, where GBACK operates.","t":"Phoenix New Times / AZCentral\nDesk: local business, culture\nAngle: local crypto project funds national disaster relief dogs\nWhy they bite: local angle if GBACK's Phoenix base is part of the story.\nApproach: only pitch this if the GBACK partnership is confirmed and public.","img":"Hold until the partnership is signed. Do not pre-announce."},{"n":9,"cat":"Tier C target","hook":"Impact investing press. Slow, but high credibility.","t":"ImpactAlpha (impactalpha.com) / Triple Pundit\nDesk: impact investing, ESG\nAngle: on-chain verified charitable giving without an annual report\nWhy they bite: the verifiability thesis is genuinely novel to them.\nApproach: dry, factual, no memes. Different voice entirely.","img":"No dog memes. Send the transparency architecture."},{"n":10,"cat":"Tier C target","hook":"Pet vertical, evergreen, low urgency.","t":"Dogster / Modern Dog / BarkPost\nDesk: features\nAngle: eight rescue dogs with names, jobs and a memorial wall\nWhy they bite: evergreen content, always hungry.\nApproach: offer them the whole Hall of Fame as ready-made content.","img":"This is a content-gift pitch, not a news pitch. Make it zero-effort for them."},{"n":11,"cat":"Template","hook":"THE MAIN PITCH. Use for dog and local outlets. Never mentions crypto until line 4.","t":"Subject: The shelter dogs rejected for being \"too much\"\n\nHi [NAME],\n\nOut of every thirty dogs the National Disaster Search Dog Foundation evaluates, one becomes a disaster search dog. The other twenty-nine are never sent back - every one gets a home or another working career, for life.\n\nThe ones that make it were usually surrendered for being too energetic, too intense, too much for a normal household. Those exact traits are what let them clear 15,000 square feet of collapsed building in twenty minutes.\n\nWe're a small online community that has donated $____ to SDF and published every transaction publicly. We are not affiliated with them and they have not endorsed us - we're donors, nothing more.\n\nHappy to share the dogs' stories, the receipts, or put you in touch with SDF directly.\n\n[NAME]\n[LINK]","img":"Fill the blank with a REAL number. Do not send this without one."},{"n":12,"cat":"Template","hook":"For crypto press. Leads with the disclosure, which is the differentiator.","t":"Subject: A memecoin donated $____ and published every transaction\n\nHi [NAME],\n\nMost charity tokens announce a pledge. We donated first, published the transaction hash, and only then contacted the charity.\n\nThe recipient is the National Disaster Search Dog Foundation, a 501(c)(3) that retrains shelter dogs into FEMA disaster search dogs. They have not endorsed us. We say so on the site, in writing, unprompted.\n\nThe wallet is public. Every distribution is on-chain. If SDF ever asks us to stop using their material, we stop the same day.\n\nThe full donation history and the eight dogs we've profiled are at [LINK].\n\n[NAME]","img":"The 'they have not endorsed us' line is why this works. Keep it."},{"n":13,"cat":"Template","hook":"The Hank angle. Only send with documentation attached.","t":"Subject: SafeMoon's former CTO is building again\n\nHi [NAME],\n\nHenry \"Hank\" Wyatt was SafeMoon's CTO from February to September 2021. He resigned, was never charged, and testified for the prosecution at Braden Karony's criminal trial in May 2025.\n\nHe now runs CoinBarrel, a Solana launchpad, and is involved in a project routing trading fees to a disaster search dog charity.\n\nI'm not pitching a redemption story and I'm not going to overstate his role. The court record is public and I'm happy to point you to it. If it's interesting, he may be open to talking.\n\n[NAME]","img":"Do NOT send without confirming Hank consents to press. Expect the leaked audio to come up."},{"n":14,"cat":"Template","hook":"Follow-up. Send once, seven days later. Never twice.","t":"Subject: Re: [ORIGINAL SUBJECT]\n\nHi [NAME],\n\nFollowing up once in case this got buried - no worries at all if it isn't for you.\n\nSince I wrote, the total to SDF is now $____ and [ONE NEW FACT].\n\nHappy to send the receipts or drop it entirely.\n\n[NAME]","img":"One follow-up maximum. A second one gets you filtered permanently."},{"n":15,"cat":"Template","hook":"When a journalist asks the hard question. Have this ready.","t":"On the obvious question - yes, we benefit if this gets attention. I'm not going to pretend otherwise.\n\nWhat I'd point at is the order of operations. We donated before we contacted SDF, we published the wallet before we published a price, and we state on our own homepage that they have not endorsed us. Any of those could have been left out and nobody would have known.\n\nEverything is verifiable. If any of it doesn't check out, that's a fair story to write and I'd rather you write it than not.","img":"Never get defensive. Volunteering the conflict is what makes it survivable."},{"n":16,"cat":"Rule","hook":"The rule that overrides everything else.","t":"NEVER PITCH BEFORE A REAL DONATION HAS CLEARED.\n\n\"We plan to donate\" is not a story - it is a press release nobody runs. \"We donated $X, here is the transaction hash\" is a story.\n\nYou get one first impression with each outlet. Spending it on an intention instead of a receipt is the single most expensive mistake available here.","img":"This card is the gate. Nothing else on this page matters until it is satisfied."},{"n":17,"cat":"Rule","hook":"Photo rights. This can end the whole campaign.","t":"DO NOT SEND SDF PHOTOS TO PRESS WITHOUT WRITTEN PERMISSION.\n\nUsing their images on our own site with credit is one risk. Supplying them to a publication for reproduction is a different and much larger one, and it drags SDF into a dispute they never agreed to.\n\nOffer to connect the journalist to SDF directly and let them request images through the proper channel.","img":"Attribution is not a licence. This is the difference between a takedown and a lawsuit."},{"n":18,"cat":"Rule","hook":"What to do the moment a reporter replies.","t":"1. Reply within two hours, even if only to acknowledge\n2. Never send a price, a chart or a contract address unless asked\n3. Offer SDF's contact so they can verify independently - this builds enormous trust\n4. Answer the hostile question directly, once, using card 15\n5. Never ask to review the piece before publication\n6. If they publish something unflattering but accurate, do not argue publicly","img":"Point 3 is the one that separates real projects from promoters."},{"n":19,"cat":"Rule","hook":"Embargo and sequencing. Do not blast everyone at once.","t":"SEQUENCE, DO NOT BLAST.\n\nWeek 1: Ventura County Star + Protos (warmest, most specific)\nWeek 2: The Dodo + DL News\nWeek 3: whoever has not replied gets ONE follow-up\nWeek 4: Tier B, referencing any coverage that landed\n\nOne outlet covering it makes the next pitch ten times easier. Simultaneous blasts make you look like a PR spray and every editor can tell.","img":"Coverage compounds. Patience is the whole strategy."},{"n":20,"cat":"Rule","hook":"What never goes in a pitch.","t":"NEVER INCLUDE:\n- price, market cap or chart\n- \"early\", \"opportunity\", \"potential\", \"to the moon\"\n- return projections of any kind\n- the phrase \"partnership with SDF\" - we have no partnership\n- unverifiable claims about anyone's background\n- more than one link\n\nA journalist who smells a promoter stops reading at the first number.","img":"If the email would work as a shill post, it will not work as a pitch."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

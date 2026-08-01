@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#DBB08C">
 <meta name="robots" content="noindex, nofollow">
-<title>$PIPPO - KOL Reply Kit</title>
-<link rel="icon" href="logo-pippo.jpg">
+<title>$PIPPO - Tier 3 KOL Replies</title>
+<link rel="icon" href="/logo-pippo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
@@ -141,119 +141,113 @@
   .playbook{padding-top:1.4rem}
   .playbook h2{margin-bottom:1.1rem}
 
-  .trigger{
-    font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
-    color:var(--copper);margin-bottom:.1rem;
-  }
-  .reply{
-    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
-    padding:.75rem .9rem;font-size:.88rem;line-height:1.5;color:var(--cream);
-    white-space:pre-wrap;word-break:break-word;display:flex;gap:.7rem;align-items:flex-start;
-  }
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
   .reply + .reply{margin-top:.45rem}
-  .reply .rn{
-    flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
-    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem;
-  }
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
   .reply .rt{flex:1 1 auto}
-  .reply button{
-    flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
     background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
-    border-radius:999px;padding:.3rem .62rem;min-height:30px;
-  }
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
   .reply button:hover{background:rgba(219,176,140,.24)}
-  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
-  .skip:focus{left:0}
   .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
   .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
   .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <main id="main" class="wrap">
   <header>
-    <span class="eyebrow">Tier 3 &middot; Replying under other accounts</span>
+    <span class="eyebrow">Tier 3 &middot; replying under other accounts</span>
     <h1>Other people's <em>replies.</em></h1>
-    <p class="sub">For dropping under big accounts. These carry the ticker, because here you are introducing $PIPPO to people who have never heard of it. Match the reply to what they actually posted. Relevance is the entire game.</p>
+    <p class="sub">For dropping under big accounts. These carry the ticker. Match the reply to what they actually posted - relevance is the entire game.</p>
     <div class="tabs">
-      <span class="tab on">Tier 3</span>
-      <a class="tab" href="/amplify">Tier 2 &middot; Amplify</a>
-      <a class="tab ghost" href="/">&#8592; site</a>
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
     </div>
   </header>
 
   <div class="playbook">
     <h2>Read this or you will get the account limited</h2>
     <div class="rules">
-      <div class="rule"><b>Relevance first, always</b><p>Find the card that matches what they posted about. A dog reply under a dog post works. A ticker under an unrelated thread is spam and gets reported.</p></div>
-      <div class="rule"><b>One reply per account per day</b><p>Never reply to the same KOL twice in a day. Never have three of us reply to the same post.</p></div>
-      <div class="rule"><b>Never first in the replies</b><p>Being the instant top reply with a ticker is the most reportable thing you can do. Wait. Let the thread breathe.</p></div>
-      <div class="rule"><b>Do not argue</b><p>One reply. If they push back, like it and leave. Winning is worth less than looking calm.</p></div>
-      <div class="rule"><b>Card 30 is the only rule that cannot bend</b><p>No ticker on grief. No ticker on live disasters. Ever.</p></div>
+      <div class="rule"><b>Relevance first, always</b><p>Find the card that matches what they posted about. A ticker under an unrelated thread is spam and gets reported.</p></div>
+      <div class="rule"><b>One reply per account per day</b><p>Never reply to the same KOL twice in a day.</p></div>
+      <div class="rule"><b>Never first in the replies</b><p>Being the instant top reply with a ticker is the most reportable thing you can do. Wait.</p></div>
+      <div class="rule"><b>Do not argue</b><p>One reply. If they push back, like it and leave.</p></div>
+      <div class="rule"><b>Card 30 cannot bend</b><p>No ticker on grief. No ticker on live disasters. Ever.</p></div>
     </div>
   </div>
-
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
-
-  <div class="note"><b>The fastest way to kill this is to be the ticker guy.</b> Every card here is written so it reads as a person who likes dogs and happens to mention a token, not a bot with a bag. If you cannot find a relevant card, post nothing.
-    <br><br>
-    <b>Card 30 exists so nobody has to guess.</b> Someone's dog died, or a disaster with real casualties, means you like the post and move on. No ticker, no link, no paw. There is no version of that which is acceptable.
-    <br><br>
-    <b>Vary your accounts and your timing.</b> Same reply, same minute, five accounts is the single clearest inauthentic-behaviour signal X has.</div>
+  <div class="note"><b>The fastest way to kill this is to be the ticker guy.</b> If you cannot find a relevant card, post nothing.<br><br><b>Card 30 exists so nobody has to guess.</b> There is no version of disaster-jacking that is acceptable.</div>
 </main>
 
 <script>
 (function(){
   "use strict";
-  var KIND = "posts";
-  var LABEL = "Notes";
-  var DATA = [{"n":1,"cat":"Dog post","hook":"KOL posts a photo of their dog","t":"certified good boy. genuinely the whole thesis of $PIPPO 🐾","img":"Like the post first. Never reply-and-run."},{"n":2,"cat":"Dog post","hook":"KOL posts a rescue or adoption photo","t":"every dog like this was too much for somebody once. $PIPPO is built on the ones that got given up.","img":"Only if the dog is a rescue. Do not say this about a breeder puppy."},{"n":3,"cat":"Charity","hook":"KOL posts about giving or donating","t":"$PIPPO funds the Search Dog Foundation - shelter dogs retrained to find people under rubble. every receipt is public.","img":"Attach a receipt screenshot if we have one live."},{"n":4,"cat":"Charity","hook":"KOL is sceptical of charity tokens","t":"most are nothing, you're right. $PIPPO donated before saying a single word to the charity and posted the receipt. that's the only difference that matters.","img":"No image. Do not argue past one reply."},{"n":5,"cat":"Robinhood","hook":"KOL posts Robinhood or HOOD news","t":"robinhood has acknowledged exactly three dogs. doge, shiba, and pippo. $PIPPO is the third one.","img":"No image needed."},{"n":6,"cat":"Robinhood","hook":"KOL posts about Vlad Tenev","t":"vlad named a conference room #DoOnlyGoodEveryday back in 2015. $PIPPO is just doing what the sign says.","img":"No image needed."},{"n":7,"cat":"Robinhood","hook":"Someone quotes the original Pippo tweet","t":"\"pippo we have a lot in common\" - @RobinhoodApp, 2023. that one sentence is the entire origin of $PIPPO.","img":"Screenshot of the original tweet."},{"n":8,"cat":"Sceptic","hook":"\"memecoins are worthless\"","t":"broadly true. $PIPPO at least has a hall of fame of eight real search dogs and a public donation wallet. judge it on that, not the category.","img":"Link the site. One reply only, then stop."},{"n":9,"cat":"Sceptic","hook":"\"what's the utility\"","t":"the utility is a donation wallet you can read on-chain. $PIPPO, every receipt public, nothing hidden.","img":"No image needed."},{"n":10,"cat":"Sceptic","hook":"\"is this a rug\"","t":"fair question. $PIPPO's dogs are real, sourced from the Search Dog Foundation's own profiles, and every card links back. read it and decide.","img":"Link the Hall of Fame directly."},{"n":11,"cat":"Discovery","hook":"\"what are you watching\" / \"what's undervalued\"","t":"$PIPPO. dog coin actually funding disaster search dogs. not advice, just the one i like.","img":"No image needed."},{"n":12,"cat":"Discovery","hook":"KOL asks for a coin with a real story","t":"$PIPPO. shelter dogs rejected for being \"too much\", retrained to find people buried alive. the roster is eight real dogs with names.","img":"Screenshot of the Hall of Fame grid."},{"n":13,"cat":"Rescue","hook":"KOL posts about shelters or adoption","t":"1 in 30 shelter dogs makes it as a search dog. the other 29 aren't sent back - every one gets a home or another job, for life. that's what $PIPPO funds.","img":"No image needed."},{"n":14,"cat":"Rescue","hook":"KOL posts about a difficult or high-energy dog","t":"the \"too much\" ones are the ones that end up finding people under collapsed buildings. that's the whole $PIPPO thing 🐾","img":"No image needed."},{"n":15,"cat":"Rescue","hook":"KOL posts about pit bulls or breed stigma","t":"$PIPPO's roster has emmett - an amstaff picked up as a stray, the breed most likely to be put down in a US shelter. he searches collapsed buildings for LAFD now.","img":"Emmett's card. Credit SDF."},{"n":16,"cat":"Rescue","hook":"KOL posts a working or service dog","t":"trained search dogs clear 15,000 sq ft off leash in twenty minutes, into the part no human can reach. $PIPPO funds the org that trains them.","img":"No image needed."},{"n":17,"cat":"Doge lineage","hook":"KOL posts about DOGE","t":"doge walked so $PIPPO could donate. the dogecoin foundation gave 1M DOGE to dog welfare - same lineage, same motto.","img":"No image needed."},{"n":18,"cat":"Doge lineage","hook":"KOL posts about SHIB","t":"doge. shiba. pippo. robinhood's only three. $PIPPO is the third one and the only one with a memorial wall.","img":"No image needed."},{"n":19,"cat":"Doge lineage","hook":"Someone says \"we need a new dog coin\"","t":"$PIPPO. except the dogs are real and they have names, deployments and a memorial wall.","img":"No image needed."},{"n":20,"cat":"Low effort","hook":"gm posts","t":"gm 🐾 $PIPPO","img":"Use sparingly. Two of these a day, maximum."},{"n":21,"cat":"Low effort","hook":"Generic engagement bait","t":"$PIPPO 🐾","img":"Lowest-value reply here. Do not make this your main move."},{"n":22,"cat":"Low effort","hook":"\"wagmi\" / cope posting","t":"the dogs already made it. $PIPPO 🐾","img":"No image needed."},{"n":23,"cat":"Bear market","hook":"KOL posts about the market being down","t":"chart's red but the $PIPPO donation counter only moves one direction so","img":"No image needed."},{"n":24,"cat":"Bear market","hook":"KOL posts about losing money","t":"my bags are red but eight shelter dogs can find a living person under ten feet of concrete so who's really down. $PIPPO","img":"Read the room. Skip if they're genuinely upset."},{"n":25,"cat":"Discovery","hook":"KOL asks \"why this one and not the others\"","t":"because it donated first and asked permission never. $PIPPO posts every receipt publicly and states plainly that the charity hasn't endorsed it.","img":"No image needed."},{"n":26,"cat":"Discovery","hook":"KOL posts about projects that give back","t":"$PIPPO's entire pitch. or skip the token completely and go direct: donate.searchdogfoundation.org","img":"Offering the direct link builds more trust than the ticker does."},{"n":27,"cat":"Safety","hook":"Someone posts a fake or old contract address","t":"that address is not us. $PIPPO's contract is retired and relaunching on Pons - the new one goes on the site and nowhere else.","img":"Screenshot the relaunch notice from the site."},{"n":28,"cat":"Safety","hook":"Someone impersonates the account","t":"not us. $PIPPO posts the address on pippothedog.vercel.app and nowhere else. check the site before you touch anything.","img":"No image needed."},{"n":29,"cat":"Rescue","hook":"KOL posts about a dog that was returned or rehomed","t":"the best dogs are usually the ones that got returned twice. $PIPPO's whole roster is dogs somebody gave up on.","img":"No image needed."},{"n":30,"cat":"NEVER","hook":"Someone's dog has died, or a disaster with casualties","t":"DO NOT REPLY. No ticker, no link, no paw emoji. Like the post and move on. Using grief or a live disaster to sell a token is the single fastest way to burn this whole thing down, and it deserves to burn if we do it.","img":"This card exists so nobody has to guess. There is no version of this that is acceptable."}];
-
+  var KIND="posts", LABEL="Notes", DATA=[{"n":1,"cat":"Dog post","hook":"KOL posts a photo of their dog","t":"certified good boy. genuinely the whole thesis of $PIPPO 🐾","img":"Like the post first. Never reply-and-run."},{"n":2,"cat":"Dog post","hook":"KOL posts a rescue or adoption photo","t":"every dog like this was too much for somebody once. $PIPPO is built on the ones that got given up.","img":"Only if the dog is a rescue. Do not say this about a breeder puppy."},{"n":3,"cat":"Charity","hook":"KOL posts about giving or donating","t":"$PIPPO funds the Search Dog Foundation - shelter dogs retrained to find people under rubble. every receipt is public.","img":"Attach a receipt screenshot if we have one live."},{"n":4,"cat":"Charity","hook":"KOL is sceptical of charity tokens","t":"most are nothing, you're right. $PIPPO donated before saying a single word to the charity and posted the receipt. that's the only difference that matters.","img":"No image. Do not argue past one reply."},{"n":5,"cat":"Robinhood","hook":"KOL posts Robinhood or HOOD news","t":"robinhood has acknowledged exactly three dogs. doge, shiba, and pippo. $PIPPO is the third one.","img":"No image needed."},{"n":6,"cat":"Robinhood","hook":"KOL posts about Vlad Tenev","t":"vlad named a conference room #DoOnlyGoodEveryday back in 2015. $PIPPO is just doing what the sign says.","img":"No image needed."},{"n":7,"cat":"Robinhood","hook":"Someone quotes the original Pippo tweet","t":"\"pippo we have a lot in common\" - @RobinhoodApp, 2023. that one sentence is the entire origin of $PIPPO.","img":"Screenshot of the original tweet."},{"n":8,"cat":"Sceptic","hook":"\"memecoins are worthless\"","t":"broadly true. $PIPPO at least has a hall of fame of eight real search dogs and a public donation wallet. judge it on that, not the category.","img":"Link the site. One reply only, then stop."},{"n":9,"cat":"Sceptic","hook":"\"what's the utility\"","t":"the utility is a donation wallet you can read on-chain. $PIPPO, every receipt public, nothing hidden.","img":"No image needed."},{"n":10,"cat":"Sceptic","hook":"\"is this a rug\"","t":"fair question. $PIPPO's dogs are real, sourced from the Search Dog Foundation's own profiles, and every card links back. read it and decide.","img":"Link the Hall of Fame directly."},{"n":11,"cat":"Discovery","hook":"\"what are you watching\" / \"what's undervalued\"","t":"$PIPPO. dog coin actually funding disaster search dogs. not advice, just the one i like.","img":"No image needed."},{"n":12,"cat":"Discovery","hook":"KOL asks for a coin with a real story","t":"$PIPPO. shelter dogs rejected for being \"too much\", retrained to find people buried alive. the roster is eight real dogs with names.","img":"Screenshot of the Hall of Fame grid."},{"n":13,"cat":"Rescue","hook":"KOL posts about shelters or adoption","t":"1 in 30 shelter dogs makes it as a search dog. the other 29 aren't sent back - every one gets a home or another job, for life. that's what $PIPPO funds.","img":"No image needed."},{"n":14,"cat":"Rescue","hook":"KOL posts about a difficult or high-energy dog","t":"the \"too much\" ones are the ones that end up finding people under collapsed buildings. that's the whole $PIPPO thing 🐾","img":"No image needed."},{"n":15,"cat":"Rescue","hook":"KOL posts about pit bulls or breed stigma","t":"$PIPPO's roster has emmett - an amstaff picked up as a stray, the breed most likely to be put down in a US shelter. he searches collapsed buildings for LAFD now.","img":"Emmett's card. Credit SDF."},{"n":16,"cat":"Rescue","hook":"KOL posts a working or service dog","t":"trained search dogs clear 15,000 sq ft off leash in twenty minutes, into the part no human can reach. $PIPPO funds the org that trains them.","img":"No image needed."},{"n":17,"cat":"Doge lineage","hook":"KOL posts about DOGE","t":"doge walked so $PIPPO could donate. the dogecoin foundation gave 1M DOGE to dog welfare - same lineage, same motto.","img":"No image needed."},{"n":18,"cat":"Doge lineage","hook":"KOL posts about SHIB","t":"doge. shiba. pippo. robinhood's only three. $PIPPO is the third one and the only one with a memorial wall.","img":"No image needed."},{"n":19,"cat":"Doge lineage","hook":"Someone says \"we need a new dog coin\"","t":"$PIPPO. except the dogs are real and they have names, deployments and a memorial wall.","img":"No image needed."},{"n":20,"cat":"Low effort","hook":"gm posts","t":"gm 🐾 $PIPPO","img":"Use sparingly. Two of these a day, maximum."},{"n":21,"cat":"Low effort","hook":"Generic engagement bait","t":"$PIPPO 🐾","img":"Lowest-value reply here. Do not make this your main move."},{"n":22,"cat":"Low effort","hook":"\"wagmi\" / cope posting","t":"the dogs already made it. $PIPPO 🐾","img":"No image needed."},{"n":23,"cat":"Bear market","hook":"KOL posts about the market being down","t":"chart's red but the $PIPPO donation counter only moves one direction so","img":"No image needed."},{"n":24,"cat":"Bear market","hook":"KOL posts about losing money","t":"my bags are red but eight shelter dogs can find a living person under ten feet of concrete so who's really down. $PIPPO","img":"Read the room. Skip if they're genuinely upset."},{"n":25,"cat":"Discovery","hook":"KOL asks \"why this one and not the others\"","t":"because it donated first and asked permission never. $PIPPO posts every receipt publicly and states plainly that the charity hasn't endorsed it.","img":"No image needed."},{"n":26,"cat":"Discovery","hook":"KOL posts about projects that give back","t":"$PIPPO's entire pitch. or skip the token completely and go direct: donate.searchdogfoundation.org","img":"Offering the direct link builds more trust than the ticker does."},{"n":27,"cat":"Safety","hook":"Someone posts a fake or old contract address","t":"that address is not us. $PIPPO's contract is retired and relaunching on Pons - the new one goes on the site and nowhere else.","img":"Screenshot the relaunch notice from the site."},{"n":28,"cat":"Safety","hook":"Someone impersonates the account","t":"not us. $PIPPO posts the address on pippothedog.vercel.app and nowhere else. check the site before you touch anything.","img":"No image needed."},{"n":29,"cat":"Rescue","hook":"KOL posts about a dog that was returned or rehomed","t":"the best dogs are usually the ones that got returned twice. $PIPPO's whole roster is dogs somebody gave up on.","img":"No image needed."},{"n":30,"cat":"NEVER","hook":"Someone's dog has died, or a disaster with casualties","t":"DO NOT REPLY. No ticker, no link, no paw emoji. Like the post and move on. Using grief or a live disaster to sell a token is the single fastest way to burn this whole thing down, and it deserves to burn if we do it.","img":"This card exists so nobody has to guess. There is no version of this that is acceptable."}];
   var grid=document.getElementById("grid"), filters=document.getElementById("filters");
   var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
   var active="All";
-
   function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
-  function copy(t,btn){navigator.clipboard.writeText(t).then(function(){
-    var o=btn.textContent;btn.textContent="Copied";setTimeout(function(){btn.textContent=o;},1300);});}
-
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
   function render(){
     grid.innerHTML="";
     DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
       var c=document.createElement("div");
-      c.className="card"+(d.cat==="NEVER"?" never":"");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
       var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
-
       if(KIND==="replies"){
-        c.innerHTML=head+
-          '<p class="trigger">When we post</p>'+
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
           '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
-          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
-          '<div class="replies"></div>';
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
         var box=c.querySelector(".replies");
-        d.r.forEach(function(txt,i){
+        d.r.forEach(function(t,i){
           var row=document.createElement("div");
           row.className="reply";
-          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(txt)+'</span><button>Copy</button>';
-          row.querySelector("button").addEventListener("click",function(){copy(txt,this);});
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
           box.appendChild(row);
         });
       } else {
-        var isNever=d.cat==="NEVER";
-        c.innerHTML=head+
-          '<p class="why">'+esc(d.hook)+'</p>'+
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
           '<div class="tweet">'+esc(d.t)+'</div>'+
-          (isNever?'':'<div class="count">'+d.t.length+' / 280</div>')+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
           '<span class="prompt-label">'+esc(LABEL)+'</span>'+
           '<div class="prompt">'+esc(d.img)+'</div>'+
-          (isNever?'':'<div class="btns">'+
-            '<button class="b-main">Copy reply</button>'+
-            '<button class="b-alt">Copy notes</button>'+
-            '<a class="b-x" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(d.t)+'">Open in X</a>'+
-          '</div>');
-        if(!isNever){
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
           c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
           c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
         }
@@ -261,16 +255,11 @@
       grid.appendChild(c);
     });
   }
-
   cats.forEach(function(cat){
     var b=document.createElement("button");
     b.textContent=cat;
     if(cat===active)b.className="on";
-    b.addEventListener("click",function(){
-      active=cat;
-      [].forEach.call(filters.children,function(x){x.className="";});
-      b.className="on";render();
-    });
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
     filters.appendChild(b);
   });
   render();
