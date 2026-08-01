@@ -162,13 +162,16 @@
     border-radius:999px;padding:.3rem .62rem;min-height:30px;
   }
   .reply button:hover{background:rgba(219,176,140,.24)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
   .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
   .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
   .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
   <header>
     <span class="eyebrow">Tier 2 &middot; Replying to our own posts</span>
     <h1>When we post, <em>you reply.</em></h1>
@@ -199,7 +202,7 @@
     <b>Never reply to a main-account post with the ticker.</b> The main account is building a case. Replies stacked with $PIPPO underneath make it look bought.
     <br><br>
     <b>If you have nothing to add, like it and move on.</b> A quiet reply section beats an obviously coordinated one.</div>
-</div>
+</main>
 
 <script>
 (function(){

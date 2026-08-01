@@ -162,13 +162,16 @@
     border-radius:999px;padding:.3rem .62rem;min-height:30px;
   }
   .reply button:hover{background:rgba(219,176,140,.24)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
   .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
   .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
   .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
   <header>
     <span class="eyebrow">Tier 1 &middot; Main account only &middot; do not share</span>
     <h1>The <em>brand voice.</em></h1>
@@ -198,7 +201,7 @@
     <b>Fill every blank marked with underscores</b> with a real number, and never post a receipt post before the money has actually cleared.
     <br><br>
     <b>Never claim a partnership.</b> Post 21 exists so you can say the quiet part out loud. It is the highest-trust post in this set.</div>
-</div>
+</main>
 
 <script>
 (function(){

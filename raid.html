@@ -162,13 +162,16 @@
     border-radius:999px;padding:.3rem .62rem;min-height:30px;
   }
   .reply button:hover{background:rgba(219,176,140,.24)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
   .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
   .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
   .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
 </style>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
   <header>
     <span class="eyebrow">Tier 3 &middot; Replying under other accounts</span>
     <h1>Other people's <em>replies.</em></h1>
@@ -199,7 +202,7 @@
     <b>Card 30 exists so nobody has to guess.</b> Someone's dog died, or a disaster with real casualties, means you like the post and move on. No ticker, no link, no paw. There is no version of that which is acceptable.
     <br><br>
     <b>Vary your accounts and your timing.</b> Same reply, same minute, five accounts is the single clearest inauthentic-behaviour signal X has.</div>
-</div>
+</main>
 
 <script>
 (function(){
