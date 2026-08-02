@@ -20,6 +20,9 @@ export const config = {
     "/raid", "/raid.html",
     "/press", "/press.html",
     "/ops", "/ops.html",
+    "/plan", "/plan.html",
+    "/questions", "/questions.html",
+    "/presentation", "/presentation.html",
   ],
 };
 
@@ -29,7 +32,7 @@ const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 // scope -> which paths it may open
 const GRANTS = {
-  admin: ["/hub", "/marketing", "/amplify", "/raid", "/press", "/ops"],
+  admin: ["/hub", "/marketing", "/amplify", "/raid", "/press", "/ops", "/plan", "/questions", "/presentation"],
   main:  ["/hub", "/marketing"],
   press: ["/hub", "/press"],
   comm:  ["/hub", "/amplify", "/raid"],

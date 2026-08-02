@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - Presentation</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Admin only &middot; what we present</span>
+    <h1>The <em>pitch.</em></h1>
+    <p class="sub">In order. Open with the dogs, close with the dog we haven't met. The token is the middle, never the beginning or the end.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>How to deliver it</h2>
+    <div class="rules">
+      <div class="rule"><b>Open with dogs, not tokenomics</b><p>Have the Hall of Fame on screen. It is the strongest thing in the room.</p></div>
+      <div class="rule"><b>Volunteer the weakness first</b><p>Card 10. No token, no community, no donation yet. Say it before they find it.</p></div>
+      <div class="rule"><b>Name a small ask</b><p>Card 07. One introduction. Easy to grant, and it reveals if they want something bigger.</p></div>
+      <div class="rule"><b>State limits once, early</b><p>Card 14. It stops being a negotiation if it was never on the table.</p></div>
+      <div class="rule"><b>Close on the dog</b><p>Card 16. Do not let the last thing in the room be a number.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>The step-down is the story.</b> Charity rises, our cut falls, written in and verifiable. Every other project takes more as it succeeds.<br><br><b>If they push hard for revshare to holders, that tells you what they actually want from this.</b></div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="Delivery note", DATA=[{"n":1,"cat":"Open","hook":"The one line. Lead with it and stop talking.","t":"$PIPPO is not a dog coin. It's a rescue.\n\nWe fund the National Disaster Search Dog Foundation - shelter dogs rejected for being \"too much\", retrained to find people buried alive under collapsed buildings.","img":"Do not open with tokenomics. Do not open with the chart. Open with the dogs and let them ask."},{"n":2,"cat":"Open","hook":"Establish that this is real before anything else.","t":"Eight dogs. Named. Sourced from SDF's own published profiles. Two of them are on the memorial wall.\n\nLennie. Emmett. Bond. Dee. Echo. Barney. Cole. Keila.","img":"Have the Hall of Fame open on screen. This is the strongest thing in the room."},{"n":3,"cat":"Proof","hook":"The stat that reframes the whole category.","t":"1 in 30 dogs evaluated becomes a search dog.\n\nThe other 29 are never sent back. Every one gets a home or another working career, for life.\n\nNo dog SDF rescues is ever rescued twice.","img":"This is the line that converts people who don't care about crypto."},{"n":4,"cat":"Proof","hook":"What's already built. Say it as fact, not as a boast.","t":"Already shipped:\n\n- Live site, 0 accessibility violations, 600ms LCP, full CSP\n- Hall of Fame: 8 dogs, sourced, credited, with a takedown pledge\n- 4-tier internal marketing system behind server-side auth\n- 90 written posts across 3 audience tiers\n- Press kit: 10 ranked outlets, 5 templates, embargo sequence","img":"Nobody in this category has this. Most have a Telegram and a logo."},{"n":5,"cat":"Proof","hook":"The discipline is the differentiator.","t":"We state on our own homepage, unprompted, that SDF has NOT endorsed us.\n\nWe are donors. Not partners. If they ask us to remove their material, we remove it the same day.","img":"This is the credential. Volunteering the limitation is what makes everything else believable."},{"n":6,"cat":"Lore","hook":"The hook that gets attention outside crypto.","t":"Robinhood has acknowledged exactly three dogs.\n\nDoge. Shiba. Pippo.\n\nMarch 2023, their official account replied to a photo of a scruffy terrier: \"Pippo we have a lot in common.\"","img":"Screenshot ready. This is the door into mainstream and crypto press simultaneously."},{"n":7,"cat":"The ask","hook":"Small, specific, easy to say yes to.","t":"What we want from this conversation:\n\nAn introduction to The Giving Back Fund about FISCAL SPONSORSHIP.\n\nThat's it. That's the whole ask.","img":"Naming a small ask makes it easy to grant and makes it obvious if they want something larger in return."},{"n":8,"cat":"The ask","hook":"Explain why it matters so the ask lands.","t":"Why fiscal sponsorship:\n\nIf trading fees land in a wallet we control and we then donate, that's income to us first - taxed, with a capped deduction. We could owe tax on money we gave away.\n\nFiscal sponsorship under an existing 501(c)(3) means the money never becomes ours. It solves the problem structurally instead of accounting around it.","img":"This is a real operational problem and it makes the ask concrete rather than vague."},{"n":9,"cat":"Offer","hook":"What they get. Be honest that it's early.","t":"What we bring:\n\n- A campaign built to run for months, with the operating system already built\n- A narrative that works outside crypto - dog press, local news, first responder trade press\n- Distribution discipline: staggered amplification, no bot patterns, no ticker spam\n- A team that writes 90 posts before launching anything","img":"Do not overstate. We have no market cap and no community yet. Say so before they find out."},{"n":10,"cat":"Offer","hook":"Say the weakness out loud, first.","t":"Where we are honestly:\n\nNo token deployed. No community yet. No donation made yet.\n\nWhat exists is the infrastructure and the story. We'd rather show you that before we launch than pitch you after.","img":"Volunteering this is disarming and it is the same discipline we use publicly. Consistency is the point."},{"n":11,"cat":"Structure","hook":"The proposed split. Lead with charity, not with their cut.","t":"Proposed fee structure, 4.5% total:\n\n1.5% -> SDF (rises to 2.5% as we scale)\n1.5% -> ops (falls to 0.5% as we scale)\n1.0% -> platform\n0.5% -> buy and burn\n\nCharity only ever goes up. Our cut only ever goes down. Written in, verifiable.","img":"The step-down is the story. Every project takes more as it succeeds. We take less."},{"n":12,"cat":"Structure","hook":"Why no revshare. State it as a design choice.","t":"We are not doing revenue share to holders.\n\nPaying holders makes the token a digital security under the 2026 SEC/CFTC interpretation. Paying a charity does not.\n\nSame plumbing. Opposite regulatory outcome. That's a deliberate choice, not a limitation.","img":"If they push revshare hard, that tells you what they actually want from this."},{"n":13,"cat":"Structure","hook":"Burn over dividends, with the practical reason not the legal one.","t":"Buy and burn instead of dividends:\n\nRevshare = sell your own token to fund payouts = permanent sell pressure.\nBurn = buy your own token and destroy it = permanent buy pressure.\n\nSame fee. Opposite force on the chart.","img":"This argument wins the room faster than the securities argument does."},{"n":14,"cat":"Red line","hook":"State the limits early, calmly, once.","t":"Our limits, so nothing is ambiguous later:\n\n- No treasury swap or token-for-token deal\n- No joint return projections\n- No appearance in the Giveback Ventures whitepaper or any institutional offering document\n- No uncapped percentage to any outside party\n- No partner wallet in the contract until the relationship is documented","img":"Say this once, plainly, early. It stops being a negotiation if it was never on the table."},{"n":15,"cat":"Red line","hook":"How partners get paid here.","t":"How we pay partners:\n\nCapped dollar amounts from an ops budget, for delivered work.\n\nNot a perpetual percentage. At meaningful volume, 1.5% of fees is millions a year for an introduction made once. That is not a finder's fee.","img":"If they refuse a cap, they are pricing our upside rather than their work. That is a complete answer."},{"n":16,"cat":"Close","hook":"End on the thing that isn't about money.","t":"There is a dog in a shelter right now that we haven't met.\n\nSomeone has probably already written \"too much\" on her kennel card.\n\n$20,000 sponsors her from shelter intake to FEMA certification. That's the first goal. Card 09 in the Hall of Fame is sitting empty until it's funded.","img":"Close here. Do not close on the token. Let the last thing in the room be the dog."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
