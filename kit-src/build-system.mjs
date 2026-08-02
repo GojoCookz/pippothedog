@@ -177,6 +177,7 @@ const TILES = [
   ["07", "Meeting questions", "/questions", "20 questions for the GBACK meeting, with good vs bad answers for each.", "admin"],
   ["08", "The presentation", "/presentation", "What we present, in order. Opens with the dogs, closes with Card 09.", "admin"],
   ["09", "Pitches", "/pitches", "Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.", "admin"],
+  ["10", "The SDF call", "/call", "Live call sheet for Debra Roets, word for word. Plus the X accounts to follow today.", "admin"],
 ];
 
 const hubBody = `
@@ -194,7 +195,7 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call"],
     main:["/marketing"],
     press:["/press"],
     comm:["/amplify","/raid"]
@@ -390,3 +391,20 @@ kitPage({
   ],
   note: `<b>Call order:</b> Debra Roets at SDF (805) 229-0083 first, then apply to GBF directly, then CoinBarrel. The GBACK meeting is last and lowest stakes - you no longer need anything from it.<br><br><b>Card 09 is the fallback that makes SDF a guaranteed yes.</b> If they refuse crypto entirely, route through a donor-advised fund and they receive a normal cash grant from a recognised institution. The answer is never no, only which route.`,
 }, JSON.parse(readFileSync(T + "pitches.json", "utf8")));
+
+kitPage({
+  file: "call.html", kind: "press", label: "What to listen for", expect: 22,
+  title: "$PIPPO - The SDF Call",
+  eyebrow: "Admin only &middot; do this today",
+  h1: "Call <em>Debra.</em>",
+  sub: "A live call sheet, in order. Read card 03 word for word, then stop talking. Cards 17-22 are the X accounts to follow today - zero-following caps your reach before you post anything.",
+  rulesTitle: "The five rules of this call",
+  rules: [
+    ["You are a donor, not a project", "Do not say token, memecoin or $PIPPO in the first thirty seconds. You are someone with an unusual asset who wants to give."],
+    ["Volunteer the token before she asks", "Card 04. Disclosing it unprompted is what separates you from every other caller she has ignored."],
+    ["Q2 decides the campaign", "Can many small donors pool into one $20,000 sponsorship? Do not hang up without an answer."],
+    ["Never promise naming", "It is not a listed sponsorship benefit. If she offers it, get it in writing first."],
+    ["Follow up within the hour", "Most people never send the email. That is the entire reason they will remember you."],
+  ],
+  note: `<b>Card 08 is the escape hatch.</b> If crypto is a problem for their finance team, a donor-advised fund gets them a normal cash grant from a recognised institution - no policy change, no board meeting, no crypto. The answer is never no, only which route.<br><br><b>Card 16 is the one you will want to break.</b> The urge to post "just got off the phone with SDF" will be strong. Do not. A donor call is not a partnership and treating it like one loses you both.`,
+}, JSON.parse(readFileSync(T + "call.json", "utf8")));

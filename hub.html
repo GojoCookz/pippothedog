@@ -213,12 +213,12 @@
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call"],
     main:["/marketing"],
     press:["/press"],
     comm:["/amplify","/raid"]
   };
-  var TILES=[["01","Tier 1 - Main account","/marketing","The brand voice. Long-form, sourced, full punctuation. 30 posts.","main"],["02","Tier 2 - Amplify","/amplify","When the main account posts, you reply. 30 triggers, 90 replies.","comm"],["03","Tier 3 - KOL replies","/raid","Replies for other people's threads. Ticker included. 30 scenarios.","comm"],["04","Tier 4 - Press","/press","Journalist targets, email templates and the rules that keep you out of trouble.","press"],["05","Ops - admin only","/ops","Gate checklist, weekly rhythm, onboarding homework, scripts and the experiment log.","admin"],["06","Launch sequence","/plan","Phase 0 through the flywheel. Order of operations for X, short-form, press and the Robinhood moment.","admin"],["07","Meeting questions","/questions","20 questions for the GBACK meeting, with good vs bad answers for each.","admin"],["08","The presentation","/presentation","What we present, in order. Opens with the dogs, closes with Card 09.","admin"],["09","Pitches","/pitches","Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.","admin"]];
+  var TILES=[["01","Tier 1 - Main account","/marketing","The brand voice. Long-form, sourced, full punctuation. 30 posts.","main"],["02","Tier 2 - Amplify","/amplify","When the main account posts, you reply. 30 triggers, 90 replies.","comm"],["03","Tier 3 - KOL replies","/raid","Replies for other people's threads. Ticker included. 30 scenarios.","comm"],["04","Tier 4 - Press","/press","Journalist targets, email templates and the rules that keep you out of trouble.","press"],["05","Ops - admin only","/ops","Gate checklist, weekly rhythm, onboarding homework, scripts and the experiment log.","admin"],["06","Launch sequence","/plan","Phase 0 through the flywheel. Order of operations for X, short-form, press and the Robinhood moment.","admin"],["07","Meeting questions","/questions","20 questions for the GBACK meeting, with good vs bad answers for each.","admin"],["08","The presentation","/presentation","What we present, in order. Opens with the dogs, closes with Card 09.","admin"],["09","Pitches","/pitches","Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.","admin"],["10","The SDF call","/call","Live call sheet for Debra Roets, word for word. Plus the X accounts to follow today.","admin"]];
   function cookie(n){
     var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));
     return m?decodeURIComponent(m[1]):null;

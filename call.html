@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - The SDF Call</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Admin only &middot; do this today</span>
+    <h1>Call <em>Debra.</em></h1>
+    <p class="sub">A live call sheet, in order. Read card 03 word for word, then stop talking. Cards 17-22 are the X accounts to follow today - zero-following caps your reach before you post anything.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>The five rules of this call</h2>
+    <div class="rules">
+      <div class="rule"><b>You are a donor, not a project</b><p>Do not say token, memecoin or $PIPPO in the first thirty seconds. You are someone with an unusual asset who wants to give.</p></div>
+      <div class="rule"><b>Volunteer the token before she asks</b><p>Card 04. Disclosing it unprompted is what separates you from every other caller she has ignored.</p></div>
+      <div class="rule"><b>Q2 decides the campaign</b><p>Can many small donors pool into one $20,000 sponsorship? Do not hang up without an answer.</p></div>
+      <div class="rule"><b>Never promise naming</b><p>It is not a listed sponsorship benefit. If she offers it, get it in writing first.</p></div>
+      <div class="rule"><b>Follow up within the hour</b><p>Most people never send the email. That is the entire reason they will remember you.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>Card 08 is the escape hatch.</b> If crypto is a problem for their finance team, a donor-advised fund gets them a normal cash grant from a recognised institution - no policy change, no board meeting, no crypto. The answer is never no, only which route.<br><br><b>Card 16 is the one you will want to break.</b> The urge to post "just got off the phone with SDF" will be strong. Do not. A donor call is not a partnership and treating it like one loses you both.</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="What to listen for", DATA=[{"n":1,"cat":"Before you dial","hook":"Have these open. Do not wing it.","t":"WHO YOU'RE CALLING\n\nDebra Roets - Director of Philanthropy\nDIRECT: (805) 229-0083\nMAIN:   (805) 646-1015  /  (888) 459-4376\nEMAIL:  rescue@searchdogfoundation.org\n\nCEO: Rhett Mauck\n6800 Wheeler Canyon Rd, Santa Paula, CA 93060\nTax ID 77-0412509  |  501(c)(3) since 1996","img":"Call the DIRECT line. Best window is Tue-Thu, 10am-3pm Pacific."},{"n":2,"cat":"Before you dial","hook":"Know their numbers better than they expect you to.","t":"FACTS TO HAVE IN YOUR HEAD\n\n- 300+ dogs rescued and trained in ~30 years\n- 1 in 30 evaluated becomes a search dog. The other 29 are never sent back.\n- $60,000 to create one certified search team\n- $20,000 sponsors a search dog (payable over 1-2 years)\n- Deployed to 9/11, Katrina, Haiti, Turkey\n- \"The US has about half the search teams truly needed\" - their own line\n- Current campaign: $600,000 by September 15","img":"Quoting their own campaign number back to them signals you actually read their site."},{"n":3,"cat":"The opening","hook":"Say this. Word for word. Then stop talking.","t":"\"Hi Debra, my name's [NAME]. I'm calling as a donor, not to pitch you anything.\n\nWe're a small online community that's raised funds for SDF and we'd like to give in cryptocurrency. I wanted to ask whether you have a way to accept that today - and if not, we'll cover the setup and walk your team through it at no cost.\"","img":"Do NOT say token, memecoin, crypto project, or $PIPPO in the first 30 seconds. You are a donor with an unusual asset. That is a normal call for her."},{"n":4,"cat":"The opening","hook":"If she asks what the community is, answer plainly.","t":"\"It's a cryptocurrency community. I'll be upfront - there's a token involved, and a share of its trading fees goes to SDF automatically.\n\nWe're donors, not partners. We say publicly that SDF hasn't endorsed us and we'd never claim otherwise. If you'd rather we didn't reference SDF at all, we'll take it down the same day.\"","img":"Volunteering this before she asks twice is what separates you from every other caller. Do not hide the token."},{"n":5,"cat":"Questions","hook":"Q1 - the one that decides the tax structure.","t":"\"Do you have any way to accept cryptocurrency today?\"","img":"GOOD: yes, here's the link / we're on The Giving Block.\nNO: fine - that's what we'd like to fix, at our cost.\nWRITE DOWN: exactly what they say. This decides whether the contract can route directly."},{"n":6,"cat":"Questions","hook":"Q2 - decides whether the whole campaign works.","t":"\"Can many small donors pool together toward one $20,000 search dog sponsorship, or does a sponsorship have to come from a single donor?\"","img":"This is THE question. If pooling works, the Dog 09 campaign is live. If not, we reframe as straight donations toward the $600,000 goal.\nDo not end the call without an answer."},{"n":7,"cat":"Questions","hook":"Q3 - what we can actually promise people.","t":"\"What does a sponsor actually receive? Your page mentions following the dog's training and certification - is there anything else?\"","img":"Naming is NOT listed as a benefit. If she offers it unprompted, get it in writing. Never promise naming until she does."},{"n":8,"cat":"Questions","hook":"Q4 - the fallback that makes this a guaranteed yes.","t":"\"If crypto is a problem for your finance team, would you be open to receiving it as a cash grant through a donor-advised fund instead?\"","img":"This is the escape hatch. They receive a normal grant from a recognised institution, touch no crypto, change no policy. The answer is never no, only which route."},{"n":9,"cat":"Questions","hook":"Q5 - policy limits, asked like a professional.","t":"\"What are your gift acceptance policy limits on non-cash assets? I want to make sure we're not creating work for your finance team.\"","img":"Asking about THEIR admin burden rather than your convenience is the single most disarming thing you can say on this call."},{"n":10,"cat":"Questions","hook":"Q6 - the relationship question. Ask it last.","t":"\"Last thing - is there anything you'd want us to avoid doing or saying? We'd rather get that wrong now than after.\"","img":"Whatever she says, write it down verbatim and then actually do it. This one question is how you become the donor they remember well."},{"n":11,"cat":"Objections","hook":"\"We don't accept crypto.\"","t":"\"That's exactly why I'm calling. We'll cover the setup and handle everything technical from our side.\n\nThe Giving Block is what most nonprofits use - they handle the tax receipts and can auto-convert everything to dollars on arrival so you never hold crypto at all. They're currently giving new nonprofits up to $1,000 in Bitcoin just for signing up.\"","img":"Name the vendor. It turns 'weird internet money' into 'a fundraising tool with a free trial'."},{"n":12,"cat":"Objections","hook":"\"Our board would need to approve.\"","t":"\"Completely reasonable. What would they need to see? I'll put together whatever's useful - I know Save the Children has taken bitcoin since 2013 and World Food Program USA accepts over 70 cryptocurrencies, so there's plenty of precedent to point at.\"","img":"Offering to do the board's homework for them is how this moves. Follow up within 24 hours."},{"n":13,"cat":"Objections","hook":"\"We don't want to be associated with crypto.\"","t":"\"Understood, and we'll respect that completely - we won't reference SDF anywhere if you'd prefer.\n\nWe'd still like to donate. Would a cash grant through a donor-advised fund work instead?\"","img":"Agree instantly and without argument. Then donate anyway. That is the whole reputation play and it costs nothing."},{"n":14,"cat":"Objections","hook":"\"Is this associated with a cryptocurrency?\"","t":"\"Yes. There's a token, and a fixed share of its trading fees routes to SDF automatically - it's written into the contract, not a promise.\n\nWe take nothing ourselves. You can verify the whole thing on-chain. And to be clear, we're donors - you haven't endorsed us and we'd never say you had.\"","img":"'We take nothing ourselves' is verifiable and it is the sentence that changes the tone of the call."},{"n":15,"cat":"After the call","hook":"Do these within an hour, while it's fresh.","t":"IMMEDIATELY AFTER\n\n1. Write down every answer verbatim, especially Q1 and Q2\n2. Send a short thank-you email to rescue@searchdogfoundation.org, cc Debra\n3. Include anything you promised to send - do not be late on this\n4. Update the site if anything you say publicly is now wrong\n5. Tell the team what she asked us NOT to do, and enforce it\n6. If she said yes to crypto - get the wallet address in writing before sending anything","img":"The follow-up email within an hour is what makes you memorable. Most people never send it."},{"n":16,"cat":"After the call","hook":"What NOT to do afterwards.","t":"DO NOT\n\n- Post about the call publicly without permission\n- Say \"we spoke to SDF\" in a way that implies a relationship\n- Screenshot the email or quote her\n- Announce anything she said as an endorsement\n- Follow up more than once if she doesn't reply\n\nA donor call is not a partnership. Treat it like one and you lose both.","img":"The temptation to post 'just got off the phone with SDF' will be enormous. Do not."},{"n":17,"cat":"X follows","hook":"Follow these FIRST. Zero-following reads as a bot and caps your reach.","t":"CORE - follow today\n\n@searchdogfdn          the charity itself. follow first.\n@RobinhoodApp          the lore. their affiliates watch followers.\n@Allbirds              named in the original 2023 tweet\n@flapdotsh             the launchpad","img":"Order matters. @searchdogfdn first so it appears in your earliest following activity."},{"n":18,"cat":"X follows","hook":"The shelters that placed your Hall of Fame dogs. Free amplification later.","t":"ORIGIN SHELTERS\n\n@adoptsohumane         Southern Oregon Humane - placed EMMETT\nMohawk Hudson Humane   placed ECHO (Albany NY)\nBrightSide Animal      placed KEILA (Redmond OR)\nDogs for Better Lives  placed BOND\nRetrieving Freedom     placed BARNEY\nEl Dorado County AS    placed COLE\nTooele City Animal     placed LENNIE","img":"Search each by name on X - some only have Facebook/Instagram. Follow whatever exists. These become your press amplifiers."},{"n":19,"cat":"X follows","hook":"First responders. Untapped, receptive, and it makes your follow list look real.","t":"FIRE / SAR COMMUNITY\n\n@LAFD                  Emmett's department\n@LACoFDPIO             LA County Fire - Bond's department\n@SFFDPIO               San Francisco Fire - Barney's department\n@SDFD                  San Diego Fire - Lennie's department\n@fema                  the task force system\n@FireRescue1           trade press\n@FirehouseMag          trade press","img":"These are the departments your own Hall of Fame dogs serve in. Following them is genuine, not strategic."},{"n":20,"cat":"X follows","hook":"Dog world. This is what makes the account read as a dog account.","t":"DOG / RESCUE\n\n@dodo                  The Dodo - your #1 press target\n@ASPCA\n@HumaneSociety\n@bestfriendsanimal\n@AKCdoglovers\n\nPlus 10-15 individual rescue accounts you actually like. Real ones, not big brands.","img":"Your follow list is PUBLIC. It should look like a dog person's account, because that is what you are claiming to be."},{"n":21,"cat":"X follows","hook":"Crypto - follow these LAST and keep them a minority.","t":"CRYPTO - keep it under 25% of your follows\n\n@flapdotsh\n@RobinhoodApp\n@dexscreener\n2-3 Robinhood Chain / Flap community accounts\n\nThat's it.","img":"If your following list is 80% crypto accounts, you are a crypto account with a dog theme. Invert that ratio."},{"n":22,"cat":"X follows","hook":"How to do it without tripping spam filters.","t":"PACING\n\n- 20-30 follows on day one, spread over a few hours\n- Not 200 in ten minutes - that is a hard spam signal\n- Do not mass-follow then unfollow. Ever.\n- Turn on notifications for @searchdogfdn and @RobinhoodApp\n- Reply genuinely to 3-5 dog posts a day before you post anything of your own","img":"The account is from January 2018, which is a real trust asset. Do not burn it with day-one bot behaviour."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
