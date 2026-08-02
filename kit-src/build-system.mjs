@@ -176,6 +176,7 @@ const TILES = [
   ["06", "Launch sequence", "/plan", "Phase 0 through the flywheel. Order of operations for X, short-form, press and the Robinhood moment.", "admin"],
   ["07", "Meeting questions", "/questions", "20 questions for the GBACK meeting, with good vs bad answers for each.", "admin"],
   ["08", "The presentation", "/presentation", "What we present, in order. Opens with the dogs, closes with Card 09.", "admin"],
+  ["09", "Pitches", "/pitches", "Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.", "admin"],
 ];
 
 const hubBody = `
@@ -193,7 +194,7 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches"],
     main:["/marketing"],
     press:["/press"],
     comm:["/amplify","/raid"]
@@ -372,3 +373,20 @@ kitPage({
   ],
   note: `<b>Card 15 is the gate.</b> Any unticked box means no press, no raid, no amplify.<br><br><b>Card 14 is the discipline.</b> If you optimise for price you will make decisions that destroy the thing that makes this work.`,
 }, JSON.parse(readFileSync(T + "plan.json", "utf8")));
+
+kitPage({
+  file: "pitches.html", kind: "press", label: "Delivery note", expect: 18,
+  title: "$PIPPO - Pitches",
+  eyebrow: "Admin only &middot; outbound scripts",
+  h1: "Every <em>conversation.</em>",
+  sub: "Scripts for every outbound call and email. The SDF crypto onboarding pitch is the one that unlocks everything else - make that call first.",
+  rulesTitle: "True in every pitch on this page",
+  rules: [
+    ["Donors, not partners", "Say it before you are asked. SDF has not endorsed us and we say so unprompted."],
+    ["Same-day takedown", "If anyone asks us to stop referencing them, we stop. No argument, no delay."],
+    ["Never lead with the ticker", "Lead as a donor with an unusual asset, or as a person who likes dogs. The token comes last or not at all."],
+    ["Always leave them an out", "Every pitch has a route where they can decline crypto and still receive the money. That is what gets replies."],
+    ["Nothing in writing, nothing claimed", "No relationship gets referenced publicly until it is documented."],
+  ],
+  note: `<b>Call order:</b> Debra Roets at SDF (805) 229-0083 first, then apply to GBF directly, then CoinBarrel. The GBACK meeting is last and lowest stakes - you no longer need anything from it.<br><br><b>Card 09 is the fallback that makes SDF a guaranteed yes.</b> If they refuse crypto entirely, route through a donor-advised fund and they receive a normal cash grant from a recognised institution. The answer is never no, only which route.`,
+}, JSON.parse(readFileSync(T + "pitches.json", "utf8")));
