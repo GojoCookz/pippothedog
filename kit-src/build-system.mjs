@@ -1,0 +1,374 @@
+import { readFileSync, writeFileSync, statSync } from "node:fs";
+
+const T = "C:/Users/shies/Pictures/pippo/kit-src/content/";
+const OUT = "C:/Users/shies/Pictures/pippo/";
+const CSS = readFileSync("C:/Users/shies/Pictures/pippo/kit-src/kit.css", "utf8");
+
+const CAMPAIGN = "PIPPO x Search Dog Foundation";
+const MONTH = "August 2026";
+
+const EXTRA_CSS = `
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+`;
+
+// ---------- shared page shell ----------
+function page({ title, eyebrow, h1, sub, rulesTitle, rules, note, body, script }) {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>${title}</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+${CSS}${EXTRA_CSS}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">${eyebrow}</span>
+    <h1>${h1}</h1>
+    <p class="sub">${sub}</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+${rules ? `
+  <div class="playbook">
+    <h2>${rulesTitle}</h2>
+    <div class="rules">
+      ${rules.map(([b, p]) => `<div class="rule"><b>${b}</b><p>${p}</p></div>`).join("\n      ")}
+    </div>
+  </div>` : ""}
+${body}
+${note ? `  <div class="note">${note}</div>` : ""}
+</main>
+${script || ""}
+</body>
+</html>
+`;
+}
+
+// ---------- card renderer used by every kit page ----------
+const CARD_JS = (kind, label) => `
+<script>
+(function(){
+  "use strict";
+  var KIND=${JSON.stringify(kind)}, LABEL=${JSON.stringify(label)}, DATA=__DATA__;
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>`;
+
+function kitPage(cfg, rows) {
+  if (rows.length !== cfg.expect) {
+    console.error(`GUARD FAIL ${cfg.file}: ${rows.length} rows, expected ${cfg.expect}`);
+    process.exit(1);
+  }
+  const html = page({
+    ...cfg,
+    body: `  <div class="filters" id="filters"></div>\n  <div class="grid" id="grid"></div>`,
+    script: CARD_JS(cfg.kind, cfg.label).replace("__DATA__", JSON.stringify(rows)),
+  });
+  writeFileSync(OUT + cfg.file, html, "utf8");
+  console.log(`ok  ${cfg.file.padEnd(16)} ${String(rows.length).padStart(2)} cards  ${Math.round(statSync(OUT + cfg.file).size / 1024)} KB`);
+}
+
+// ---------------- HUB ----------------
+const TILES = [
+  ["01", "Tier 1 - Main account", "/marketing", "The brand voice. Long-form, sourced, full punctuation. 30 posts.", "main"],
+  ["02", "Tier 2 - Amplify", "/amplify", "When the main account posts, you reply. 30 triggers, 90 replies.", "comm"],
+  ["03", "Tier 3 - KOL replies", "/raid", "Replies for other people's threads. Ticker included. 30 scenarios.", "comm"],
+  ["04", "Tier 4 - Press", "/press", "Journalist targets, email templates and the rules that keep you out of trouble.", "press"],
+  ["05", "Ops - admin only", "/ops", "Gate checklist, weekly rhythm, onboarding homework, scripts and the experiment log.", "admin"],
+  ["06", "Launch sequence", "/plan", "Phase 0 through the flywheel. Order of operations for X, short-form, press and the Robinhood moment.", "admin"],
+  ["07", "Meeting questions", "/questions", "20 questions for the GBACK meeting, with good vs bad answers for each.", "admin"],
+  ["08", "The presentation", "/presentation", "What we present, in order. Opens with the dogs, closes with Card 09.", "admin"],
+];
+
+const hubBody = `
+  <div class="campaign">
+    <span class="pill">Active campaign</span>
+    <b>${CAMPAIGN}</b>
+    <span>&middot;</span>
+    <span>${MONTH}</span>
+  </div>
+  <div class="tiles" id="tiles"></div>
+`;
+
+const hubScript = `
+<script>
+(function(){
+  "use strict";
+  var GRANTS={
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation"],
+    main:["/marketing"],
+    press:["/press"],
+    comm:["/amplify","/raid"]
+  };
+  var TILES=${JSON.stringify(TILES)};
+  function cookie(n){
+    var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));
+    return m?decodeURIComponent(m[1]):null;
+  }
+  var scope=cookie("pippo_scope")||"comm";
+  var allowed=GRANTS[scope]||[];
+  var box=document.getElementById("tiles");
+  TILES.forEach(function(t){
+    var no=t[0],name=t[1],href=t[2],desc=t[3],who=t[4];
+    var ok=allowed.indexOf(href)!==-1;
+    var a=document.createElement(ok?"a":"div");
+    a.className="tile"+(ok?"":" locked");
+    if(ok)a.href=href;
+    a.innerHTML='<span class="tno">'+no+'</span><h3>'+name+'</h3><p>'+desc+'</p>'+
+      '<span class="who">'+(ok?"open":"locked - "+who+" access")+'</span>';
+    box.appendChild(a);
+  });
+  var lbl={admin:"Admin - full access",main:"Tier 1 - main account",press:"Tier 4 - press",comm:"Tier 2 + 3 - community"};
+  var el=document.getElementById("scopelabel");
+  if(el)el.textContent=lbl[scope]||scope;
+})();
+</script>`;
+
+writeFileSync(OUT + "hub.html", page({
+  title: "$PIPPO - Campaign Hub",
+  eyebrow: 'Signed in as <b id="scopelabel">-</b>',
+  h1: "Campaign <em>hub.</em>",
+  sub: "Everything for the current campaign, filtered to your access level. Locked tiles need a different password.",
+  rules: null,
+  note: `<b>This system is built to run for months.</b> Each campaign gets its own content set. When a new S-tier narrative appears, we archive the current cards and drop in a new campaign - the tiers, passwords and rules stay exactly the same.
+    <br><br><b>Rotate the community password every campaign.</b> Assume it has leaked, because it has.`,
+  body: hubBody,
+  script: hubScript,
+}), "utf8");
+console.log(`ok  hub.html         ${TILES.length} tiles  ${Math.round(statSync(OUT + "hub.html").size / 1024)} KB`);
+
+// ---------------- TIER PAGES ----------------
+kitPage({
+  file: "marketing.html", kind: "posts", label: "Image prompt", expect: 30,
+  title: "$PIPPO - Tier 1 Main Account",
+  eyebrow: "Tier 1 &middot; main account only",
+  h1: "The <em>brand voice.</em>",
+  sub: "These define what $PIPPO is. Long-form, sourced, unhurried. Post from the main account only.",
+  rulesTitle: "What makes a Tier 1 post",
+  rules: [
+    ["Sourced or silent", "Every dog, date and deployment comes from SDF's own published profiles. If you cannot link it, do not post it."],
+    ["No ticker in the story", "Dog posts never carry a price, chart or contract address."],
+    ["Say the negatives", "\"They have not endorsed us\" earns more trust than any claim ever will."],
+    ["Full sentences", "Tier 1 uses real punctuation. The community kits can be casual. This one cannot."],
+    ["Abrupt ending", "End on the hardest line and stop. No sign-off, no emoji parade."],
+  ],
+  note: `<b>Fill every blank marked with underscores</b> with a real number, and never post a receipt post before the money has cleared.<br><br><b>Never claim a partnership.</b> Post 21 exists so you can say the quiet part out loud.`,
+}, JSON.parse(readFileSync(T + "tweets.json", "utf8")));
+
+kitPage({
+  file: "amplify.html", kind: "replies", label: "Pick one and retype it", expect: 30,
+  title: "$PIPPO - Tier 2 Amplify",
+  eyebrow: "Tier 2 &middot; replying to our own posts",
+  h1: "When we post, <em>you reply.</em>",
+  sub: "Find the post the main account just put out, pick <b>one</b> of its three replies, and change the words before you send it.",
+  rulesTitle: "How to run an amplify pass",
+  rules: [
+    ["Stagger, do not swarm", "First reply within 5 minutes, then spread the rest over an hour. Thirty replies in ninety seconds reads as a bot farm."],
+    ["One reply each", "Pick one of the three. Never post two."],
+    ["Retype it", "Change the wording into your own voice. Identical stacked replies is the pattern X down-ranks."],
+    ["No ticker here", "These sit under our own posts. Adding the ticker makes organic support look purchased."],
+    ["Memorial posts", "Cards 13 and 14 are dead dogs. No emoji beyond the candle, no ticker, no enthusiasm."],
+  ],
+  note: `<b>The three replies are alternatives, not a script.</b> If four people want to reply, the fourth writes something original or skips it.<br><br><b>If you have nothing to add, like it and move on.</b>`,
+}, JSON.parse(readFileSync(T + "amplify.json", "utf8")));
+
+kitPage({
+  file: "raid.html", kind: "posts", label: "Notes", expect: 30,
+  title: "$PIPPO - Tier 3 KOL Replies",
+  eyebrow: "Tier 3 &middot; replying under other accounts",
+  h1: "Other people's <em>replies.</em>",
+  sub: "For dropping under big accounts. These carry the ticker. Match the reply to what they actually posted - relevance is the entire game.",
+  rulesTitle: "Read this or you will get the account limited",
+  rules: [
+    ["Relevance first, always", "Find the card that matches what they posted about. A ticker under an unrelated thread is spam and gets reported."],
+    ["One reply per account per day", "Never reply to the same KOL twice in a day."],
+    ["Never first in the replies", "Being the instant top reply with a ticker is the most reportable thing you can do. Wait."],
+    ["Do not argue", "One reply. If they push back, like it and leave."],
+    ["Card 30 cannot bend", "No ticker on grief. No ticker on live disasters. Ever."],
+  ],
+  note: `<b>The fastest way to kill this is to be the ticker guy.</b> If you cannot find a relevant card, post nothing.<br><br><b>Card 30 exists so nobody has to guess.</b> There is no version of disaster-jacking that is acceptable.`,
+}, JSON.parse(readFileSync(T + "raid.json", "utf8")));
+
+kitPage({
+  file: "press.html", kind: "press", label: "Notes before sending", expect: 20,
+  title: "$PIPPO - Tier 4 Press",
+  eyebrow: "Tier 4 &middot; journalists &middot; handle with care",
+  h1: "The <em>press kit.</em>",
+  sub: "Targets ranked by likelihood, templates per vertical, and the rules that decide whether this lands or backfires. The token is never the story - the dogs are.",
+  rulesTitle: "Before you email anyone",
+  rules: [
+    ["A receipt, or nothing", "\"We plan to donate\" is not a story. \"We donated $X, here is the hash\" is. You get one first impression per outlet."],
+    ["Dogs first, token last", "No journalist writes about a fee split. They write about a shelter dog that found someone alive."],
+    ["Volunteer the conflict", "Say plainly that you benefit from coverage. Admitting it is what makes the rest credible."],
+    ["Never send SDF photos", "Attribution is not a licence. Offer to connect them to SDF and let them request images properly."],
+    ["Sequence, do not blast", "Warmest two outlets first. One outlet covering it makes the next pitch ten times easier."],
+  ],
+  note: `<b>Warmest lead is the Ventura County Star</b> - SDF is headquartered in Santa Paula, CA. Local paper, local charity, unusual funding source.<br><br><b>Second is Protos</b> - they already covered Hank Wyatt's testimony, so the reporter knows the name.<br><br><b>Card 16 is the gate.</b> Nothing else on this page matters until a real donation has cleared.`,
+}, JSON.parse(readFileSync(T + "press.json", "utf8")));
+
+kitPage({
+  file: "ops.html", kind: "press", label: "Notes", expect: 15,
+  title: "$PIPPO - Ops (Admin)",
+  eyebrow: "Admin only &middot; do not share this password",
+  h1: "Ops, scripts &amp; <em>homework.</em>",
+  sub: "The gate checklist, the weekly rhythm, onboarding for new people, response scripts for hard questions, and the running experiment log.",
+  rulesTitle: "Admin responsibilities",
+  rules: [
+    ["Own the gate", "Card 01 is the pre-launch checklist. No tier launches around it, including you."],
+    ["Rotate COMM monthly", "Assume the community password has leaked. It has."],
+    ["Update the experiment log", "Card 14. After every launch, win or lose. The log is the real asset."],
+    ["Guard Tier 1", "The brand voice only stays consistent if very few hands touch it."],
+    ["Archive, never delete", "Each campaign gets dated and archived. You will want the old cards later."],
+  ],
+  note: `<b>This page is the only one that survives a campaign change.</b> The post cards get archived monthly. The gate, the scripts, the homework and the experiment log carry forward.<br><br><b>Card 10 has ended other projects.</b> Read it before every news cycle.`,
+}, JSON.parse(readFileSync(T + "ops.json", "utf8")));
+
+// ---------------- ADMIN STRATEGY PAGES ----------------
+kitPage({
+  file: "questions.html", kind: "press", label: "What a good vs bad answer looks like", expect: 20,
+  title: "$PIPPO - Meeting Questions",
+  eyebrow: "Admin only &middot; GBACK meeting",
+  h1: "Questions for <em>the meeting.</em>",
+  sub: "Grouped by theme, with what a good answer sounds like and what a bad one sounds like. Lead with card 01 - fiscal sponsorship is worth more than anything else on the table.",
+  rulesTitle: "How to run this meeting",
+  rules: [
+    ["Lead with the ask you want", "Card 01. Fiscal sponsorship could solve the entire tax-receipt problem. Everything else is secondary."],
+    ["Watch how, not what", "Card 08 and 16 have no good answers. How they handle a question they cannot answer well is the real information."],
+    ["State red lines early", "Cards 19 and 20. Say them once, calmly, before anything becomes a negotiation."],
+    ["Do not assign a wallet", "No partner address goes in the contract until the relationship is documented. Hold it."],
+    ["Get a number, not a concept", "Card 13. 1.5% of WHAT. Do not leave without a defined base."],
+  ],
+  note: `<b>The single most valuable outcome is an introduction to The Giving Back Fund about fiscal sponsorship.</b> Their own materials say it grants automatic tax-exempt status - that may solve the receipt problem structurally.<br><br><b>Everything else is optional.</b> If you get the intro and nothing else, the meeting was worth it.`,
+}, JSON.parse(readFileSync(T + "questions.json", "utf8")));
+
+kitPage({
+  file: "presentation.html", kind: "press", label: "Delivery note", expect: 16,
+  title: "$PIPPO - Presentation",
+  eyebrow: "Admin only &middot; what we present",
+  h1: "The <em>pitch.</em>",
+  sub: "In order. Open with the dogs, close with the dog we haven't met. The token is the middle, never the beginning or the end.",
+  rulesTitle: "How to deliver it",
+  rules: [
+    ["Open with dogs, not tokenomics", "Have the Hall of Fame on screen. It is the strongest thing in the room."],
+    ["Volunteer the weakness first", "Card 10. No token, no community, no donation yet. Say it before they find it."],
+    ["Name a small ask", "Card 07. One introduction. Easy to grant, and it reveals if they want something bigger."],
+    ["State limits once, early", "Card 14. It stops being a negotiation if it was never on the table."],
+    ["Close on the dog", "Card 16. Do not let the last thing in the room be a number."],
+  ],
+  note: `<b>The step-down is the story.</b> Charity rises, our cut falls, written in and verifiable. Every other project takes more as it succeeds.<br><br><b>If they push hard for revshare to holders, that tells you what they actually want from this.</b>`,
+}, JSON.parse(readFileSync(T + "presentation.json", "utf8")));
+
+kitPage({
+  file: "plan.html", kind: "press", label: "Notes", expect: 15,
+  title: "$PIPPO - Launch Sequence",
+  eyebrow: "Admin only &middot; order of operations",
+  h1: "The <em>sequence.</em>",
+  sub: "Phase 0 is three phone calls and one donation. Nothing deploys until those are done, because the fee split gets baked in at launch and receipt structure cannot be fixed afterwards.",
+  rulesTitle: "The order matters",
+  rules: [
+    ["Phase 0 is not optional", "CPA, Debra Roets, GBACK meeting, first donation. Everything else is blocked on these."],
+    ["The dogs are the flywheel", "Short-form video is top of funnel. Dog content, never crypto content. The token is discovered."],
+    ["Disclose before you prove", "Post 5 (not affiliated) goes out BEFORE post 6 (the receipt). That order is what makes the receipt land."],
+    ["Save the Robinhood moment", "One shot. Only after a dog is funded and a paper has covered it."],
+    ["Rotate the campaign, never the charity", "Same beneficiary forever. New goal monthly. Fresh attention without amnesia."],
+  ],
+  note: `<b>Card 15 is the gate.</b> Any unticked box means no press, no raid, no amplify.<br><br><b>Card 14 is the discipline.</b> If you optimise for price you will make decisions that destroy the thing that makes this work.`,
+}, JSON.parse(readFileSync(T + "plan.json", "utf8")));
