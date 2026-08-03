@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - 14 Day Calendar</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.chan{gap:.7rem}
+  .chan-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin:.1rem 0 0}
+  .chan-verdict{font-size:.92rem;line-height:1.5;color:var(--fur-hi);font-weight:600}
+  .chan-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chan-meta span{
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;
+  }
+  .chan-meta b{color:var(--fur);font-weight:900;margin-left:.25rem}
+  .chan-split{display:grid;grid-template-columns:1fr;gap:.7rem}
+  @media(min-width:520px){.chan-split{grid-template-columns:1fr 1fr}}
+  .chan-pro,.chan-con{
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;
+  }
+  .chan-pro{border-left:2px solid rgba(110,231,168,.55)}
+  .chan-con{border-left:2px solid rgba(239,68,68,.5)}
+  .chan-lbl{
+    display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:.35rem;
+  }
+  .chan-pro .chan-lbl{color:#6EE7A8}
+  .chan-con .chan-lbl{color:#F0A090}
+  .chan-split ul{list-style:none;margin:0;padding:0}
+  .chan-split li{
+    font-size:.8rem;line-height:1.5;color:var(--dim);padding-left:.75rem;position:relative;
+  }
+  .chan-split li + li{margin-top:.35rem}
+  .chan-split li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Tier 2 &middot; open this every morning</span>
+    <h1>Fourteen <em>days.</em></h1>
+    <p class="sub">One card per day. Exactly what goes out on X, TikTok, Instagram, StockTwits and Telegram, with the card number to copy it from. If a slot is empty that day, it is empty on purpose.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>How to run the fortnight</h2>
+    <div class="rules">
+      <div class="rule"><b>Card 02 is the gate</b><p>Telegram live, handles claimed, X following, and the donation SENT. Day 5 does not work without a receipt.</p></div>
+      <div class="rule"><b>Day 5 order is critical</b><p>The disclosure post goes out BEFORE the receipt post. That order is what makes the proof land.</p></div>
+      <div class="rule"><b>Day 7 starts the daily series</b><p>TT-23 every day after. Same sound, same format, three minutes. People start looking for day 12.</p></div>
+      <div class="rule"><b>Day 12 is a memorial</b><p>Cole. No trending sound, no promotion, nothing upbeat that day. One day of restraint buys enormous credibility.</p></div>
+      <div class="rule"><b>Day 14 is a review, not a finish</b><p>Kill what produced nothing, double what produced replies. Week 3 is this plan with the dead parts removed.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>Do not run ahead.</b> The sequence is doing work you cannot see - it alternates heavy and light, it discloses before it proves, and it introduces the ask on day 10 only after nine days of story.<br><br><b>If the donation has not cleared, shift everything back.</b> Posting a receipt post without a receipt is the one mistake on this page that cannot be undone.</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="Notes", DATA=[{"n":1,"cat":"Read first","hook":"How this works.","t":"ONE CARD = ONE DAY\n\nEach day tells you exactly what goes out on every channel, and which card to copy it from.\n\nREFERENCES\n  X-##      /marketing card number\n  TT-##     /tiktok card number\n  IG-##     /instagram card number\n  ST-##     /stocktwits card number\n  TG-##     /telegram card number\n\nIf a slot is empty that day, it is empty on purpose. Rest days are load-bearing.","img":"Do not run ahead. The order matters more than the volume - especially day 5, where the disclosure post goes out BEFORE the receipt post."},{"n":2,"cat":"Read first","hook":"Before day 1 starts.","t":"PREREQUISITES - none of this is optional\n\n[ ] Telegram group live, pinned, buybot connected (TG-03/04/05)\n[ ] @1in30dogs claimed on Instagram, TikTok, YouTube\n[ ] IG bio + name set (IG-01)\n[ ] X following 20-30 accounts (call cards 17-22)\n[ ] RobinTrending listing paid (0.01 ETH)\n[ ] Dexscreener socials + banner submitted\n[ ] $300 donation SENT and receipt saved\n\nThe donation is the gate. Day 5 does not work without it.","img":"If the donation has not cleared, shift the whole calendar back rather than posting X-17 without a receipt."},{"n":3,"cat":"Week 1","hook":"DAY 1 — foundations. No content yet.","t":"DAY 1\n\nX          X-01  the \"too much\" identity post → PIN IT\n           X-02  we're not a dog coin, we're a rescue\nTG         TG-13 launch announcement, then seed 5-10 real people\nTIKTOK     — (accounts only)\nIG         — (profile only)\nADMIN      RobinTrending listing goes live\n           Dexscreener socials submitted\n\nGOAL: exist properly on every platform before posting content.","img":"Reply to every single person who engages today. Day 1 engagement sets the tone for everything after."},{"n":4,"cat":"Week 1","hook":"DAY 2 — first video. Easiest one.","t":"DAY 2\n\nX          X-15  the 1-in-30 stat\nTIKTOK     TT-11 the 30-dot stat video (pure motion graphics, no footage)\nIG         same video as a Reel + Story poll (IG-08 Monday)\nTG         post the Hall of Fame link, talk about the dogs not price\nADMIN      join the two chain TG channels — talk about OTHER tokens\n\nGOAL: first video out, and it is the one that needs no footage.","img":"TT-11 is deliberately first because it is the easiest to make and one of the strongest. Do not start with a hard one."},{"n":5,"cat":"Week 1","hook":"DAY 3 — the template video.","t":"DAY 3\n\nX          X-07  Bond — rejected, then Turkey\nTIKTOK     TT-02 \"the note on his kennel said too much\"\nIG         Reel (same) + IG-04 carousel: 8 dogs nobody wanted\nST         ST-04 the $HOOD lore post ← first StockTwits post\nTG         react to every buy, keep the room warm\nADMIN      —\n\nGOAL: the carousel is the highest-saving post you will make. Do it properly.","img":"TT-02 is the template every other dog video copies. Get the timing right here and the rest are fast."},{"n":6,"cat":"Week 1","hook":"DAY 4 — the strongest video.","t":"DAY 4\n\nX          X-08  Emmett — pit bull stray, now LAFD\nTIKTOK     TT-14 \"nobody wanted him\" (10 seconds, the 1s hold at 0:03)\nIG         Reel (same) + Story: question box (IG-08 Thursday)\nTG         TG-12 — check holder count, call the next milestone\nADMIN      DMs begin — 20 max, template /onboarding-13\n\nGOAL: TT-14 is probably the best thing on the whole TikTok page.","img":"Do not cut the 1-second silence at 0:03 short. The hold is the entire video."},{"n":7,"cat":"Week 1","hook":"DAY 5 — disclosure, THEN receipt. Order matters.","t":"DAY 5  ← the most important day\n\nX          X-21  \"we are not affiliated, they have not endorsed us\"\n           then, 4+ hours later:\n           X-17  THE RECEIPT — $____ sent to SDF\nTIKTOK     TT-20 receipt video (screen record the real confirmation)\nIG         Reel (same) + Story with the receipt\nST         ST-08 receipt post\nTG         TG-14 donation receipt announcement\nADMIN      —\n\nGOAL: disclose the limitation BEFORE showing the proof. That order is what makes the proof land.","img":"NEVER post the receipt before the money has cleared. If it has not, move this day and everything after it."},{"n":8,"cat":"Week 1","hook":"DAY 6 — the funny one.","t":"DAY 6\n\nX          X-09  Lennie — uncatchable for a week\nTIKTOK     TT-05 Lennie (this is the comedy video — lean into it)\nIG         Reel (same)\nTG         quiet day, just be present\nADMIN      first small crypto subreddit post (r/memecoins or r/AltStreetBets)\n\nGOAL: break the emotional run. The account cannot be relentlessly sad.","img":"After the receipt day, people need something light. TT-05 is the palate cleanser."},{"n":9,"cat":"Week 1","hook":"DAY 7 — review, then rest.","t":"DAY 7\n\nX          X-30  the closer\nTIKTOK     TT-23 \"day 7 of funding a search dog\" ← daily series starts\nIG         Story only — reshare best Reel of the week\nTG         weekly recap: holders, dollars to SDF, what's next\nADMIN      REVIEW — which post got real replies? which died?\n\nGOAL: start the daily series. Same sound, same format, every day from here.","img":"TT-23 becomes your daily 3-minute post. People start looking for day 12. Never skip it once you start."},{"n":10,"cat":"Week 2","hook":"DAY 8 — lore day.","t":"DAY 8\n\nX          X-03  Robinhood has named three dogs\nTIKTOK     TT-24 the lore video + screenshot of the real 2023 tweet\n           TT-23 day 8\nIG         Reel (same) + IG-05 carousel: same dog, different paperwork\nST         ST-06 $DOGE.X lineage post\nTG         —\nADMIN      DMs, 20","img":"The lore video is safe on TikTok because it reads as internet history, not crypto. Still no ticker."},{"n":11,"cat":"Week 2","hook":"DAY 9 — the road trip.","t":"DAY 9\n\nX          X-10  Echo — shipped a thousand miles\nTIKTOK     TT-06 Echo + TT-23 day 9\nIG         Reel (same) + Story poll\nTG         TG-12 milestone push if close to a round number\nADMIN      email the shelter that placed Echo (Mohawk Hudson)\n\nGOAL: the fifth-graders reveal at the end of TT-06 is the retention hook.","img":"Shelter outreach starts this week. Zero ask, pure gift — 'we wrote up the dog you placed.'"},{"n":12,"cat":"Week 2","hook":"DAY 10 — the empty card.","t":"DAY 10\n\nX          X-11 or X-12 (Dee or Barney)\nTIKTOK     TT-22 Card 09, the empty Hall of Fame slot\n           TT-23 day 10\nIG         Reel (same) + IG-07 carousel: the ninth dog\nTG         post the counter, ask the room to help close it\nADMIN      DMs, 20\n\nGOAL: introduce the goal. Everything until now has been story - this is the ask.","img":"TT-22 is the most repostable video you have. Reuse it every time the counter moves."},{"n":13,"cat":"Week 2","hook":"DAY 11 — reply bait day.","t":"DAY 11\n\nX          X-29  name a dog that was too much for someone else\nTIKTOK     TT-25 same prompt (use your OWN dog) + TT-23 day 11\nIG         Reel (same) + Story question box\nST         ST-09 the dog story post, no sentiment tag\nTG         —\nADMIN      REPLY TO EVERY SINGLE COMMENT. All day.\n\nGOAL: today is not about reach. It is about comment volume.","img":"Comment replies are weighted enormously on every platform. Block out the time - this is the day that pays for itself later."},{"n":14,"cat":"Week 2","hook":"DAY 12 — memorial day. Handle with care.","t":"DAY 12\n\nX          X-13  Cole (2012-2026)\nTIKTOK     TT-09 Cole memorial\n           TT-23 day 12 — post EARLIER, well separated from the memorial\nIG         Reel (same). NOTHING ELSE TODAY.\nTG         post it, then leave the room alone\nADMIN      —\n\nRULES: no trending sound, no emoji beyond 🕯️, no promotion, nothing upbeat today.","img":"Do not boost, do not raid, do not post anything cheerful on day 12. One day of restraint buys enormous credibility."},{"n":15,"cat":"Week 2","hook":"DAY 13 — formats and reach.","t":"DAY 13\n\nX          X-16  15,000 sq ft in twenty minutes\nTIKTOK     TT-18 rating shelter dogs (light) + TT-23 day 13\nIG         Reel (same) + IG-06 carousel: the 1-in-30 explainer\nST         ST-04 variant in $HOOD\nTG         raid coordination if there is a target (TG-17/18)\nADMIN      first r/CryptoMoonShots post IF the account qualifies\n\nGOAL: lighter content after the memorial. Rebuild energy.","img":"TT-18 is deliberately light. The account needs rhythm between heavy and easy."},{"n":16,"cat":"Week 2","hook":"DAY 14 — the payoff, and the review.","t":"DAY 14\n\nX          X-06  \"nobody wanted him. now he's the reason somebody's kid came home.\"\n           + a 2-week recap: holders, dollars to SDF, what changed\nTIKTOK     TT-13 the thesis video + TT-23 day 14\nIG         Reel (same) + carousel reshare of whatever performed best\nTG         two-week recap, thank the room genuinely\nADMIN      FULL REVIEW — see card 17\n\nGOAL: close the loop. Show people two weeks of receipts.","img":"The 2-week recap post is the one that converts lurkers. Show the work, not the ambition."},{"n":17,"cat":"After","hook":"The review that decides week 3.","t":"DAY 14 REVIEW — answer honestly\n\n1. Which 3 posts got the most REPLIES (not likes)?\n2. Which channel actually sent people to toomuch.dog?\n3. Holders: day 1 vs day 14\n4. TG members: day 1 vs day 14\n5. Dollars to SDF: total\n6. Did any journalist, shelter or school reply?\n7. What did we do every day that produced nothing?\n\nKILL whatever produced nothing. DOUBLE whatever produced replies.\n\nWeek 3 is not a new plan. It is the same plan with the dead parts removed.","img":"Most projects add channels when something is not working. The correct move is almost always to subtract."},{"n":18,"cat":"After","hook":"What week 3 looks like.","t":"WEEK 3 ONWARD — the steady state\n\nDAILY     TT-23 (3 min), 1 Reel, TG presence, reply to everything\nWEEKLY    1 IG carousel, 1-2 StockTwits, 1 trend video (TT-27)\nMONTHLY   new campaign — Dog 09 → Dog 10 → full team\n          rotate the community password\n          update the experiment log in /ops\n\nPRESS unlocks once there is a real donation history — then run the /press sequence.\n\nRotate the CAMPAIGN. Never rotate the CHARITY.","img":"The system is designed to run for months. Week 3 onward is maintenance plus one new campaign a month."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else if(KIND==="channel"){
+        var li=function(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join("");};
+        c.className="card chan";
+        c.innerHTML=head+
+          '<h3 class="chan-name">'+esc(d.name)+'</h3>'+
+          '<p class="chan-verdict">'+esc(d.verdict)+'</p>'+
+          '<div class="chan-meta"><span>effort <b>'+esc(d.effort)+'</b></span><span>ceiling <b>'+esc(d.ceiling)+'</b></span></div>'+
+          '<div class="chan-split">'+
+            '<div class="chan-pro"><span class="chan-lbl">Pro</span><ul>'+li(d.pros)+'</ul></div>'+
+            '<div class="chan-con"><span class="chan-lbl">Con</span><ul>'+li(d.cons)+'</ul></div>'+
+          '</div>'+
+          '<span class="prompt-label">How to win it</span>'+
+          '<div class="prompt">'+esc(d.algo)+'</div>'+
+          '<div class="btns"><button class="b-main">Copy playbook</button></div>';
+        var NL=String.fromCharCode(10);
+        c.querySelector(".b-main").addEventListener("click",function(){copy([d.name,"",d.verdict,"","PRO","- "+d.pros.join(NL+"- "),"","CON","- "+d.cons.join(NL+"- "),"",d.algo].join(NL),this);});
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

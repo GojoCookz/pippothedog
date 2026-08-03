@@ -226,6 +226,9 @@ const TILES = [
   ["12", "War room", "/warroom", "Every channel and tactic with an honest pro/con and how its algorithm actually works. Start here.", "comm"],
   ["13", "TikTok scripts", "/tiktok", "30 finished videos. Frame-by-frame timing, on-screen text, captions, sound and footage notes. Copy and shoot.", "comm"],
   ["14", "Telegram", "/telegram", "Group setup, buybot config, pinned message, announcement templates, raid protocol and how to run the room daily.", "comm"],
+  ["15", "Instagram", "/instagram", "@1in30dogs. Bio, grid, carousels, Stories, hashtags and every AI image prompt you need.", "comm"],
+  ["16", "StockTwits", "/stocktwits", "The $HOOD stream play. Robinhood's own retail audience, and nobody in crypto is using it.", "comm"],
+  ["17", "14-day calendar", "/calendar", "One card per day. Exactly what posts where, referencing every other page. Start here each morning.", "comm"],
 ];
 
 const hubBody = `
@@ -243,10 +246,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -524,3 +527,36 @@ kitPage({
   ],
   note: `<b>Cards 01 and 02 come from Xipz and they are correct.</b> One chat, low buybot threshold. Both standard, both work, neither worth reinventing.<br><br><b>Card 16 is the one nobody else can post.</b> When the chart is red every other project goes silent. You post a number that has only ever gone up. That is what the charity is worth strategically - something true to say on the days that decide whether people stay.<br><br><b>Card 12 is free distribution.</b> "6 more to 100" converts better than almost anything else you can send, because it gives people a reason to act now that has nothing to do with price.`,
 }, JSON.parse(readFileSync(T + "telegram.json", "utf8")));
+
+kitPage({
+  file: "instagram.html", kind: "press", label: "Notes", expect: 22,
+  title: "$PIPPO - Instagram",
+  eyebrow: "Tier 2 &middot; @1in30dogs &middot; the dog page",
+  h1: "The <em>dog page.</em>",
+  sub: "Handle, bio, grid strategy, four ready-made carousels, the Story rotation, hashtag sets and every AI image prompt. Nothing on this profile says crypto - the link does all the work.",
+  rulesTitle: "Running @1in30dogs",
+  rules: [["Nothing says crypto","Not the name, not the bio, not the category, not a single caption. The link in bio is the only place the token exists."],["Name field is searchable","Instagram indexes the Name, not the username. Shelter Dogs to Search Dogs puts you in two high-volume searches."],["Carousels get saved","Saves are the strongest signal on IG. One carousel is one upload that performs like ten posts."],["Export clean","A TikTok watermark gets you suppressed. Twenty extra seconds in the editor doubles your reach."],["Answer the crypto question honestly","Card 13. Someone will ask. Answering straight, once, in public is what keeps the dog audience."]],
+  note: "<b>Cards 17-22 are the image prompts.</b> Copy them into Midjourney, Sora, Flux or Nano Banana. Card 21 is the 30-dot graphic - build it once and it works on the website, in TikTok TT-11, and in carousel 3.<br><br><b>Card 04 is the first thing to make.</b> The eight-dog carousel is the highest-saving post available to you and it is one upload.",
+}, JSON.parse(readFileSync(T + "instagram.json", "utf8")));
+
+kitPage({
+  file: "stocktwits.html", kind: "press", label: "Notes", expect: 15,
+  title: "$PIPPO - StockTwits",
+  eyebrow: "Tier 2 &middot; the $HOOD play",
+  h1: "The <em>$HOOD stream.</em>",
+  sub: "StockTwits is where Robinhood's actual retail base lives, and almost no memecoin uses it because almost none of them have a reason to be there. We have a real one.",
+  rulesTitle: "How to run it",
+  rules: [["The $HOOD stream is the play","Thousands of retail investors watch it daily. Robinhood tweeted at Pippo. That is genuinely on-topic, not spam."],["Lead with trivia, not a pitch","$HOOD watchers engage with a Robinhood fact. They scroll past an advert."],["Never post the CA","Site link only, every time. The contract address in a stock stream is what gets you dismissed instantly."],["Tag sentiment honestly","Everything tagged Bullish reads as a bot. Leave the story posts untagged."],["Never claim affiliation","We reference a public tweet. We are not associated with Robinhood and $HOOD holders will fact-check it."]],
+  note: "<b>This is the highest-value unclaimed channel in the war room.</b> Every other platform puts us in front of crypto people. This one puts us in front of the retail investors who already care about Robinhood.<br><br><b>Low effort, unique audience, occasional big hit.</b> Fifteen minutes a day, 2-3 posts, weekdays only. Do not overinvest - but do not skip it.",
+}, JSON.parse(readFileSync(T + "stocktwits.json", "utf8")));
+
+kitPage({
+  file: "calendar.html", kind: "press", label: "Notes", expect: 18,
+  title: "$PIPPO - 14 Day Calendar",
+  eyebrow: "Tier 2 &middot; open this every morning",
+  h1: "Fourteen <em>days.</em>",
+  sub: "One card per day. Exactly what goes out on X, TikTok, Instagram, StockTwits and Telegram, with the card number to copy it from. If a slot is empty that day, it is empty on purpose.",
+  rulesTitle: "How to run the fortnight",
+  rules: [["Card 02 is the gate","Telegram live, handles claimed, X following, and the donation SENT. Day 5 does not work without a receipt."],["Day 5 order is critical","The disclosure post goes out BEFORE the receipt post. That order is what makes the proof land."],["Day 7 starts the daily series","TT-23 every day after. Same sound, same format, three minutes. People start looking for day 12."],["Day 12 is a memorial","Cole. No trending sound, no promotion, nothing upbeat that day. One day of restraint buys enormous credibility."],["Day 14 is a review, not a finish","Kill what produced nothing, double what produced replies. Week 3 is this plan with the dead parts removed."]],
+  note: "<b>Do not run ahead.</b> The sequence is doing work you cannot see - it alternates heavy and light, it discloses before it proves, and it introduces the ask on day 10 only after nine days of story.<br><br><b>If the donation has not cleared, shift everything back.</b> Posting a receipt post without a receipt is the one mistake on this page that cannot be undone.",
+}, JSON.parse(readFileSync(T + "calendar.json", "utf8")));
