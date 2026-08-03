@@ -167,7 +167,8 @@ const CARD_JS = (kind, label) => `
           '<span class="prompt-label">How to win it</span>'+
           '<div class="prompt">'+esc(d.algo)+'</div>'+
           '<div class="btns"><button class="b-main">Copy playbook</button></div>';
-        c.querySelector(".b-main").addEventListener("click",function(){copy(d.name+"\n\n"+d.verdict+"\n\nPRO\n- "+d.pros.join("\n- ")+"\n\nCON\n- "+d.cons.join("\n- ")+"\n\n"+d.algo,this);});
+        var NL=String.fromCharCode(10);
+        c.querySelector(".b-main").addEventListener("click",function(){copy([d.name,"",d.verdict,"","PRO","- "+d.pros.join(NL+"- "),"","CON","- "+d.cons.join(NL+"- "),"",d.algo].join(NL),this);});
       } else {
         var showBtns=!never;
         c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
