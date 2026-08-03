@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - Telegram</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.chan{gap:.7rem}
+  .chan-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin:.1rem 0 0}
+  .chan-verdict{font-size:.92rem;line-height:1.5;color:var(--fur-hi);font-weight:600}
+  .chan-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chan-meta span{
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;
+  }
+  .chan-meta b{color:var(--fur);font-weight:900;margin-left:.25rem}
+  .chan-split{display:grid;grid-template-columns:1fr;gap:.7rem}
+  @media(min-width:520px){.chan-split{grid-template-columns:1fr 1fr}}
+  .chan-pro,.chan-con{
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;
+  }
+  .chan-pro{border-left:2px solid rgba(110,231,168,.55)}
+  .chan-con{border-left:2px solid rgba(239,68,68,.5)}
+  .chan-lbl{
+    display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:.35rem;
+  }
+  .chan-pro .chan-lbl{color:#6EE7A8}
+  .chan-con .chan-lbl{color:#F0A090}
+  .chan-split ul{list-style:none;margin:0;padding:0}
+  .chan-split li{
+    font-size:.8rem;line-height:1.5;color:var(--dim);padding-left:.75rem;position:relative;
+  }
+  .chan-split li + li{margin-top:.35rem}
+  .chan-split li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Tier 2 &middot; run the room</span>
+    <h1>The <em>room.</em></h1>
+    <p class="sub">Setup, buybot config, the pinned message, every announcement template and the raid protocol. Cards 01 and 02 are the two decisions that matter most - get those right and the rest is maintenance.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>The five rules of running it</h2>
+    <div class="rules">
+      <div class="rule"><b>One chat. No sections.</b><p>People will ask for topics and then never use them. Six half-dead rooms look abandoned; one busy room looks alive.</p></div>
+      <div class="rule"><b>Buybot threshold LOW</b><p>A $30 buy that fills the screen reads as activity. Silence kills a new token faster than red candles do.</p></div>
+      <div class="rule"><b>Ignore 95% of suggestions</b><p>Everyone has to have an opinion. Listen for signal, not volume. Noted, and move on, is a complete answer.</p></div>
+      <div class="rule"><b>Post MORE on red days</b><p>Going quiet when the chart is down is the single most damaging thing an operator does. Card 16 is what you post instead.</p></div>
+      <div class="rule"><b>Answer FUD once, then stop</b><p>Every second reply is free distribution for the FUD. One factual answer, then let holders carry it.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>Cards 01 and 02 come from Xipz and they are correct.</b> One chat, low buybot threshold. Both standard, both work, neither worth reinventing.<br><br><b>Card 16 is the one nobody else can post.</b> When the chart is red every other project goes silent. You post a number that has only ever gone up. That is what the charity is worth strategically - something true to say on the days that decide whether people stay.<br><br><b>Card 12 is free distribution.</b> "6 more to 100" converts better than almost anything else you can send, because it gives people a reason to act now that has nothing to do with price.</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="Operator note", DATA=[{"n":1,"cat":"Setup","hook":"ONE CHAT. No topics, no sections, no sub-channels.","t":"THE MOST IMPORTANT DECISION\n\nOne room. That is it.\n\nPeople will ASK for topics/sections. They will not use them.\nEvery section you add splits the same conversation into quieter rooms.\n\nA busy single chat looks alive.\nSix half-dead topics look abandoned.\n\nAll engagement in one place = the room always looks busy = FOMO.","img":"Xipz called this correctly. Everyone asks for sections then never engages in them.\n\nIf you have already made topics, turn them off before you drive traffic."},{"n":2,"cat":"Setup","hook":"Buybot: threshold LOW. Not 'big buys only'.","t":"BUYBOT CONFIG\n\nMinimum buy to trigger:  as low as it will go\nEmoji per unit:          low, so small buys still make a wall\nMedia:                   on - gif or image every trigger\n\nWHY LOW\nA $30 buy that fills the screen with emojis reads as activity.\nA $500 threshold means the chat is silent for hours.\n\nSilence kills a new token faster than red candles do.\n\nRaise the threshold LATER, once organic volume can carry the room.","img":"This is standard and it works. Do not try to be clever with it.\n\nSet it low at launch, revisit at ~500 holders when the wall becomes noise instead of signal."},{"n":3,"cat":"Setup","hook":"Day-one checklist. Do all of it before you drive a single click.","t":"BEFORE ANY TRAFFIC\n\n[ ] Group created, public, searchable\n[ ] Username set (t.me/...)\n[ ] Description written (see card 04)\n[ ] Pinned message live (see card 05)\n[ ] Buybot connected, threshold low\n[ ] Chart/price bot connected\n[ ] Anti-spam bot (Rose or similar)\n[ ] 2+ admins besides you\n[ ] Slow mode OFF at launch\n[ ] Link in X bio, site, and every DM\n\nAn empty group is worse than no group. Seed 5-10 real people first.","img":"Social proof cuts both ways. Ten people talking beats two hundred lurking in silence."},{"n":4,"cat":"Setup","hook":"Group description. Copy-paste.","t":"$PIPPO — Robinhood Chain\n\nHalf the tax pays holders in ETH.\n40% funds the National Disaster Search Dog Foundation.\n0% to the team.\n\nRobinhood has named exactly three dogs: Doge, Shiba, Pippo.\n\ntoomuch.dog","img":"Short. The description shows in search results and previews - it is a hook, not a whitepaper."},{"n":5,"cat":"Setup","hook":"Pinned message. This is the highest-value real estate you own.","t":"🐾 $PIPPO — the third dog Robinhood named\n\nCA: 0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777\n\n3% tax\n├ 50% → holders, paid in ETH\n├ 40% → Search Dog Foundation\n├ 10% → burned\n└ 0%  → team\n\nThe dev wallet points at the charity. Not at us.\nEvery split is a contract parameter — go read it.\n\n🔗 toomuch.dog\n🔗 x.com/PippoOnHood\n\nWe are donors to SDF. Not partners. They have not endorsed us.","img":"Pin this and never change it except to add links.\n\nThe '0% to team' line and the disclosure are what make new people stop scrolling. Keep both."},{"n":6,"cat":"Running it","hook":"Ignore 95% of what the community suggests.","t":"THE HARDEST RULE\n\nEveryone in a TG has to have an opinion. Almost none of it is informed.\n\nYou will be told to:\n- add sections (no)\n- change the ticker (no)\n- raise/lower the tax (no)\n- do a giveaway (no)\n- partner with someone's friend's project (no)\n- burn more, burn less, buy back now (no)\n\nListen for SIGNAL, not volume. One person saying \"the site doesn't explain the tax\" is worth more than fifty people saying \"we need a raid channel.\"\n\nYou can ignore without being rude. Say \"noted\" and move on.","img":"Xipz: 'you should ignore 95%+ of your community's suggestions.' He is right, and it is the thing new operators get wrong."},{"n":7,"cat":"Running it","hook":"What you actually do all day.","t":"DAILY OPERATOR LOOP\n\nMorning   post the overnight recap - holders, any donation progress\nMidday    drop one Hall of Fame dog story (not price talk)\nEvening   respond to everything, be visibly present\n\nALWAYS\n- react to buys, even small ones\n- answer every new person's first message within minutes\n- never let a question sit unanswered for an hour\n\nNEVER\n- argue with FUD in the main chat\n- announce something you have not done yet\n- go silent when the chart is red","img":"Going quiet on red days is the single most damaging thing an operator does. Post MORE when it is down, not less."},{"n":8,"cat":"Running it","hook":"Handling FUD without feeding it.","t":"THE FUD PLAYBOOK\n\n\"is this a rug\"\n→ dev wallet points at a charity, LP is [status], go read the contract. one line, move on.\n\n\"dev is dumping\"\n→ post the wallet. facts end this instantly.\n\n\"charity is fake\"\n→ searchdogfoundation.org. 501c3 since 1996. we are donors, not partners, and we say so on our own site.\n\n\"why is it down\"\n→ do not answer this. never discuss price direction.\n\nRULE: answer once, factually, then stop. Arguing twice makes it a thread.","img":"Every reply you give FUD is free distribution for it. One answer, then let holders carry it."},{"n":9,"cat":"Running it","hook":"Mods: who, and what they actually do.","t":"MOD SETUP\n\nYou need 2-3 before launch. Not more.\n\nWHAT THEY DO\n- delete scam links and impersonators instantly\n- greet every new member\n- keep energy up when you are asleep\n- flag genuine signal to you privately\n\nWHAT THEY DO NOT DO\n- make announcements\n- speak for the project\n- discuss tokenomics changes\n- promise anything\n\nGive them a pinned mod brief with those four rules. That is the whole job.","img":"The most common mod failure is a mod answering a question they should have escalated. Brief them explicitly."},{"n":10,"cat":"Running it","hook":"Impersonators. This will happen within 48 hours.","t":"IMPERSONATION DEFENCE\n\nSomeone WILL create a fake you and DM your members.\n\nPREVENT\n- pin a message saying admins NEVER DM first\n- turn off \"add members\" for non-admins\n- enable admin-only forwarding if the group grows fast\n\nWHEN IT HAPPENS\n- post the fake account name publicly in the chat\n- tell everyone to report it\n- do not panic-post about it more than once\n\nEvery member who gets drained blames you, fairly or not.","img":"Add 'admins will never DM you first' to the pinned message before you have 100 members."},{"n":11,"cat":"FOMO","hook":"Legitimate FOMO mechanics. All of these are true things.","t":"WHAT ACTUALLY CREATES URGENCY\n\n1. BUYBOT WALL — low threshold, constant motion\n2. HOLDER MILESTONES — the chain alert bot broadcasts 10/50/100/500/1000 free\n3. THE COUNTER — dollars to SDF only goes up, never down\n4. THE DEADLINE — SDF needs $600,000 by September 15. Real, external, verifiable.\n5. CARD 09 — the empty slot in the Hall of Fame\n\nEvery one of these is a fact. None require exaggeration.","img":"The strongest FOMO is a real deadline with a real consequence. You have one and you did not have to invent it."},{"n":12,"cat":"FOMO","hook":"Milestone farming. Free broadcasts nobody claims.","t":"COORDINATE THE ROUND NUMBERS\n\nThe open-source Robinhood Chain alert bot auto-broadcasts holder milestones to Telegram, Discord AND X at 10 / 50 / 100 / 500 / 1000.\n\nTHE PLAY\nAt 94 holders, get 6 people to buy inside the same hour.\nThe 100-holder broadcast fires during peak activity instead of at 4am.\n\nSame milestone. Ten times the eyeballs.\n\nCall it in the chat: \"6 more to 100\" — people will do it for the group, not for you.","img":"'6 more to 100' is one of the highest-converting messages you can send. It gives people a reason to act NOW that is not price."},{"n":13,"cat":"Announcements","hook":"Launch announcement. First message after the pin.","t":"🐾 WE ARE LIVE\n\nCA: 0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777\n\nThe third dog Robinhood ever named. On Robinhood Chain.\n\n50% of the tax pays you in ETH.\n40% funds disaster search dogs.\n0% goes to us.\n\nChart: [link]\nSite: toomuch.dog\n\nRead the contract. The dev wallet is the charity wallet.","img":"Short. No emojis beyond the paw. The 0% line does the work."},{"n":14,"cat":"Announcements","hook":"Donation receipt. The most important message you will ever post.","t":"📄 DONATION SENT\n\n$____ to the National Disaster Search Dog Foundation.\n\nNot a partnership. Not sponsored. They do not know us yet.\n\nReceipt: [screenshot]\nTx: [hash]\n\nRunning total: $____ / $600,000\n\nSDF is raising $600k by September 15. We are just helping.","img":"NEVER post this before the money has cleared.\n\nThis is the single message that converts a skeptic into a holder. Do not waste it on an intention."},{"n":15,"cat":"Announcements","hook":"Milestone post.","t":"🐾 [N] HOLDERS\n\nFrom [previous] in [timeframe].\n\n$____ to the search dogs so far.\n\nNext stop: [next round number].","img":"Keep milestone posts short and factual. The number IS the content."},{"n":16,"cat":"Announcements","hook":"Red day post. Post this instead of going quiet.","t":"Chart's red. Counter isn't.\n\n$____ to SDF and it has never gone down.\n\nThat's the only number this was ever about.\n\n[dog photo]","img":"The whole reason the charity exists strategically: it gives you something true to post on a red day.\n\nEvery other token goes silent. You post a number that only goes up."},{"n":17,"cat":"Raids","hook":"How to coordinate a raid without looking coordinated.","t":"RAID PROTOCOL\n\n1. Post the target link in the chat\n2. Give a WINDOW, not a moment — \"next 60 minutes\"\n3. Tell people to use DIFFERENT replies (point them at /raid)\n4. No copy-paste. Ever.\n5. Never more than 3 people under the same post\n\nWHY THE WINDOW MATTERS\nX detects timing clusters, not wording. Twenty replies in ninety seconds is the signal that gets accounts limited.\n\nSpread over an hour, it looks like a community. Spread over a minute, it looks like a farm.","img":"Timing clustering is what gets flagged. Wording is secondary. Stagger everything."},{"n":18,"cat":"Raids","hook":"The raid message template.","t":"🎯 RAID — next 60 min\n\n[link]\n\n- pick a DIFFERENT reply from the kit\n- reword it in your own voice\n- ONE reply each, max 3 of us per post\n- spread it out, do not all go at once\n\nkit: toomuch.dog/raid (pw in pinned)","img":"Putting the rules in the raid message itself is what stops people from copy-pasting. Repeat them every time."},{"n":19,"cat":"Growth","hook":"Where TG members actually come from.","t":"MEMBER SOURCES, RANKED\n\n1. X bio + every post — highest quality, they already know the story\n2. DMs — see /onboarding cards 12-16\n3. RobinTrending listing — auto-broadcast to 377 people\n4. Chain TG channels — be a regular first, then people follow you back\n5. TikTok bio — lowest intent, highest volume\n6. Call channels — fast, low retention\n\nQuality order is roughly the reverse of volume order. Plan accordingly.","img":"A member from X who read the site is worth twenty from a call channel."},{"n":20,"cat":"Growth","hook":"What kills a Telegram.","t":"CAUSES OF DEATH, IN ORDER\n\n1. Operator goes quiet on a red day\n2. Sections/topics split the room into empty corners\n3. Buybot threshold too high, chat is silent\n4. Promising something and not delivering it\n5. Arguing with FUD until it becomes the main topic\n6. Letting scam DMs drain members\n7. Only ever talking about price\n\nEvery single one of these is preventable and entirely within your control.","img":"Number 7 is the subtle one. A group that only discusses price has nothing to say when price is boring - which is most of the time.\n\nThe dogs are what you talk about on quiet days."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else if(KIND==="channel"){
+        var li=function(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join("");};
+        c.className="card chan";
+        c.innerHTML=head+
+          '<h3 class="chan-name">'+esc(d.name)+'</h3>'+
+          '<p class="chan-verdict">'+esc(d.verdict)+'</p>'+
+          '<div class="chan-meta"><span>effort <b>'+esc(d.effort)+'</b></span><span>ceiling <b>'+esc(d.ceiling)+'</b></span></div>'+
+          '<div class="chan-split">'+
+            '<div class="chan-pro"><span class="chan-lbl">Pro</span><ul>'+li(d.pros)+'</ul></div>'+
+            '<div class="chan-con"><span class="chan-lbl">Con</span><ul>'+li(d.cons)+'</ul></div>'+
+          '</div>'+
+          '<span class="prompt-label">How to win it</span>'+
+          '<div class="prompt">'+esc(d.algo)+'</div>'+
+          '<div class="btns"><button class="b-main">Copy playbook</button></div>';
+        var NL=String.fromCharCode(10);
+        c.querySelector(".b-main").addEventListener("click",function(){copy([d.name,"",d.verdict,"","PRO","- "+d.pros.join(NL+"- "),"","CON","- "+d.cons.join(NL+"- "),"",d.algo].join(NL),this);});
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

@@ -243,10 +243,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -507,3 +507,20 @@ kitPage({
   ],
   note: `<b>Start with cards 11, 2, 14, 5, 13 in that order.</b> Card 11 is pure motion graphics and needs no footage. Card 2 is the template every dog video follows. Card 14 is the strongest thing on the page and it is 10 seconds long.<br><br><b>Card 23 is your daily post.</b> Same format, same sound, same structure, three minutes to make. Series recognition beats variety - people start looking for day 12.<br><br><b>Cards 09 and 10 are dead dogs.</b> No trending audio, no emoji beyond the candle, never on the same day as something upbeat, never promoted.`,
 }, JSON.parse(readFileSync(T + "tiktok.json", "utf8")));
+
+kitPage({
+  file: "telegram.html", kind: "press", label: "Operator note", expect: 20,
+  title: "$PIPPO - Telegram",
+  eyebrow: "Tier 2 &middot; run the room",
+  h1: "The <em>room.</em>",
+  sub: "Setup, buybot config, the pinned message, every announcement template and the raid protocol. Cards 01 and 02 are the two decisions that matter most - get those right and the rest is maintenance.",
+  rulesTitle: "The five rules of running it",
+  rules: [
+    ["One chat. No sections.", "People will ask for topics and then never use them. Six half-dead rooms look abandoned; one busy room looks alive."],
+    ["Buybot threshold LOW", "A $30 buy that fills the screen reads as activity. Silence kills a new token faster than red candles do."],
+    ["Ignore 95% of suggestions", "Everyone has to have an opinion. Listen for signal, not volume. Noted, and move on, is a complete answer."],
+    ["Post MORE on red days", "Going quiet when the chart is down is the single most damaging thing an operator does. Card 16 is what you post instead."],
+    ["Answer FUD once, then stop", "Every second reply is free distribution for the FUD. One factual answer, then let holders carry it."],
+  ],
+  note: `<b>Cards 01 and 02 come from Xipz and they are correct.</b> One chat, low buybot threshold. Both standard, both work, neither worth reinventing.<br><br><b>Card 16 is the one nobody else can post.</b> When the chart is red every other project goes silent. You post a number that has only ever gone up. That is what the charity is worth strategically - something true to say on the days that decide whether people stay.<br><br><b>Card 12 is free distribution.</b> "6 more to 100" converts better than almost anything else you can send, because it gives people a reason to act now that has nothing to do with price.`,
+}, JSON.parse(readFileSync(T + "telegram.json", "utf8")));
