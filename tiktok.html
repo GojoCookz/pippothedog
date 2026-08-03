@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - TikTok Scripts</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.chan{gap:.7rem}
+  .chan-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin:.1rem 0 0}
+  .chan-verdict{font-size:.92rem;line-height:1.5;color:var(--fur-hi);font-weight:600}
+  .chan-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chan-meta span{
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;
+  }
+  .chan-meta b{color:var(--fur);font-weight:900;margin-left:.25rem}
+  .chan-split{display:grid;grid-template-columns:1fr;gap:.7rem}
+  @media(min-width:520px){.chan-split{grid-template-columns:1fr 1fr}}
+  .chan-pro,.chan-con{
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;
+  }
+  .chan-pro{border-left:2px solid rgba(110,231,168,.55)}
+  .chan-con{border-left:2px solid rgba(239,68,68,.5)}
+  .chan-lbl{
+    display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:.35rem;
+  }
+  .chan-pro .chan-lbl{color:#6EE7A8}
+  .chan-con .chan-lbl{color:#F0A090}
+  .chan-split ul{list-style:none;margin:0;padding:0}
+  .chan-split li{
+    font-size:.8rem;line-height:1.5;color:var(--dim);padding-left:.75rem;position:relative;
+  }
+  .chan-split li + li{margin-top:.35rem}
+  .chan-split li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Tier 2 &middot; 30 finished videos &middot; copy and shoot</span>
+    <h1>Thirty <em>videos.</em></h1>
+    <p class="sub">Every card is one complete video: frame-one hook, shot-by-shot timing, every on-screen text, the caption, the sound direction and where to get the footage. Nothing here needs writing - only shooting.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>The five that decide whether this works</h2>
+    <div class="rules">
+      <div class="rule"><b>Hook in frame one</b><p>Not the first second - the first FRAME. Text on screen before anything moves. Most people watch muted.</p></div>
+      <div class="rule"><b>7-12 seconds</b><p>Completion rate is the entire ranking signal. Shorter finishes, and finishing is what gets you served to strangers.</p></div>
+      <div class="rule"><b>Never say crypto</b><p>Not token, not coin, not $PIPPO, no charts, no CA. One mention teaches the algorithm you are a crypto account and caps you forever.</p></div>
+      <div class="rule"><b>Reply in the first hour</b><p>Comments are weighted enormously. Cards 25 and 26 exist purely to farm them - answer every single one.</p></div>
+      <div class="rule"><b>Post 20 before you judge</b><p>The algorithm needs 20-30 posts to understand the account. Most people quit at 8.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>Start with cards 11, 2, 14, 5, 13 in that order.</b> Card 11 is pure motion graphics and needs no footage. Card 2 is the template every dog video follows. Card 14 is the strongest thing on the page and it is 10 seconds long.<br><br><b>Card 23 is your daily post.</b> Same format, same sound, same structure, three minutes to make. Series recognition beats variety - people start looking for day 12.<br><br><b>Cards 09 and 10 are dead dogs.</b> No trending audio, no emoji beyond the candle, never on the same day as something upbeat, never promoted.</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="Footage &amp; production notes", DATA=[{"n":1,"cat":"Read first","hook":"How to use this page","t":"EVERY CARD IS ONE FINISHED VIDEO\n\nEach card gives you:\n- the FRAME 1 text (the hook - this is 90% of performance)\n- shot-by-shot timing\n- every on-screen text with its timestamp\n- the caption\n- the sound direction\n\nCopy the script. Shoot or source the shots. Post.\n\nNEVER say crypto, token, coin, $PIPPO, or show a chart. Not once.\nThe token lives in your bio. It is discovered, never announced.","img":"FOOTAGE SOURCES\n- SDF photos: credit them in caption, remove same day if asked\n- AI-generated: Sora / Runway / Kling for rubble + shelter shots\n- Stock: Pexels and Pixabay have free shelter and rubble footage\n- Your own: any dog, any shelter, any concrete\n\nWhen in doubt, use text on black. It outperforms bad footage."},{"n":2,"cat":"Dog story","hook":"THE NOTE ON HIS KENNEL SAID \"TOO MUCH\"","t":"0:00  [shelter kennel, dog behind bars, dim]\n      THE NOTE ON HIS KENNEL SAID \"TOO MUCH\"\n\n0:02  [same shot, slow push in]\n      TOO LOUD. TOO INTENSE. UNADOPTABLE.\n\n0:04  [hard cut - rubble field, golden hour, dog in harness]\n      EIGHTEEN MONTHS LATER\n\n0:07  [dog working the pile, close on face]\n      HE FINDS PEOPLE BURIED ALIVE\n\n0:10  [freeze, text only]\n      1 IN 30 MAKE IT\n\nCAPTION: the traits that got him surrendered are the exact traits the job needs 🐾\n\nSOUND: slow emotional piano, trending. Do NOT use a meme sound.","img":"SHOT 1: dim shelter kennel, chain link, sad dog\nSHOT 2: same, slow push\nSHOT 3: golden hour rubble/concrete, working dog in orange or red harness\nSHOT 4: tight on the dog's face, focused, dust in air\n\nThis is the template every other dog card follows. Nail this one first."},{"n":3,"cat":"Dog story","hook":"THEY SAID HE WAS TOO ENERGETIC TO BE A SERVICE DOG","t":"BOND\n\n0:00  [black slide, white text]\n      THEY SAID HE WAS TOO ENERGETIC TO BE A SERVICE DOG\n\n0:02  [black lab, playful, high energy]\n      SO THEY REJECTED HIM\n\n0:04  [cut to rubble, dust, hard light]\n      FEBRUARY 2023\n\n0:06  [dog working collapsed structure]\n      TURKEY. 7.8 MAGNITUDE.\n\n0:09  [close on face]\n      THE TRAIT THAT DISQUALIFIED HIM\n      IS THE TRAIT THE JOB REQUIRES\n\nCAPTION: bond. rejected as a service dog for being \"too energetic.\" first deployment was the turkey earthquake.\n\nSOUND: building tension track, drop at 0:04","img":"Black Labrador. High energy shots then working shots.\nRubble/earthquake footage — plenty of free stock from 2023 coverage, or AI-generate.\nDo NOT use real casualty footage. Structures only, no people."},{"n":4,"cat":"Dog story","hook":"THE BREED MOST LIKELY TO BE PUT DOWN IN AN AMERICAN SHELTER","t":"EMMETT\n\n0:00  [pit bull face, neutral, well lit]\n      THE BREED MOST LIKELY TO BE\n      PUT DOWN IN AN AMERICAN SHELTER\n\n0:03  [same dog, wider]\n      HE WAS PICKED UP AS A STRAY\n\n0:05  [cut - LAFD context, rubble, gear]\n      HE SEARCHES COLLAPSED BUILDINGS\n      FOR THE LA FIRE DEPARTMENT NOW\n\n0:09  [close on face]\n      SAME DOG\n\nCAPTION: emmett is an american staffordshire terrier. picked up as a stray. LAFD relies on him.\n\nSOUND: quiet, restrained. let the fact land.","img":"Pit bull / amstaff, brindle or grey. Dignified framing — eye level, not looking down at the dog.\nAvoid any framing that makes the dog look aggressive. This video only works if he looks noble."},{"n":5,"cat":"Dog story","hook":"ANIMAL CONTROL COULDN'T CATCH HIM FOR A WEEK","t":"LENNIE\n\n0:00  [dog running, motion blur, suburban]\n      ANIMAL CONTROL COULDN'T CATCH HIM FOR A WEEK\n\n0:03  [still running]\n      THEN HE JUST... GOT IN THE TRUCK\n\n0:05  [dog sitting, calm, tennis ball]\n      THEY HANDED HIM A TENNIS BALL\n      AND KNEW IMMEDIATELY\n\n0:08  [working shot]\n      HE'S A DISASTER SEARCH DOG NOW\n\nCAPTION: lennie decided on his own terms 😭 he escaped a wire kennel AND a plastic crate in his first week home\n\nSOUND: light, funny track. This one is the comedy one - lean in.","img":"Lab / pointer mix, brown or chocolate. Running shots, motion blur is good here.\nTennis ball close-up is the pivot shot.\nThis is the one video in the set that should feel FUN. Do not make it sad."},{"n":6,"cat":"Dog story","hook":"SOMEONE DROVE HIM A THOUSAND MILES ON A HUNCH","t":"ECHO\n\n0:00  [dog looking out a car window, road]\n      SOMEONE DROVE HIM 1,000 MILES ON A HUNCH\n\n0:03  [same]\n      SURRENDERED IN TENNESSEE\n      FOR HAVING TOO MUCH ENERGY\n\n0:06  [arrival, new place]\n      A SHELTER DIRECTOR MADE ONE PHONE CALL\n\n0:08  [working shot]\n      NOW HE DEPLOYS WITH NY TASK FORCE 2\n\n0:10  [text on black]\n      A CLASS OF 5TH GRADERS PICKED HIS NAME\n\nCAPTION: he was called lolo. a room of ten year olds renamed him echo.\n\nSOUND: hopeful, building","img":"Black Lab. Car window shot is the money shot — get one.\nRoad / travel footage.\nThe fifth graders reveal at the end is the retention hook — save it for last."},{"n":7,"cat":"Dog story","hook":"HER OWNERS WERE ELDERLY. SHE WAS TOO MUCH FOR THEM.","t":"DEE\n\n0:00  [yellow lab, alert, intense]\n      HER OWNERS WERE ELDERLY\n      SHE WAS TOO MUCH FOR THEM\n\n0:03  [same]\n      \"BOLD AND BOISTEROUS\" - THE SHELTER NOTES\n\n0:05  [rapid cuts: mudslide, structure, wildland]\n      MUDSLIDES IN SAN BERNARDINO\n      A BUILDING EXPLOSION IN SANTA MARIA\n      A MISSING PERSON IN GAVIOTA\n\n0:09  [close on face]\n      BOLD AND BOISTEROUS DID ALL OF THAT\n\nCAPTION: dee. given up for being too much. three deployments.\n\nSOUND: rhythmic, cuts on beat during the deployment list","img":"Yellow Labrador.\nThe rapid-cut deployment sequence is the whole video — three quick disaster shots, one per line, cut on the beat."},{"n":8,"cat":"Dog story","hook":"THE NOTES SAID: TOY OBSESSION, NO OFF SWITCH","t":"BARNEY\n\n0:00  [black lab mid-air catching toy, high shutter]\n      THE NOTES SAID: TOY OBSESSION\n      NO NATURAL OFF SWITCH\n\n0:03  [more chaotic play]\n      HE WASHED OUT OF ASSISTANCE TRAINING\n\n0:05  [trainer quote on screen over play footage]\n      \"PLAYING WITH HIM IS A FULL CONTACT SPORT\"\n\n0:08  [working shot, serious]\n      PRE-DEPLOYED FOR HURRICANE MILTON\n\nCAPTION: no off switch is a feature not a bug\n\nSOUND: high energy, chaotic, then cut to silence at 0:08","img":"Black Lab, action shots, mid-air, toy in mouth.\nThe SILENCE at 0:08 is the trick — energy energy energy then dead quiet on the serious shot.\nThat contrast is the whole video."},{"n":9,"cat":"Memorial","hook":"HE WAS SURRENDERED UNDER THE NAME \"BOUNCER\"","t":"COLE — handle with care\n\n0:00  [senior black lab, soft window light, grey muzzle]\n      HE WAS SURRENDERED UNDER THE NAME \"BOUNCER\"\n\n0:03  [same, slow]\n      A VOLUNTEER DROVE OUT TO TEST HIM AND WROTE:\n      \"MY GUT FEELING IS TO GO WITH THE DOG\"\n\n0:07  [slow list on black, one line at a time]\n      HURRICANE HARVEY\n      HURRICANE LAURA\n      THE ALMEDA FIRE\n      A FLOOD IN HILDALE\n\n0:12  [portrait, still]\n      2012 — 2026\n\nCAPTION: cole. the first FEMA search dog his county ever had. rest easy 🕯️\n\nSOUND: quiet piano only. No trending audio. No effects.","img":"Senior black Lab, greying muzzle, soft light, dignified.\n\nRULES FOR THIS ONE:\n- No emoji beyond the candle\n- No trending sound\n- Never post it on a day you are also posting something upbeat\n- Do not boost or promote it. Let it sit."},{"n":10,"cat":"Memorial","hook":"SHE WASN'T EVEN LISTED FOR ADOPTION","t":"KEILA — handle with care\n\n0:00  [black lab, working, blue vest]\n      SHE WASN'T EVEN LISTED FOR ADOPTION\n\n0:03  [same]\n      THE BEHAVIOURIST PULLED HER OFF THE FLOOR\n      TOO DRIVEN FOR ANY NORMAL HOUSEHOLD\n\n0:07  [working the rubble]\n      HER FIRST CALL WAS A WOMAN WITH DEMENTIA\n      MISSING. FOUND UNHARMED.\n\n0:11  [still portrait]\n      2013 — 2026\n      CANINE MEMORIAL WALL, SANTA PAULA\n\nCAPTION: the recruiter took one look and said she'd be dynamite 🕯️\n\nSOUND: quiet piano only","img":"Black Lab in a blue or dark working vest.\nSame rules as Cole — no trending audio, no emoji, no promotion."},{"n":11,"cat":"Stat","hook":"1 IN 30","t":"THE STAT\n\n0:00  [black, huge white text]\n      1 IN 30\n\n0:01  [same]\n      OUT OF EVERY 30 DOGS EVALUATED\n      ONE BECOMES A SEARCH DOG\n\n0:04  [30 dots appear, 1 lights gold]\n      THAT'S THE ONE\n\n0:06  [the other 29 dots light soft white]\n      SO WHAT HAPPENS TO THE OTHER 29?\n\n0:08  [text]\n      EVERY SINGLE ONE GETS A HOME\n      OR ANOTHER WORKING JOB\n      FOR LIFE\n\n0:11  [text]\n      NOT ONE IS EVER SENT BACK\n\nCAPTION: no dog they rescue is ever rescued twice\n\nSOUND: minimal, one hit on \"1 IN 30\"","img":"MOTION GRAPHICS ONLY — no footage needed.\n30 dots in a grid. One turns gold. Then 29 turn soft white.\n\nThis is the easiest video on the list to make and one of the strongest. Make it early."},{"n":12,"cat":"Stat","hook":"20 MINUTES. 15,000 SQUARE FEET. OFF LEASH.","t":"THE SPEED STAT\n\n0:00  [wide rubble field, dog tiny in frame]\n      20 MINUTES\n\n0:02  [dog running the pile]\n      15,000 SQUARE FEET\n\n0:04  [close, dog moving fast]\n      OFF LEASH\n\n0:06  [wide again, scale]\n      INTO THE PART NO HUMAN CAN REACH\n\n0:09  [freeze on dog]\n      THAT'S WHAT ONE DOG DOES\n\nCAPTION: a trained search dog clears a collapsed building faster than a human team can walk it\n\nSOUND: percussive, builds","img":"Wide shots matter here — the dog should look SMALL against the rubble.\nScale is the message. Do not shoot tight."},{"n":13,"cat":"Identity","hook":"EVERY DOG THAT PULLS PEOPLE OUT OF RUBBLE WAS SOMEBODY'S PROBLEM FIRST","t":"THE THESIS\n\n0:00  [black]\n      EVERY DOG THAT PULLS PEOPLE OUT OF RUBBLE\n\n0:02  [black]\n      WAS SOMEBODY'S PROBLEM FIRST\n\n0:05  [montage, fast: shelter shots]\n      TOO LOUD\n      TOO INTENSE\n      TOO MUCH\n\n0:08  [hard cut, working footage]\n      SAME DOG\n\n0:10  [text]\n      DIFFERENT QUESTION\n\nCAPTION: it was never the dog. it was the question we were asking.\n\nSOUND: slow build, drop on \"SAME DOG\"","img":"This one can be entirely stock + text.\nThe rapid TOO LOUD / TOO INTENSE / TOO MUCH sequence should be one word per shelter shot, cut fast."},{"n":14,"cat":"Identity","hook":"NOBODY WANTED HIM","t":"0:00  [shelter, dog alone]\n      NOBODY WANTED HIM\n\n0:03  [hold, let it sit]\n\n0:04  [cut to working shot, golden hour]\n      NOW HE'S THE REASON\n      SOMEBODY'S KID CAME HOME\n\n0:08  [close on face]\n\nCAPTION: 🐾\n\nSOUND: emotional, one instrument","img":"Shortest and possibly strongest video in the set.\nThe 1-second HOLD at 0:03 is the whole thing. Do not cut it short — the silence is what makes the turn land."},{"n":15,"cat":"Identity","hook":"THINGS THEY WROTE ON HER KENNEL CARD","t":"THE KENNEL CARD FORMAT\n\n0:00  [dog behind chain link]\n      THINGS THEY WROTE ON HER KENNEL CARD:\n\n0:02  [text appears line by line over the shot]\n      \"TOO DRIVEN\"\n      \"CANNOT SETTLE\"\n      \"NOT SUITABLE FOR A HOME\"\n      \"OBSESSIVE\"\n\n0:07  [hard cut, working footage]\n      THINGS THEY WROTE ON HER SERVICE RECORD:\n\n0:09  [text]\n      \"FOUND A MISSING WOMAN WITH DEMENTIA\"\n      \"ALIVE\"\n\nCAPTION: same dog. same traits. different paperwork.\n\nSOUND: cold and clinical for the first half, warm for the second","img":"STRONG FORMAT — reuse this structure for other dogs.\nThe before/after paperwork contrast is highly repeatable and it screenshots well."},{"n":16,"cat":"Format","hook":"POV: you're the dog nobody wanted","t":"POV FORMAT — trend-friendly\n\n0:00  [handheld, low angle, kennel POV]\n      POV: YOU'RE THE DOG NOBODY WANTED\n\n0:02  [people walk past, no one stops]\n\n0:04  [one person stops, crouches]\n\n0:06  [cut - training, harness going on]\n\n0:08  [cut - rubble, working]\n      18 MONTHS LATER\n\nCAPTION: 1 in 30 make it. the other 29 still get homes.\n\nSOUND: whatever POV audio is trending that week — this format is designed to ride a trend","img":"LOW ANGLE THROUGHOUT — the camera is the dog.\nThis is the card to update whenever a POV sound is trending. Swap the audio, keep the structure."},{"n":17,"cat":"Format","hook":"reading the shelter notes on dogs that became heroes","t":"SERIES FORMAT — talking head or voiceover\n\n0:00  [you on camera, or text on screen]\n      READING THE SHELTER NOTES ON DOGS\n      THAT BECAME DISASTER SEARCH HEROES\n\n0:03  [dog photo appears]\n      \"BOLD AND BOISTEROUS. TOO MUCH FOR THIS FAMILY.\"\n\n0:06  [reveal]\n      THIS IS DEE. THREE DEPLOYMENTS.\n\n0:09\n      PART 1 OF 8\n\nCAPTION: part 1 of 8. which one should i do next?\n\nSOUND: no music, just voice — or trending sound at low volume","img":"SERIES = the algorithm's favourite thing.\n\"Part 1 of 8\" trains people to come back. Number every one.\nAsking which is next in the caption farms comments, which is heavily weighted."},{"n":18,"cat":"Format","hook":"rating shelter dogs on how likely they are to save your life","t":"RATING FORMAT — light, algorithm friendly\n\n0:00  [dog photo]\n      RATING SHELTER DOGS ON HOW LIKELY\n      THEY ARE TO SAVE YOUR LIFE\n\n0:02  [photo 1]\n      \"TOO ENERGETIC\" — 9/10\n\n0:04  [photo 2]\n      \"OBSESSED WITH TENNIS BALLS\" — 10/10\n\n0:06  [photo 3]\n      \"CANNOT SIT STILL\" — 10/10\n\n0:08\n      THESE ARE ALL REAL SEARCH DOGS NOW\n\nCAPTION: the \"problem\" traits are literally the job requirements\n\nSOUND: upbeat, trending","img":"Light and rewatchable. Good for the algorithm, low emotional cost.\nUse this between the heavy ones so the account is not relentlessly sad."},{"n":19,"cat":"Format","hook":"green flags in a dog that mean he'll pull you out of a building","t":"0:00  [text on dog footage]\n      GREEN FLAGS IN A DOG THAT MEAN\n      HE'LL PULL YOU OUT OF A COLLAPSED BUILDING\n\n0:02  ✅ OBSESSED WITH ONE TOY\n0:04  ✅ CANNOT BE TIRED OUT\n0:06  ✅ IGNORES YOU COMPLETELY WHEN FOCUSED\n0:08  ✅ RETURNED TO THE SHELTER TWICE\n\n0:10  THESE ARE THE ACTUAL SELECTION CRITERIA\n\nCAPTION: everything a normal home hates is what this job needs\n\nSOUND: trending, upbeat","img":"The last green flag — 'returned to the shelter twice' — is the punchline. Time it so it lands last."},{"n":20,"cat":"Proof","hook":"we just sent $___ to a search dog charity","t":"RECEIPT VIDEO — only post after money clears\n\n0:00  [screen recording of the donation confirmation]\n      WE JUST SENT $___ TO A SEARCH DOG CHARITY\n\n0:03  [scroll the receipt slowly]\n      NO PARTNERSHIP. NO SPONSORSHIP.\n      THEY DON'T KNOW US.\n\n0:06  [cut to dog footage]\n      WE JUST THINK DOGS THAT PULL PEOPLE\n      OUT OF RUBBLE SHOULD BE FUNDED\n\n0:10  [text]\n      RECEIPT IN COMMENTS\n\nCAPTION: donation receipt pinned in comments. searchdogfoundation.org if you'd rather go direct 🐾\n\nSOUND: quiet, no hype","img":"SCREEN RECORD THE ACTUAL RECEIPT. Do not recreate it, do not mock it up.\n\nNEVER post this before the money has cleared. It is the single most damaging thing you could fake."},{"n":21,"cat":"Proof","hook":"the charity has no idea we exist","t":"0:00  [text on black]\n      WE'VE BEEN FUNDING A SEARCH DOG CHARITY\n\n0:02\n      THEY HAVE NO IDEA WHO WE ARE\n\n0:04  [dog footage]\n      NO PARTNERSHIP. NO ENDORSEMENT.\n      WE'RE JUST DONORS.\n\n0:07\n      IF THEY EVER ASK US TO STOP\n      WE STOP THE SAME DAY\n\nCAPTION: we say this on our own site, unprompted. felt important.\n\nSOUND: quiet","img":"This is the trust video. It performs worse than the dog stories and it is worth posting anyway.\nSomeone screenshots this one when defending you later."},{"n":22,"cat":"Card 09","hook":"there's an empty space in our hall of fame","t":"THE EMPTY CARD\n\n0:00  [grid of 8 dog cards, one slot dark]\n      THERE'S AN EMPTY SPACE IN OUR HALL OF FAME\n\n0:03  [zoom to the empty slot]\n      SHE'S IN A SHELTER RIGHT NOW\n\n0:05\n      SOMEBODY'S PROBABLY ALREADY WRITTEN\n      \"TOO MUCH\" ON HER KENNEL CARD\n\n0:08  [text]\n      $20,000 TRAINS HER FROM SHELTER\n      TO FEMA CERTIFIED\n\n0:11\n      WE'RE FUNDING ONE\n\nCAPTION: card 09 stays empty until she's funded 🐾\n\nSOUND: emotional, restrained","img":"SCREEN RECORD THE ACTUAL HALL OF FAME on toomuch.dog and zoom the empty slot.\n\nThis is the single most repeatable video you have — repost it every time the counter moves."},{"n":23,"cat":"Card 09","hook":"day __ of funding a search dog","t":"SERIES — post this one repeatedly\n\n0:00  [counter / progress graphic]\n      DAY __ OF FUNDING A SEARCH DOG\n\n0:02\n      $____ OF $20,000\n\n0:04  [dog footage]\n      SHE DOESN'T EXIST YET\n\n0:06\n      SHE'S IN A SHELTER SOMEWHERE\n      AND WE HAVEN'T MET HER\n\nCAPTION: day __ 🐾\n\nSOUND: same track every time — build recognition","img":"USE THE SAME SOUND AND SAME FORMAT EVERY TIME.\nSeries recognition is worth more than variety. People start looking for day 12.\n\nThis is your daily post. It takes 3 minutes to make."},{"n":24,"cat":"Lore","hook":"robinhood has acknowledged exactly 3 dogs","t":"LORE — safe for TikTok, no ticker\n\n0:00  [text on black]\n      ROBINHOOD HAS ACKNOWLEDGED\n      EXACTLY THREE DOGS\n\n0:02  [doge image]\n      DOGE\n\n0:03  [shiba image]\n      SHIBA\n\n0:04  [pippo]\n      AND A SCRUFFY TERRIER CALLED PIPPO\n\n0:06  [screenshot of the actual 2023 tweet]\n      MARCH 2023, THEIR OFFICIAL ACCOUNT:\n      \"PIPPO WE HAVE A LOT IN COMMON\"\n\n0:10\n      THAT'S THE WHOLE ORIGIN STORY\n\nCAPTION: one sentence, tweeted at a dog\n\nSOUND: light, curious","img":"SCREENSHOT THE REAL TWEET. It is the artifact.\nStill no crypto words — this reads as internet history, which is exactly what makes it safe here."},{"n":25,"cat":"Reply bait","hook":"name a dog that was too much for someone else","t":"0:00  [your own dog, or a rescue]\n      NAME A DOG THAT WAS TOO MUCH\n      FOR SOMEONE ELSE\n\n0:02\n      AND PERFECT FOR YOU\n\n0:04  [your dog again]\n      I'LL GO FIRST\n\n0:06  [text over dog]\n      RETURNED TWICE BEFORE I GOT HIM\n\nCAPTION: drop yours below 🐾 i'm reading all of them\n\nSOUND: warm, low","img":"USE YOUR OWN DOG if you have one. Authenticity beats production here.\n\nThen REPLY TO EVERY COMMENT. Comment replies are weighted enormously and this is the video designed to farm them."},{"n":26,"cat":"Reply bait","hook":"tell me your rescue's original shelter name","t":"0:00  [dog]\n      TELL ME YOUR RESCUE'S ORIGINAL SHELTER NAME\n\n0:02\n      ONE OF OURS WAS CALLED \"BOUNCER\"\n\n0:04\n      HE BECAME THE FIRST FEMA SEARCH DOG\n      HIS COUNTY EVER HAD\n\n0:07\n      WHAT WAS YOURS CALLED?\n\nCAPTION: bouncer → cole 🐾 what's your dog's original name?\n\nSOUND: light","img":"Extremely high comment rate format. Everyone with a rescue has this story and wants to tell it.\n\nReply to every single one."},{"n":27,"cat":"Trend","hook":"[TREND SLOT] — swap the audio, keep the structure","t":"TREND TEMPLATE — fill this in weekly\n\n0:00  [whatever the trend format is]\n      HOOK ADAPTED TO THE TREND\n\nSTRUCTURE THAT ALWAYS WORKS:\n  before  → shelter / \"too much\" / rejection\n  turn    → hard cut\n  after   → working dog / rubble / competence\n\nAny trend with a before/after or reveal structure fits this.\n\nCAPTION: adapt\n\nSOUND: whatever is trending — that is the entire point of this card","img":"CHECK TRENDING SOUNDS EVERY MONDAY.\n\nOur story is fundamentally a BEFORE/AFTER. Any trend with that shape can carry it.\nThis is how you stay in the algorithm without making new content."},{"n":28,"cat":"Trend","hook":"things that shouldn't go together but do","t":"0:00  [text over dog footage]\n      THINGS THAT SHOULDN'T GO TOGETHER\n      BUT SOMEHOW DO\n\n0:02  🐕 A DOG THAT FAILED SERVICE TRAINING\n0:04  🏚️ A COLLAPSED BUILDING\n0:06  ❤️ A PERSON WHO GETS TO GO HOME\n\n0:09  [working shot]\n\nCAPTION: 1 in 30 🐾\n\nSOUND: trending list-format audio","img":"List formats always perform. Three items maximum — four is one too many for a 10 second video."},{"n":29,"cat":"Rules","hook":"What will get this account killed","t":"HARD RULES — no exceptions\n\nNEVER:\n- say crypto, token, coin, $PIPPO, market cap, chart\n- show a chart, a wallet, or a contract address\n- put a CA in the caption or comments\n- post a memorial dog with a trending sound\n- use real disaster footage showing casualties or victims\n- post anything on a day a real disaster is in the news\n\nALWAYS:\n- text on screen from frame one\n- reply to comments in the first hour\n- credit SDF if using their photos\n\nThe token lives in your bio. Nowhere else. Ever.","img":"One crypto mention teaches the algorithm you are a crypto account and it will serve you to crypto people, who are not the audience.\n\nThe entire value of TikTok here is reaching people who have never bought a token."},{"n":30,"cat":"Rules","hook":"Posting schedule and what to measure","t":"CADENCE\n\n1-2 posts per day, same times daily\nBest windows: 7-9am and 7-10pm local\n\nWEEK 1: post cards 11, 2, 14, 5, 13 — in that order\n  (11 is easiest to make, 2 is the template, 14 is the strongest)\n\nWEEK 2: the dog stories, one per day\nWEEK 3: formats and reply bait\nONGOING: card 23 daily, trend card 27 weekly\n\nMEASURE:\n  completion rate  ← the only metric that matters\n  comments         ← second\n  saves / shares   ← third\n  followers        ← ignore for 30 days\n\nIf a video holds under 50% completion, the hook failed. Not the content — the hook.","img":"20-30 posts before the algorithm understands your account. Do not judge anything before post 20.\n\nMost accounts quit at post 8."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else if(KIND==="channel"){
+        var li=function(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join("");};
+        c.className="card chan";
+        c.innerHTML=head+
+          '<h3 class="chan-name">'+esc(d.name)+'</h3>'+
+          '<p class="chan-verdict">'+esc(d.verdict)+'</p>'+
+          '<div class="chan-meta"><span>effort <b>'+esc(d.effort)+'</b></span><span>ceiling <b>'+esc(d.ceiling)+'</b></span></div>'+
+          '<div class="chan-split">'+
+            '<div class="chan-pro"><span class="chan-lbl">Pro</span><ul>'+li(d.pros)+'</ul></div>'+
+            '<div class="chan-con"><span class="chan-lbl">Con</span><ul>'+li(d.cons)+'</ul></div>'+
+          '</div>'+
+          '<span class="prompt-label">How to win it</span>'+
+          '<div class="prompt">'+esc(d.algo)+'</div>'+
+          '<div class="btns"><button class="b-main">Copy playbook</button></div>';
+        var NL=String.fromCharCode(10);
+        c.querySelector(".b-main").addEventListener("click",function(){copy([d.name,"",d.verdict,"","PRO","- "+d.pros.join(NL+"- "),"","CON","- "+d.cons.join(NL+"- "),"",d.algo].join(NL),this);});
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

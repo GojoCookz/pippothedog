@@ -489,3 +489,20 @@ kitPage({
   ],
   note: `<b>Card 14 is the one nobody else can run.</b> Gary the Cat went to $2.5M on McDonald's interactions - post content featuring a brand, brand engages, everyone sees it. We have a real version of that: Robinhood tweeted at Pippo in 2023 and we launched on their chain. That is one shot and it is worth more than every paid promo on this page combined.<br><br><b>Card 09 is the one that can end us.</b> The dog subreddits are the highest-value audience here and one ticker mention gets you banned permanently with the story attached to your name.`,
 }, JSON.parse(readFileSync(T + "warroom.json", "utf8")));
+
+kitPage({
+  file: "tiktok.html", kind: "press", label: "Footage &amp; production notes", expect: 30,
+  title: "$PIPPO - TikTok Scripts",
+  eyebrow: "Tier 2 &middot; 30 finished videos &middot; copy and shoot",
+  h1: "Thirty <em>videos.</em>",
+  sub: "Every card is one complete video: frame-one hook, shot-by-shot timing, every on-screen text, the caption, the sound direction and where to get the footage. Nothing here needs writing - only shooting.",
+  rulesTitle: "The five that decide whether this works",
+  rules: [
+    ["Hook in frame one", "Not the first second - the first FRAME. Text on screen before anything moves. Most people watch muted."],
+    ["7-12 seconds", "Completion rate is the entire ranking signal. Shorter finishes, and finishing is what gets you served to strangers."],
+    ["Never say crypto", "Not token, not coin, not $PIPPO, no charts, no CA. One mention teaches the algorithm you are a crypto account and caps you forever."],
+    ["Reply in the first hour", "Comments are weighted enormously. Cards 25 and 26 exist purely to farm them - answer every single one."],
+    ["Post 20 before you judge", "The algorithm needs 20-30 posts to understand the account. Most people quit at 8."],
+  ],
+  note: `<b>Start with cards 11, 2, 14, 5, 13 in that order.</b> Card 11 is pure motion graphics and needs no footage. Card 2 is the template every dog video follows. Card 14 is the strongest thing on the page and it is 10 seconds long.<br><br><b>Card 23 is your daily post.</b> Same format, same sound, same structure, three minutes to make. Series recognition beats variety - people start looking for day 12.<br><br><b>Cards 09 and 10 are dead dogs.</b> No trending audio, no emoji beyond the candle, never on the same day as something upbeat, never promoted.`,
+}, JSON.parse(readFileSync(T + "tiktok.json", "utf8")));
