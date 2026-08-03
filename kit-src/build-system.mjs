@@ -178,6 +178,7 @@ const TILES = [
   ["08", "The presentation", "/presentation", "What we present, in order. Opens with the dogs, closes with Card 09.", "admin"],
   ["09", "Pitches", "/pitches", "Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.", "admin"],
   ["10", "The SDF call", "/call", "Live call sheet for Debra Roets, word for word. Plus the X accounts to follow today.", "admin"],
+  ["11", "Onboarding", "/onboarding", "Every channel that brings holders, ranked. Plus DM templates and the week-one order of operations.", "comm"],
 ];
 
 const hubBody = `
@@ -195,10 +196,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid"]
+    comm:["/amplify","/raid","/onboarding"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -408,3 +409,20 @@ kitPage({
   ],
   note: `<b>Card 08 is the escape hatch.</b> If crypto is a problem for their finance team, a donor-advised fund gets them a normal cash grant from a recognised institution - no policy change, no board meeting, no crypto. The answer is never no, only which route.<br><br><b>Card 16 is the one you will want to break.</b> The urge to post "just got off the phone with SDF" will be strong. Do not. A donor call is not a partnership and treating it like one loses you both.`,
 }, JSON.parse(readFileSync(T + "call.json", "utf8")));
+
+kitPage({
+  file: "onboarding.html", kind: "press", label: "Notes", expect: 20,
+  title: "$PIPPO - Onboarding",
+  eyebrow: "Tier 2 &middot; community &middot; where holders come from",
+  h1: "Every <em>channel.</em>",
+  sub: "Ranked by what actually brings holders, with the DM templates and the order to do it in. Card 01 first - it explains why the chain-native channels are worth winning fast and then worth very little.",
+  rulesTitle: "The five that matter",
+  rules: [
+    ["Own TG group before anything else", "Card 06. Without somewhere to land, every click you generate leaks straight back out."],
+    ["Be a regular before you shill", "The chain has under 800 people in its two main channels. Everyone notices the guy who only posts his own ticker."],
+    ["Dog subs are brand, not acquisition", "Card 09. One ticker mention and you are banned permanently and the story dies with it."],
+    ["Rotate everything", "Never paste identical text twice - not in DMs, not in groups, not across subreddits."],
+    ["Sequence it", "Card 18 is the week-one order. Doing day 5 on day 1 wastes the asset."],
+  ],
+  note: `<b>The chain is small.</b> @robinhood_early_trending has 377 subscribers and @RobinhoodDexscreener has 405. That is the entire native audience. You can become top-5 here in a week - and then you will need the dogs to reach anyone new.<br><br><b>Card 20 is the discipline.</b> Holders and Telegram members are the only numbers that compound. If you start optimising for price you will make the decisions that destroy the thing that makes this work.`,
+}, JSON.parse(readFileSync(T + "onboarding.json", "utf8")));

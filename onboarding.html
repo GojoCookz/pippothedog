@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - Onboarding</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Tier 2 &middot; community &middot; where holders come from</span>
+    <h1>Every <em>channel.</em></h1>
+    <p class="sub">Ranked by what actually brings holders, with the DM templates and the order to do it in. Card 01 first - it explains why the chain-native channels are worth winning fast and then worth very little.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>The five that matter</h2>
+    <div class="rules">
+      <div class="rule"><b>Own TG group before anything else</b><p>Card 06. Without somewhere to land, every click you generate leaks straight back out.</p></div>
+      <div class="rule"><b>Be a regular before you shill</b><p>The chain has under 800 people in its two main channels. Everyone notices the guy who only posts his own ticker.</p></div>
+      <div class="rule"><b>Dog subs are brand, not acquisition</b><p>Card 09. One ticker mention and you are banned permanently and the story dies with it.</p></div>
+      <div class="rule"><b>Rotate everything</b><p>Never paste identical text twice - not in DMs, not in groups, not across subreddits.</p></div>
+      <div class="rule"><b>Sequence it</b><p>Card 18 is the week-one order. Doing day 5 on day 1 wastes the asset.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>The chain is small.</b> @robinhood_early_trending has 377 subscribers and @RobinhoodDexscreener has 405. That is the entire native audience. You can become top-5 here in a week - and then you will need the dogs to reach anyone new.<br><br><b>Card 20 is the discipline.</b> Holders and Telegram members are the only numbers that compound. If you start optimising for price you will make the decisions that destroy the thing that makes this work.</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="Notes", DATA=[{"n":1,"cat":"Read first","hook":"The strategic reality of Robinhood Chain. This shapes everything below.","t":"THE CHAIN IS SMALL\n\n@robinhood_early_trending - 377 subscribers\n@RobinhoodDexscreener  - 405 subscribers\n\nThat is the whole native audience. Two channels, under 800 people combined.\n\nWHAT THIS MEANS:\n1. You can become a top-5 token here fast. Low competition.\n2. But the ceiling is low if you only fish in this pond.\n3. The dogs are how you reach audiences nobody else on this chain can touch.\n\nWin the chain first because it's cheap. Then bring outside people in.","img":"Do not spend all your energy on chain-native channels. They are worth winning in week one and worth very little after that."},{"n":2,"cat":"Robinhood Chain","hook":"Paid listing that auto-broadcasts. Cheapest reach on the chain.","t":"ROBINTRENDING - robintrending.com\n\nCost: 0.01 ETH to list\nWhat you get: custom icon, banner, description, social links on the screener\nPlus: AUTO-POST to @robinhood_early_trending with live market data\nPlus: a token page at robintrending.com/token/[CA]\n\nThis is the single cheapest distribution on the chain. Do it day one.","img":"0.01 ETH for a permanent listing plus an auto-broadcast to the main TG channel. Nothing else on this chain has that ratio."},{"n":3,"cat":"Robinhood Chain","hook":"The two Telegram channels that matter. Join, then be useful.","t":"TELEGRAM CHANNELS\n\n@robinhood_early_trending   377 subs - the main hub, lounge + trending\n@RobinhoodDexscreener       405 subs - dex updates\n@robinhood_earlytrending_support\n@robinhood_buybot_bot       buybot\n@NockTradeBot               trading bot\n\nJOIN ALL. Then talk about other people's tokens for 48 hours before you mention yours.","img":"In a 377-person channel everyone notices the guy who only ever shills himself. Be a regular first."},{"n":4,"cat":"Robinhood Chain","hook":"Get indexed everywhere. Free, and it's how buyers find you.","t":"SCREENERS AND TERMINALS - get listed on all\n\nrobintrending.com          paid listing, 0.01 ETH\nrobinhoodchain.link        robin.charts, live terminal + top 10\nnixus.pro/robinhood/dex    DEX screener, smart money tracking\nnockterminal.com           screener + new pairs + /promote page\ndexscreener.com            update socials + banner via their form\nthree.ws/markets/robinhood\n\nChain ID: 4663","img":"Dexscreener social/banner updates are free and make the token look real. Do that before any paid promo."},{"n":5,"cat":"Robinhood Chain","hook":"The alert bots. Free distribution most projects never claim.","t":"ALERT BOTS\n\nThere is an open-source Robinhood Chain alert bot (github: nirholas/robinhood-chain-alert-bot) that broadcasts new launches, graduations, whale trades and holder milestones to Telegram, Discord and X.\n\nHolder milestones fire at 10, 50, 100, 500, 1000 holders.\n\nThat means every holder milestone you cross gets auto-broadcast for free. Push for the round numbers deliberately.","img":"Crossing 100 holders is a free broadcast. Coordinate small buys to cross milestones during active hours."},{"n":6,"cat":"Telegram","hook":"Where the actual volume comes from. Do this properly.","t":"TELEGRAM STRATEGY\n\n1. Set up your OWN group first - people need somewhere to land\n2. Join 15-20 Robinhood Chain / EVM memecoin groups\n3. Talk in them for 2 days before posting anything about $PIPPO\n4. Use the one-liner templates, ROTATE them, never paste identical\n5. Reply to other people's calls genuinely\n6. Never post the CA more than once per group per day\n\nCall channels: search 'robinhood chain calls', 'ETH gems', 'EVM alpha'","img":"Your own TG group is the single most important thing on this list. Without it, every click you generate leaks away."},{"n":7,"cat":"Reddit","hook":"r/CryptoMoonShots. Big, but there are hard requirements.","t":"r/CryptoMoonShots - 2.1M members\n\nHARD REQUIREMENTS:\n- Account older than 6 months\n- 2,000+ karma\n- Post must be 1,000+ characters\n- NO links in the post body (they get removed) - put links in comments\n- No CAPSLOCK, no emoji spam\n- Must include: ticker, chain, CA, tokenomics, honest risk disclosure\n\nThey expect MORE honesty than most subs, not less. Overselling gets roasted in comments.","img":"If your account does not meet the karma/age bar, do not try to fake it. Build a real account or skip Reddit for now."},{"n":8,"cat":"Reddit","hook":"The other crypto subs, ranked by how gettable they are.","t":"CRYPTO SUBREDDITS\n\nr/CryptoMoonShots     2.1M  strict, high reward\nr/AltStreetBets        150K  memes + humor work here\nr/memecoins                  lower bar\nr/Memecoinhub                lower bar\nr/memecoinmoonshots          lower bar\nr/CryptoMoon                 lower bar\nr/AllCryptoBets              lower bar\nr/AltcoinTalk                lower bar\nr/CryptoCurrency       7.2M  heavily moderated, needs real substance\n\nNEVER post the same text in two subs. Cross-posting duplicates gets you banned sitewide.","img":"Start with the small ones to build karma, then go for CryptoMoonShots once the account qualifies."},{"n":9,"cat":"Reddit","hook":"The dog subs. Highest reward, highest risk. Read twice.","t":"NON-CRYPTO SUBREDDITS - the real edge\n\nr/rescuedogs\nr/dogs\nr/DogTraining\nr/SearchAndRescue\nr/Firefighting\n\nThese audiences have NEVER bought a token. Nobody else on Robinhood Chain can reach them.\n\nRULE: post as a dog person. Share the Hall of Fame stories. NEVER link the token, never mention crypto, never post the CA. They will find the site themselves.\n\nOne ticker mention and you are banned permanently and the story dies.","img":"This is the highest-value channel on this page and the easiest to destroy. Treat it as brand building, not acquisition."},{"n":10,"cat":"Short form","hook":"Where the actual volume of new eyes lives.","t":"TIKTOK / REELS / SHORTS\n\nFormat, 7-12 seconds:\n[shelter photo] \"the note on his kennel said too much\"\n[beat]\n[rubble footage] \"eighteen months later\"\n[text] \"1 in 30 make it\"\n\nNO ticker. NO CA. NO crypto words. Link in bio only.\n\n8 dogs = 8 videos, already written as Hall of Fame cards. Card 09 empty is the ninth.","img":"Rescue dog content is one of the biggest verticals on both platforms. This is the only channel with genuine viral ceiling."},{"n":11,"cat":"Short form","hook":"Platform notes.","t":"PER PLATFORM\n\nTIKTOK     highest ceiling. 1-2 posts/day, 7-15s.\nIG REELS   same cuts + carousels of Hall of Fame cards\nYT SHORTS  same cuts, free extra reach\nYT LONG    Cole's full story, 4-6 min, evergreen\nFACEBOOK   dog rescue groups are enormous and underused\n\nAll of them: dog content only. The token is discovered, never announced.","img":"If someone has to be told there is a token, you posted it wrong."},{"n":12,"cat":"DM template","hook":"The main one. General cold outreach.","t":"hey - building something on robinhood chain, looking for people who want in early.\n\n$PIPPO. robinhood has named exactly 3 dogs ever: doge, shiba, pippo. this is the third, on their own chain.\n\nwhat's different: 3% tax, half pays holders in eth, 40% funds the National Disaster Search Dog Foundation, 0% to the team. dev wallet points at the charity, not at us.\n\nx: x.com/PippoOnHood\nsite: toomuch.dog\nca: 0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777\n\nbuilding out socials, content and community right now. if you want to help in any capacity - shilling, graphics, mod, ideas - let me know. no pressure either way.","img":"'no pressure either way' roughly doubles reply rate. It costs nothing to ignore, which makes it safe to open."},{"n":13,"cat":"DM template","hook":"Short version. Better reply rate than the long one.","t":"hey, building $PIPPO on robinhood chain.\n\n3% tax - half to holders in eth, 40% to a real dog rescue charity, 0% to the team. robinhood named the dog themselves back in 2023.\n\nx.com/PippoOnHood\n0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777\n\nearly days, building the community out now. want in?","img":"Use this one by default. Long DMs get skimmed, short ones get answered."},{"n":14,"cat":"DM template","hook":"When you want a specific skill from a specific person.","t":"hey - saw your [work / graphics / threads / community stuff].\n\nbuilding $PIPPO on robinhood chain. 3% tax, half to holders in eth, 40% to the National Disaster Search Dog Foundation, 0% to the team.\n\nx.com/PippoOnHood | toomuch.dog\n0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777\n\ngenuinely need someone good at [X]. happy to talk about what that looks like. no obligation, just thought of you.","img":"Name the specific thing you saw them do. Generic flattery reads as a bot."},{"n":15,"cat":"DM template","hook":"For dog and rescue people. NEVER lead with the ticker.","t":"hey - we're an online community that's been funding the National Disaster Search Dog Foundation. shelter dogs rejected for being \"too much\", retrained to find people buried alive.\n\nwe've profiled 8 of them at toomuch.dog - real dogs, real handlers, sourced from SDF's own pages.\n\nfull disclosure: there's a crypto token behind it that routes a share of trading fees to them automatically. we're donors, not partners, and SDF hasn't endorsed us.\n\nif the dog side interests you at all, would love your help getting the stories out.\n\nx.com/PippoOnHood","img":"Disclosure in paragraph three, never paragraph one. Leading a rescue person with a ticker loses them permanently."},{"n":16,"cat":"DM template","hook":"Warm / mutual. Shortest.","t":"yo - launched $PIPPO on robinhood chain.\n\ndoge, shiba, pippo - the only 3 dogs robinhood ever named. eth rewards, 0% dev, tax funds real rescue dogs.\n\nx.com/PippoOnHood\n0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777\n\nbuilding the community out now, would love you on it","img":"For people who already know you. Anything longer reads as a pitch to a friend."},{"n":17,"cat":"Rules","hook":"How to DM at volume without getting limited.","t":"DM RULES\n\n- Change 2-3 words every single time. Never paste identical.\n- Cap at 20-30 per day on a young account\n- Space them out - not 30 in ten minutes\n- Never send the same message twice to one person\n- If they don't reply, do not follow up. Once only.\n- Template 15 for anyone dog-adjacent, always\n\nX and Telegram both flag repeated DM content. It is the fastest route to a message limit.","img":"A message limit on the main account at launch is close to unrecoverable. Pace it."},{"n":18,"cat":"Rules","hook":"The order to do all of this in.","t":"WEEK ONE ORDER\n\nDay 1  own TG group live + robintrending listing + dexscreener socials\nDay 2  join the chain TG channels, talk about OTHER tokens\nDay 3  X posting begins (first 10 posts from /plan card 05)\nDay 4  start DMs, 20/day, template 13\nDay 5  first TikTok / Reels\nDay 6  small crypto subreddits\nDay 7  review what moved, kill what didn't\n\nNOT day one: reddit dog subs, press, the Robinhood tag. Those need a receipt first.","img":"Everything on this page is sequenced. Doing day 5 on day 1 wastes the asset."},{"n":19,"cat":"Rules","hook":"What kills this fastest.","t":"DO NOT\n\n- Post the CA in a dog subreddit. Ever.\n- Cross-post identical text to multiple subreddits\n- Buy upvotes or engagement - it is detectable and it is the story if found\n- Mass-follow then unfollow on X\n- DM the same person twice\n- Mention price, targets, or \"early\" anywhere a journalist might read\n- Use the charity as a reason someone should buy\n\nThe last one is the subtle one. Charity is why the token is DIFFERENT, not why it will go up.","img":"Every item here is something that has ended a project. None of them are hypothetical."},{"n":20,"cat":"Rules","hook":"The one metric that decides if any of this worked.","t":"MEASURE THIS ONLY\n\n1. Holders (the alert bot broadcasts milestones - free reach)\n2. Members in YOUR telegram\n3. Dollars actually delivered to SDF\n4. Replies per X post, not likes\n5. Traffic to toomuch.dog from short-form\n\nNOT: price, market cap, follower count.\n\nIf you optimise for price you will start making the decisions that destroy the thing that makes this work.","img":"Holders and TG members are the only numbers that compound. Everything else is a lagging indicator."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
