@@ -224,6 +224,7 @@ const TILES = [
   ["10", "The SDF call", "/call", "Live call sheet for Debra Roets, word for word. Plus the X accounts to follow today.", "admin"],
   ["11", "Onboarding", "/onboarding", "Every channel that brings holders, ranked. Plus DM templates and the week-one order of operations.", "comm"],
   ["12", "War room", "/warroom", "Every channel and tactic with an honest pro/con and how its algorithm actually works. Start here.", "comm"],
+  ["13", "TikTok scripts", "/tiktok", "30 finished videos. Frame-by-frame timing, on-screen text, captions, sound and footage notes. Copy and shoot.", "comm"],
 ];
 
 const hubBody = `
@@ -241,10 +242,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){

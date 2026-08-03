@@ -27,6 +27,7 @@ export const config = {
     "/call", "/call.html",
     "/onboarding", "/onboarding.html",
     "/warroom", "/warroom.html",
+    "/tiktok", "/tiktok.html",
   ],
 };
 
