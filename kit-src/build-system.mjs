@@ -225,6 +225,7 @@ const TILES = [
   ["11", "Onboarding", "/onboarding", "Every channel that brings holders, ranked. Plus DM templates and the week-one order of operations.", "comm"],
   ["12", "War room", "/warroom", "Every channel and tactic with an honest pro/con and how its algorithm actually works. Start here.", "comm"],
   ["13", "TikTok scripts", "/tiktok", "30 finished videos. Frame-by-frame timing, on-screen text, captions, sound and footage notes. Copy and shoot.", "comm"],
+  ["14", "Telegram", "/telegram", "Group setup, buybot config, pinned message, announcement templates, raid protocol and how to run the room daily.", "comm"],
 ];
 
 const hubBody = `
