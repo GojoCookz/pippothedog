@@ -23,6 +23,34 @@ const EXTRA_CSS = `
   .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
   .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
   .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.chan{gap:.7rem}
+  .chan-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin:.1rem 0 0}
+  .chan-verdict{font-size:.92rem;line-height:1.5;color:var(--fur-hi);font-weight:600}
+  .chan-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chan-meta span{
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;
+  }
+  .chan-meta b{color:var(--fur);font-weight:900;margin-left:.25rem}
+  .chan-split{display:grid;grid-template-columns:1fr;gap:.7rem}
+  @media(min-width:520px){.chan-split{grid-template-columns:1fr 1fr}}
+  .chan-pro,.chan-con{
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;
+  }
+  .chan-pro{border-left:2px solid rgba(110,231,168,.55)}
+  .chan-con{border-left:2px solid rgba(239,68,68,.5)}
+  .chan-lbl{
+    display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:.35rem;
+  }
+  .chan-pro .chan-lbl{color:#6EE7A8}
+  .chan-con .chan-lbl{color:#F0A090}
+  .chan-split ul{list-style:none;margin:0;padding:0}
+  .chan-split li{
+    font-size:.8rem;line-height:1.5;color:var(--dim);padding-left:.75rem;position:relative;
+  }
+  .chan-split li + li{margin-top:.35rem}
+  .chan-split li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
   .card.rule{border-color:rgba(219,176,140,.4)}
   .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
   .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
@@ -125,6 +153,21 @@ const CARD_JS = (kind, label) => `
           row.querySelector("button").addEventListener("click",function(){copy(t,this);});
           box.appendChild(row);
         });
+      } else if(KIND==="channel"){
+        var li=function(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join("");};
+        c.className="card chan";
+        c.innerHTML=head+
+          '<h3 class="chan-name">'+esc(d.name)+'</h3>'+
+          '<p class="chan-verdict">'+esc(d.verdict)+'</p>'+
+          '<div class="chan-meta"><span>effort <b>'+esc(d.effort)+'</b></span><span>ceiling <b>'+esc(d.ceiling)+'</b></span></div>'+
+          '<div class="chan-split">'+
+            '<div class="chan-pro"><span class="chan-lbl">Pro</span><ul>'+li(d.pros)+'</ul></div>'+
+            '<div class="chan-con"><span class="chan-lbl">Con</span><ul>'+li(d.cons)+'</ul></div>'+
+          '</div>'+
+          '<span class="prompt-label">How to win it</span>'+
+          '<div class="prompt">'+esc(d.algo)+'</div>'+
+          '<div class="btns"><button class="b-main">Copy playbook</button></div>';
+        c.querySelector(".b-main").addEventListener("click",function(){copy(d.name+"\n\n"+d.verdict+"\n\nPRO\n- "+d.pros.join("\n- ")+"\n\nCON\n- "+d.cons.join("\n- ")+"\n\n"+d.algo,this);});
       } else {
         var showBtns=!never;
         c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
@@ -179,6 +222,7 @@ const TILES = [
   ["09", "Pitches", "/pitches", "Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.", "admin"],
   ["10", "The SDF call", "/call", "Live call sheet for Debra Roets, word for word. Plus the X accounts to follow today.", "admin"],
   ["11", "Onboarding", "/onboarding", "Every channel that brings holders, ranked. Plus DM templates and the week-one order of operations.", "comm"],
+  ["12", "War room", "/warroom", "Every channel and tactic with an honest pro/con and how its algorithm actually works. Start here.", "comm"],
 ];
 
 const hubBody = `
@@ -196,10 +240,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding"]
+    comm:["/amplify","/raid","/onboarding","/warroom"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -426,3 +470,20 @@ kitPage({
   ],
   note: `<b>The chain is small.</b> @robinhood_early_trending has 377 subscribers and @RobinhoodDexscreener has 405. That is the entire native audience. You can become top-5 here in a week - and then you will need the dogs to reach anyone new.<br><br><b>Card 20 is the discipline.</b> Holders and Telegram members are the only numbers that compound. If you start optimising for price you will make the decisions that destroy the thing that makes this work.`,
 }, JSON.parse(readFileSync(T + "onboarding.json", "utf8")));
+
+kitPage({
+  file: "warroom.html", kind: "channel", label: "How to win it", expect: 20,
+  title: "$PIPPO - War Room",
+  eyebrow: "Tier 2 &middot; every channel, honestly assessed",
+  h1: "The <em>war room.</em>",
+  sub: "Every forum, platform and tactic available to us - with the real case for and against each, and how its algorithm actually works. Filter by category. Card 20 is the answer if you only read one.",
+  rulesTitle: "How to read this page",
+  rules: [
+    ["Read the CON first", "Every card leads with what it costs you. If the con is disqualifying, the pro does not matter."],
+    ["Effort vs Ceiling", "Effort is what it takes from us. Ceiling is how big it can get. Chase high ceiling, low effort first."],
+    ["This is a map, not a to-do list", "Doing three channels properly beats doing twenty badly. Card 20 names the three."],
+    ["The MrBeast frame applies everywhere", "Hook in the first second, match expectations, no dull moments, abrupt ending. Every platform."],
+    ["Some channels are brand, not acquisition", "The dog subs and the shelters will never show up in your holder count. Run them anyway."],
+  ],
+  note: `<b>Card 14 is the one nobody else can run.</b> Gary the Cat went to $2.5M on McDonald's interactions - post content featuring a brand, brand engages, everyone sees it. We have a real version of that: Robinhood tweeted at Pippo in 2023 and we launched on their chain. That is one shot and it is worth more than every paid promo on this page combined.<br><br><b>Card 09 is the one that can end us.</b> The dog subreddits are the highest-value audience here and one ticker mention gets you banned permanently with the story attached to your name.`,
+}, JSON.parse(readFileSync(T + "warroom.json", "utf8")));

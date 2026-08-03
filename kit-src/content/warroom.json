@@ -1,0 +1,101 @@
+[
+{"n":1,"cat":"Read first","name":"How to use this","verdict":"Every channel we can use, with the honest case for and against each one.","effort":"-","ceiling":"-",
+"pros":["Each card is one channel or tactic","Categories filter at the top","Effort = what it costs us. Ceiling = how big it can get.","Read the CON before the PRO on every card"],
+"cons":["This is a map, not a to-do list. Pick 3 channels and do them properly.","Doing all 20 badly beats doing none, but loses to doing 3 well."],
+"algo":"THE RULE THAT APPLIES EVERYWHERE\n\nHook in the first second. Nothing after it matters if nobody stops.\nMatch expectations - a hook the content does not pay off costs the follow.\nNo dull moments - cut anything merely fine.\nAbrupt ending - stop on the hardest line, never wind down.\n\nThat is the MrBeast frame and it translates to every platform below."},
+
+{"n":2,"cat":"Crypto native","name":"Telegram - chain channels","verdict":"Cheapest reach on Robinhood Chain. Win it in week one, then it stops mattering.","effort":"LOW","ceiling":"LOW",
+"pros":["@robinhood_early_trending 377 subs, @RobinhoodDexscreener 405 subs","Almost no competition - you can be a known name in days","Instant feedback loop on what copy lands","Free"],
+"cons":["Under 800 people total. That is the whole native audience.","Saturated with the same 50 traders rotating between tokens","Zero press or mainstream value","Burns out fast - by week three you are shouting at people who already decided"],
+"algo":"HOW TO WIN IT\n\nTalk about OTHER people's tokens for 48h before mentioning yours.\nIn a 377-person room everyone clocks the guy who only shills himself.\nBe genuinely useful - answer questions, flag rugs, be the helpful one.\nThen your call carries weight because you spent it.\n\nNever post the CA more than once per group per day."},
+
+{"n":3,"cat":"Crypto native","name":"Own Telegram group","verdict":"The single most important thing on this page. Everything else leaks without it.","effort":"LOW","ceiling":"HIGH",
+"pros":["Somewhere for every click to land","Compounds - members do not decay like impressions","Where holders become people who defend you","Free, instant, no gatekeeper"],
+"cons":["Dies without daily presence","Needs mods before it needs members","Empty group is worse than no group - social proof cuts both ways"],
+"algo":"SETUP ORDER\n\n1. Pinned message: the split, the CA, the site. Nothing else.\n2. Topics/threads OFF at first - one room until 200 members\n3. Buybot connected day one - green candles are the content\n4. Seed it with 5-10 real people before you drive traffic\n5. Post the Hall of Fame stories in there, not just price talk\n\nA group that only talks price dies when price does."},
+
+{"n":4,"cat":"Crypto native","name":"RobinTrending listing","verdict":"0.01 ETH for a permanent listing plus auto-broadcast. Best ratio on the chain.","effort":"LOW","ceiling":"MED",
+"pros":["Custom icon, banner, description, socials on the screener","AUTO-POSTS to @robinhood_early_trending with live data","Permanent token page at robintrending.com/token/[CA]","Costs 0.01 ETH"],
+"cons":["Audience is the same 377 people","One-time hit, not ongoing","Paid placement - some people discount it automatically"],
+"algo":"Do it day one. The auto-broadcast is the real product, the listing is the receipt.\n\nTime the listing for peak hours so the broadcast lands when the channel is awake."},
+
+{"n":5,"cat":"Crypto native","name":"Screeners & terminals","verdict":"Free, boring, and the reason people trust you enough to buy.","effort":"LOW","ceiling":"MED",
+"pros":["Dexscreener socials + banner = looks like a real project","robinhoodchain.link, nixus.pro, nockterminal all index free","Buyers check these before they buy, every time","Chain ID 4663 - get listed everywhere it appears"],
+"cons":["No push distribution - purely pull","Does not create demand, only converts it","Takes a day of admin for zero immediate return"],
+"algo":"Do this BEFORE any paid promo. Driving traffic to an unbranded Dexscreener page wastes every dollar you spend upstream.\n\nBanner, icon, description, all socials. It takes an hour and it is the difference between 'real project' and 'someone's test deploy'."},
+
+{"n":6,"cat":"Crypto native","name":"Holder milestone farming","verdict":"Free broadcasts nobody claims. Genuinely underused.","effort":"LOW","ceiling":"MED",
+"pros":["The open-source chain alert bot fires at 10/50/100/500/1000 holders","Broadcasts to Telegram, Discord AND X automatically","Completely free distribution","Repeatable - every milestone is another broadcast"],
+"cons":["Only works while holder count is climbing","Small chain means small audience receiving it","Obvious if you coordinate it too crudely"],
+"algo":"THE PLAY\n\nWhen you are at 94 holders, get 6 people to buy in the same hour.\nThe 100-holder broadcast fires during peak activity instead of at 4am.\n\nSame milestone, 10x the eyeballs. Do it for every round number."},
+
+{"n":7,"cat":"Crypto native","name":"Discord","verdict":"Skip it for now. Wrong tool for this stage.","effort":"HIGH","ceiling":"LOW",
+"pros":["Better for long-term community than TG","Roles, channels, structure","Where builders hang out"],
+"cons":["Nobody trades from Discord on EVM chains","Needs constant moderation or it rots visibly","Splits attention from Telegram","Empty Discord looks worse than no Discord"],
+"algo":"Revisit at 1000+ holders. Before that, one busy Telegram beats two dead rooms."},
+
+{"n":8,"cat":"Forums","name":"Reddit - crypto subs","verdict":"High ceiling, hard gate. Start building the account today, post in three weeks.","effort":"HIGH","ceiling":"HIGH",
+"pros":["r/CryptoMoonShots is 2.1M members","Posts rank on Google for months - long tail nobody else gets","Smaller subs (r/AltStreetBets 150K, r/memecoins) have lower bars","Free"],
+"cons":["CryptoMoonShots needs 6-month-old account + 2000 karma","1000+ char minimum, no links in body, no CAPS, no emoji spam","Cross-posting identical text = SITEWIDE ban","Community is hostile to anything that smells like marketing"],
+"algo":"THE ORDER\n\n1. Start commenting genuinely in crypto subs TODAY - karma takes weeks\n2. Post on the small subs first while karma builds\n3. CryptoMoonShots only once you qualify - never fake it\n4. They expect MORE honesty than most subs. Disclose the risks yourself.\n\nA post that admits the downsides outperforms one that hides them. Every time."},
+
+{"n":9,"cat":"Forums","name":"Reddit - dog subs","verdict":"Highest value channel here. Also the easiest to destroy permanently.","effort":"MED","ceiling":"VERY HIGH",
+"pros":["r/rescuedogs, r/dogs, r/DogTraining, r/SearchAndRescue","These people have NEVER bought a token","No other project on this chain can reach them","The Hall of Fame stories are genuinely good content for these subs"],
+"cons":["ONE ticker mention = permanent ban and the story dies with you","Mods are fast and unforgiving about promotion","Slow burn - no immediate conversion","You cannot measure it directly"],
+"algo":"THE ONLY WAY THIS WORKS\n\nPost as a dog person. Share Cole's story. Share the 1-in-30 stat.\nNEVER link the token. NEVER post the CA. NEVER say crypto.\n\nLet them find toomuch.dog themselves - and some will.\n\nThis is brand building, not acquisition. Measure it in six months, not six days."},
+
+{"n":10,"cat":"Forums","name":"4chan /biz/","verdict":"Real reach, zero control. Only if you can take the hits.","effort":"LOW","ceiling":"MED",
+"pros":["Genuinely moves small caps","No account, no karma, no gate","Fast - a thread lives or dies in an hour"],
+"cons":["Will find and post anything embarrassing about you","Extremely hostile to obvious marketing","Charity angle will be mocked hard","Anything you post there can be screenshotted into a press story"],
+"algo":"If you go: the charity angle gets mocked, so lead with 0% dev and the Robinhood lore instead. Post the chart, not the feelings.\n\nHonestly - the reputational downside here conflicts with the press strategy. My call is skip it."},
+
+{"n":11,"cat":"Video","name":"TikTok","verdict":"Highest ceiling of anything on this page. This is where you actually win.","effort":"MED","ceiling":"VERY HIGH",
+"pros":["Rescue dog content is one of the largest verticals on the platform","Algorithm serves strangers, not followers - you can start from zero","8 Hall of Fame dogs = 8 videos already written","Zero cost, infinite ceiling","Nobody else on Robinhood Chain is doing this"],
+"cons":["Crypto mentions get suppressed or banned outright","Takes 20-30 posts before the algorithm reads your account","Wrong content early teaches the algorithm the wrong audience","Cannot link out except in bio"],
+"algo":"THE FORMAT - 7-12 seconds\n\n[shelter photo] \"the note on his kennel said too much\"\n[beat]\n[rubble footage] \"eighteen months later\"\n[text] \"1 in 30 make it\"\n\nALGO RULES\n- Hook in the FIRST FRAME. Not the first second - the first frame.\n- Text on screen from frame one. Most watch muted.\n- 7-12s hits highest completion rate. Completion is the whole ranking signal.\n- Post 1-2/day at the same times. Consistency trains the classifier.\n- NEVER say crypto, token, coin, or show a chart. It caps your reach instantly.\n- Reply to every comment in the first hour - comments are weighted heavily.\n\nThe token is discovered via bio. Never announced."},
+
+{"n":12,"cat":"Video","name":"Instagram Reels","verdict":"Same cuts as TikTok, half the effort, decent return.","effort":"LOW","ceiling":"HIGH",
+"pros":["Repost TikTok cuts directly - near-zero extra work","Older, wealthier audience than TikTok","Carousels of the Hall of Fame cards perform well","Dog accounts get huge reach on IG"],
+"cons":["Reach is worse than TikTok for cold accounts","Watermarked TikTok reposts get suppressed - export clean","Link in bio only"],
+"algo":"Export from CapCut clean, never with the TikTok watermark.\n\nCarousels are underrated here - the 8 Hall of Fame cards as a swipeable post is one upload and performs like 8."},
+
+{"n":13,"cat":"Video","name":"YouTube Shorts + long","verdict":"Free extra reach on Shorts. Long form is the evergreen asset.","effort":"LOW","ceiling":"MED",
+"pros":["Shorts: same cuts, zero extra work, more reach","Long form ranks on Google forever - Cole's story at 5 minutes","YouTube is far more crypto-tolerant than TikTok","Searchable - people find it years later"],
+"cons":["Shorts reach is weaker than TikTok or Reels","Long form needs real editing time","Slow to compound"],
+"algo":"Shorts: cross-post everything, costs nothing.\n\nLong form: ONE video, done properly. 'The dog that found people after four hurricanes' - Cole's full story, 5 minutes. That is a permanent asset that keeps returning traffic."},
+
+{"n":14,"cat":"Tactics","name":"Brand interaction farming","verdict":"The Gary play. Your single best unclaimed tactic - and you have a real hook.","effort":"LOW","ceiling":"VERY HIGH",
+"pros":["Gary the Cat ran on McDonald's interactions - post content featuring the brand, brand engages, everyone sees it","We have a REAL hook: Robinhood literally tweeted at Pippo in 2023","Robinhood Chain means we are on their infrastructure","One interaction from a big account is worth months of grinding"],
+"cons":["Cannot be forced - looks desperate if overdone","Big brands have legal teams that avoid token accounts","One shot with Robinhood - waste it early and it is gone","Can read as begging if the content is not good on its own"],
+"algo":"HOW TO ACTUALLY RUN IT\n\n1. Make content that stands alone WITHOUT the tag. If it only works as a tag, it is begging.\n2. Be present in Robinhood's replies consistently, as a dog account, for weeks\n3. Post Pippo content adjacent to their announcements - same timeline, same hour\n4. Never tag them asking for anything\n5. Save the ONE direct tag for after a real donation + press coverage:\n   \"You said you had a lot in common with Pippo. Here's what Pippo did.\"\n\nAlso in play: @Allbirds (named in the original tweet) and the fire departments our Hall of Fame dogs serve in."},
+
+{"n":15,"cat":"Tactics","name":"Livestreaming the giving","verdict":"GBACK's one genuinely good idea. Steal it.","effort":"MED","ceiling":"HIGH",
+"pros":["Impossible to fake - proof and content in one","Kick/X streams are cheap and low-production","Turns the deadline into an appointment people show up for","Repeatable every campaign"],
+"cons":["Needs an audience first or you are streaming to nobody","Live means live - mistakes are permanent","Time-expensive"],
+"algo":"THE FORMAT\n\nDeadline day. Camera on. Send the donation live. Post the hash.\n\n\"On [date] at [time] we send whatever is in the wallet.\"\n\nThat cannot fail - whatever is in there goes. Falling short is still a donation, and the ending is an event instead of a number that quietly did not get reached."},
+
+{"n":16,"cat":"Tactics","name":"The 8 origin shelters","verdict":"Free amplification from organisations with real credibility. Nobody thinks to ask.","effort":"LOW","ceiling":"MED",
+"pros":["Every Hall of Fame dog came from a named shelter","'The dog you placed is now a FEMA search dog' is content they WANT","They have newsletters, Facebook pages, local press contacts","Their credibility transfers to us"],
+"cons":["Slow - nonprofits move at nonprofit speed","Must not mention the token at all","Some will not respond"],
+"algo":"Southern Oregon Humane (@adoptsohumane) placed Emmett. Mohawk Hudson placed Echo. BrightSide placed Keila.\n\nEmail each: 'we wrote up the story of the dog you placed, use it however you like.'\n\nZero ask. Pure gift. That is why it works."},
+
+{"n":17,"cat":"Tactics","name":"Miller Hill Elementary","verdict":"A local TV segment waiting to happen. Completely unclaimed.","effort":"LOW","ceiling":"HIGH",
+"pros":["A class of fifth graders NAMED Echo - he had been called Lolo","Those kids are in high school now","Local news runs this on any slow day","Zero crypto framing needed"],
+"cons":["Requires the school to still have the teacher","Slow","Absolutely cannot be contaminated with a ticker"],
+"algo":"Call the school. 'Would you like an update on the dog your students named?'\n\nThat is the entire pitch. Let the school contact local news themselves - it is far stronger coming from them."},
+
+{"n":18,"cat":"Press","name":"Local & trade press","verdict":"Real credibility, but blocked until a donation clears.","effort":"MED","ceiling":"HIGH",
+"pros":["Ventura County Star is SDF's local paper - warmest lead we have","Fire service trade press has never been pitched a crypto story","Local papers for each of the 8 dogs' hometowns","Coverage compounds - one piece makes the next pitch ten times easier"],
+"cons":["'We plan to donate' is not a story. Blocked until a receipt exists.","One first impression per outlet","Journalists will find the SafeMoon connection and the leaked audio"],
+"algo":"Full targets and templates are on /press.\n\nSequence: shelters -> Ventura County Star -> dog hometown papers -> fire trade -> podcasts -> crypto press LAST.\n\nSteps 1-2 need zero crypto framing."},
+
+{"n":19,"cat":"Press","name":"Podcasts","verdict":"Far easier to land than print. Underrated.","effort":"LOW","ceiling":"MED",
+"pros":["'Working Like Dogs' is literally about SAR dogs - bullseye","Podcasts need guests weekly and are always short","Long-form lets the whole story land","Evergreen"],
+"cons":["Small audiences individually","Booking to publish can take months","You have to actually be good on mic"],
+"algo":"Pitch the DOG story, never the token. 'We fund a search dog charity and profiled eight of their dogs' is a bookable segment. 'I have a memecoin' is not."},
+
+{"n":20,"cat":"Verdict","name":"If you only do three","verdict":"Pick these and ignore everything else until they are working.","effort":"-","ceiling":"-",
+"pros":["1. OWN TELEGRAM GROUP - everything leaks without it","2. TIKTOK - the only channel with genuine viral ceiling","3. BRAND INTERACTION FARMING - we have a real Robinhood hook nobody else has"],
+"cons":["Doing all 20 badly loses to doing 3 properly","Every channel you add divides the attention of a small team","Most of this page is optionality, not obligation"],
+"algo":"WHY THESE THREE\n\nTG converts and compounds.\nTikTok reaches people who have never heard of any of this.\nThe Robinhood angle is the one thing that cannot be copied.\n\nEverything else on this page is a multiplier on those three. None of it substitutes for them."}
+]

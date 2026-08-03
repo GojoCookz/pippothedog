@@ -156,6 +156,34 @@
   .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
   .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
   .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.chan{gap:.7rem}
+  .chan-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin:.1rem 0 0}
+  .chan-verdict{font-size:.92rem;line-height:1.5;color:var(--fur-hi);font-weight:600}
+  .chan-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chan-meta span{
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;
+  }
+  .chan-meta b{color:var(--fur);font-weight:900;margin-left:.25rem}
+  .chan-split{display:grid;grid-template-columns:1fr;gap:.7rem}
+  @media(min-width:520px){.chan-split{grid-template-columns:1fr 1fr}}
+  .chan-pro,.chan-con{
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;
+  }
+  .chan-pro{border-left:2px solid rgba(110,231,168,.55)}
+  .chan-con{border-left:2px solid rgba(239,68,68,.5)}
+  .chan-lbl{
+    display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:.35rem;
+  }
+  .chan-pro .chan-lbl{color:#6EE7A8}
+  .chan-con .chan-lbl{color:#F0A090}
+  .chan-split ul{list-style:none;margin:0;padding:0}
+  .chan-split li{
+    font-size:.8rem;line-height:1.5;color:var(--dim);padding-left:.75rem;position:relative;
+  }
+  .chan-split li + li{margin-top:.35rem}
+  .chan-split li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
   .card.rule{border-color:rgba(219,176,140,.4)}
   .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
   .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
@@ -213,12 +241,12 @@
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding"]
+    comm:["/amplify","/raid","/onboarding","/warroom"]
   };
-  var TILES=[["01","Tier 1 - Main account","/marketing","The brand voice. Long-form, sourced, full punctuation. 30 posts.","main"],["02","Tier 2 - Amplify","/amplify","When the main account posts, you reply. 30 triggers, 90 replies.","comm"],["03","Tier 3 - KOL replies","/raid","Replies for other people's threads. Ticker included. 30 scenarios.","comm"],["04","Tier 4 - Press","/press","Journalist targets, email templates and the rules that keep you out of trouble.","press"],["05","Ops - admin only","/ops","Gate checklist, weekly rhythm, onboarding homework, scripts and the experiment log.","admin"],["06","Launch sequence","/plan","Phase 0 through the flywheel. Order of operations for X, short-form, press and the Robinhood moment.","admin"],["07","Meeting questions","/questions","20 questions for the GBACK meeting, with good vs bad answers for each.","admin"],["08","The presentation","/presentation","What we present, in order. Opens with the dogs, closes with Card 09.","admin"],["09","Pitches","/pitches","Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.","admin"],["10","The SDF call","/call","Live call sheet for Debra Roets, word for word. Plus the X accounts to follow today.","admin"],["11","Onboarding","/onboarding","Every channel that brings holders, ranked. Plus DM templates and the week-one order of operations.","comm"]];
+  var TILES=[["01","Tier 1 - Main account","/marketing","The brand voice. Long-form, sourced, full punctuation. 30 posts.","main"],["02","Tier 2 - Amplify","/amplify","When the main account posts, you reply. 30 triggers, 90 replies.","comm"],["03","Tier 3 - KOL replies","/raid","Replies for other people's threads. Ticker included. 30 scenarios.","comm"],["04","Tier 4 - Press","/press","Journalist targets, email templates and the rules that keep you out of trouble.","press"],["05","Ops - admin only","/ops","Gate checklist, weekly rhythm, onboarding homework, scripts and the experiment log.","admin"],["06","Launch sequence","/plan","Phase 0 through the flywheel. Order of operations for X, short-form, press and the Robinhood moment.","admin"],["07","Meeting questions","/questions","20 questions for the GBACK meeting, with good vs bad answers for each.","admin"],["08","The presentation","/presentation","What we present, in order. Opens with the dogs, closes with Card 09.","admin"],["09","Pitches","/pitches","Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.","admin"],["10","The SDF call","/call","Live call sheet for Debra Roets, word for word. Plus the X accounts to follow today.","admin"],["11","Onboarding","/onboarding","Every channel that brings holders, ranked. Plus DM templates and the week-one order of operations.","comm"],["12","War room","/warroom","Every channel and tactic with an honest pro/con and how its algorithm actually works. Start here.","comm"]];
   function cookie(n){
     var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));
     return m?decodeURIComponent(m[1]):null;

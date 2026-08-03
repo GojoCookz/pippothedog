@@ -26,6 +26,7 @@ export const config = {
     "/pitches", "/pitches.html",
     "/call", "/call.html",
     "/onboarding", "/onboarding.html",
+    "/warroom", "/warroom.html",
   ],
 };
 
@@ -35,10 +36,10 @@ const MAX_AGE = 60 * 60 * 24 * 30; // 30 days
 
 // scope -> which paths it may open
 const GRANTS = {
-  admin: ["/hub", "/marketing", "/amplify", "/raid", "/press", "/ops", "/plan", "/questions", "/presentation", "/pitches", "/call", "/onboarding"],
+  admin: ["/hub", "/marketing", "/amplify", "/raid", "/press", "/ops", "/plan", "/questions", "/presentation", "/pitches", "/call", "/onboarding", "/warroom"],
   main:  ["/hub", "/marketing"],
   press: ["/hub", "/press"],
-  comm:  ["/hub", "/amplify", "/raid", "/onboarding"],
+  comm:  ["/hub", "/amplify", "/raid", "/onboarding", "/warroom"],
 };
 
 // password env var -> scope it grants
