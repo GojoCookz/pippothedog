@@ -579,3 +579,20 @@ kitPage({
   ],
   note: `<b>Seven things on card 17 can be done today and none of them need the curve to fill.</b> Contract verification, the asset pack, the CoinGecko Preview application, RobinTrending, a domain email, the first $HOOD post, and the no-spam rule in the Telegram pin.<br><br><b>You are right that StockTwits is under-competed.</b> You do not need a listing to post there - card 06. The same handful of accounts shill memes into those streams and none of them have a Robinhood story to tell in the $HOOD stream.<br><br><b>Card 15 is the one that can quietly kill this.</b> One enthusiastic holder tagging CoinGecko fifty times ends the application permanently, and you will never be told why.`,
 }, JSON.parse(readFileSync(T + "listings.json", "utf8")));
+
+kitPage({
+  file: "raiders.html", kind: "press", label: "Operator note", expect: 20,
+  title: "$PIPPO - Paid Amplification",
+  eyebrow: "ADMIN ONLY &middot; do not share this page",
+  h1: "Paid <em>amplification.</em>",
+  sub: "Where to source people, what to pay, how to rotate so nobody posts the same thing, and the venues nobody is competing in. Card 01 is the distinction that decides whether this survives contact with a journalist.",
+  rulesTitle: "The five rules of running waves",
+  rules: [
+    ["Pay for reach, not fake sentiment", "Card 01. Your own holders posting because they hold beats strangers posting because they were paid $2 - and costs the same."],
+    ["Rotate every variant, every wave", "Nobody posts the same text twice and no two people post the same text on the same day. Log who got which number."],
+    ["Spread over hours, not minutes", "Timing clustering gets flagged harder than wording. Twenty posts in ninety seconds is the signal."],
+    ["Pay on proof, hold 50% for 24h", "Screenshot, link, and the post still live a day later. It is the only thing that stops delete-and-collect."],
+    ["Never raid the dog channels", "Card 16. The dog subreddits, SDF, the shelters and the school are brand assets, not raid targets. Those are yours alone, unpaid."],
+  ],
+  note: `<b>Card 13 is the real find.</b> StockTwits is not the only under-competed venue - TradingView's $HOOD chart has an Ideas feed and a chat stream with effectively zero crypto presence, and Yahoo Finance and Investing.com both have HOOD conversation tabs full of retail and no memecoins. All of them share a Robinhood audience and no competition.<br><br><b>Card 19 needs deciding before the first wave.</b> If a raider is asked directly whether they are paid, the answer has to be yes. A disclosed bounty program is boring and normal. A denied one that gets proven is the story that ends this.<br><br><b>Card 20 is the kill switch.</b> The organic channels are worth more than every raid wave combined. Never risk those to save a campaign.`,
+}, JSON.parse(readFileSync(T + "raiders.json", "utf8")));
