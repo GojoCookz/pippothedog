@@ -229,6 +229,7 @@ const TILES = [
   ["15", "Instagram", "/instagram", "@1in30dogs. Bio, grid, carousels, Stories, hashtags and every AI image prompt you need.", "comm"],
   ["16", "StockTwits", "/stocktwits", "The $HOOD stream play. Robinhood's own retail audience, and nobody in crypto is using it.", "comm"],
   ["17", "14-day calendar", "/calendar", "One card per day. Exactly what posts where, referencing every other page. Start here each morning.", "comm"],
+  ["18", "Listings", "/listings", "CoinGecko, CMC, DexScreener, StockTwits. What works pre-bond, what unlocks at graduation, and the exact order.", "comm"],
 ];
 
 const hubBody = `
@@ -246,10 +247,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -560,3 +561,20 @@ kitPage({
   rules: [["Card 02 is the gate","Telegram live, handles claimed, X following, and the donation SENT. Day 5 does not work without a receipt."],["Day 5 order is critical","The disclosure post goes out BEFORE the receipt post. That order is what makes the proof land."],["Day 7 starts the daily series","TT-23 every day after. Same sound, same format, three minutes. People start looking for day 12."],["Day 12 is a memorial","Cole. No trending sound, no promotion, nothing upbeat that day. One day of restraint buys enormous credibility."],["Day 14 is a review, not a finish","Kill what produced nothing, double what produced replies. Week 3 is this plan with the dead parts removed."]],
   note: "<b>Do not run ahead.</b> The sequence is doing work you cannot see - it alternates heavy and light, it discloses before it proves, and it introduces the ask on day 10 only after nine days of story.<br><br><b>If the donation has not cleared, shift everything back.</b> Posting a receipt post without a receipt is the one mistake on this page that cannot be undone.",
 }, JSON.parse(readFileSync(T + "calendar.json", "utf8")));
+
+kitPage({
+  file: "listings.html", kind: "press", label: "Notes", expect: 18,
+  title: "$PIPPO - Listings",
+  eyebrow: "Tier 2 &middot; pre-bond and post-graduation",
+  h1: "Getting <em>listed.</em>",
+  sub: "What works while we are still on the Flap bonding curve, what unlocks the moment we graduate at 80%, and the exact order to do it in. Card 17 is the whole sequence on one screen.",
+  rulesTitle: "The five that matter",
+  rules: [
+    ["Preview Listing is the pre-bond unlock", "CoinGecko has a mode for tokens not yet trading on a tracked exchange. Apply now, it activates on graduation."],
+    ["Never submit a standard listing on the curve", "It auto-fails because there is no verifiable trading data, and a failed application makes reapplying harder."],
+    ["Lock the LP or get rejected", "CoinGecko flags unlocked liquidity as rug-pull risk explicitly. Publish the lock proof."],
+    ["Nobody spams CoinGecko. Ever.", "Card 15. Repeated community when-list campaigns get the token permanently disqualified. Put it in the pin today."],
+    ["Build the asset pack once", "Every form asks for the same ten things. Card 18. Assemble it and each listing drops from 40 minutes to 5."],
+  ],
+  note: `<b>Seven things on card 17 can be done today and none of them need the curve to fill.</b> Contract verification, the asset pack, the CoinGecko Preview application, RobinTrending, a domain email, the first $HOOD post, and the no-spam rule in the Telegram pin.<br><br><b>You are right that StockTwits is under-competed.</b> You do not need a listing to post there - card 06. The same handful of accounts shill memes into those streams and none of them have a Robinhood story to tell in the $HOOD stream.<br><br><b>Card 15 is the one that can quietly kill this.</b> One enthusiastic holder tagging CoinGecko fifty times ends the application permanently, and you will never be told why.`,
+}, JSON.parse(readFileSync(T + "listings.json", "utf8")));
