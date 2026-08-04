@@ -266,3 +266,129 @@ This has caught two real bugs already:
 | Partner never delivers | capped dollar fees from ops, never a perpetual percentage |
 | Password leaks | rotate comm monthly; admin content is separately gated |
 | Source files lost | this folder is version controlled and excluded from deploy |
+
+---
+
+## 13. Strategic doctrine
+
+Added after the market-read session. This section outranks tactics. If a tactic
+contradicts something here, the tactic is wrong.
+
+### 13.1 The market read
+
+The 2023-24 playbook is dead. Orchestration no longer determines outcomes:
+
+- the space is oversaturated and audiences have stopped responding to the standard combo
+- even top-cycle winners were substantially decided by luck, not execution
+- chart manipulation and coordinated pushes have sharply diminishing returns
+
+**Therefore: do not optimise for one perfect push.** Optimise for
+**duration and optionality** - stay alive with many cheap live surfaces and let
+one of them get lucky. A project alive in month 8 has had 8 months of lottery
+tickets. Most die in week 3 because the only thing holding them up was a push
+that ended.
+
+### 13.2 The heart thesis
+
+> The heart yearns to be accepted.
+
+Every other memecoin asks the holder to **be right**. Being right is fragile -
+the chart revokes it in an afternoon, and then they feel stupid and leave.
+
+This one lets the holder **be good**. A drawdown cannot revoke that.
+
+The spine line, which outperforms everything else we have:
+
+> Too loud. Too intense. Too much. That's the shelter note on a search dog.
+> **It's also what they said about you.**
+
+Audience is a psychographic, not a demographic: people who have themselves been
+called too much. The dog story is their story, told safely through an animal.
+
+**The shame test.** Can a holder tell their partner what they bought without
+wincing? Near-zero memecoins pass. This is the retention mechanism and the moat.
+
+### 13.3 Integrity is the strategy, not a constraint
+
+If the promise is acceptance, deception is self-cancelling. It gathers people at
+their most vulnerable on the explicit premise that this one is different, then
+confirms it is not. That is not a failed memecoin, it is real harm - and it
+inverts the entire emotional thesis.
+
+It is also the uncrowded lane. The deceptive path is saturated and getting
+harder by the market's own account. The verifiable path has almost no
+competition because it is slow and most operators will not do it.
+
+### 13.4 The deck model
+
+Roughly 50% engine, 50% flex. Know which is which before changing anything.
+
+**ENGINE - never cut, never compromise:**
+- the 1.5% charity flow and its on-chain verifiability
+- the untouched wallet + a published distribution cadence (see 13.5)
+- the "too much / they said about you" line
+- every public claim being checkable in under a minute
+- honest labelling of seed vs tax-derived funds
+
+**FLEX - swap freely, test cheaply, kill fast:**
+- which beneficiary (seasons)
+- which communities (dog subs, SAR, furry cons, StockTwits)
+- which platforms and which content formats
+- paid amplification and raiders
+- partners and thesis-carriers
+
+### 13.5 The laundering-adjacency risk - READ THIS
+
+A wallet that accumulates "charity" funds and never distributes is structurally
+**indistinguishable from a laundering front or a slow rug**. This is the single
+most common shape investigators and cynics look for.
+
+Untouched proves integrity in the SHORT term only. Past a threshold it curdles
+into hoarding and the optics invert. Correction to earlier guidance: untouched
+is not permanently stronger than distributed.
+
+**Required mitigations:**
+1. Publish a distribution trigger BEFORE it is needed - e.g. "first distribution
+   at $X or by date Y, whichever comes first". Ambiguity is the enemy.
+2. Every distribution needs the PAIR: on-chain tx hash + written acknowledgement
+   from the recipient. On-chain alone never proves the dollars landed.
+3. Never imply the token will fund a beneficiary's headline goal unless the
+   volume maths actually supports it. Say "contribute to", not "fund".
+4. Get a CPA on constructive receipt before meaningful funds accrue. Funds in a
+   wallet you control may be taxable income even if 100% is forwarded.
+5. Check charitable-solicitation registration exposure. Collecting funds for a
+   charity you have no documented relationship with carries real state-level risk.
+
+### 13.6 Volume reality check
+
+Pre-bond structure: **4% total** = 1% platform protocol fee + 3% tax split
+**50/50** (1.5% dividends, 1.5% charity, untouched).
+
+At 1.5% of volume, funding a $600,000 beneficiary goal requires roughly **$40M
+cumulative volume**. Plan against the realistic base case, not the outlier.
+Messaging must not promise what the maths cannot deliver.
+
+### 13.7 Distribution beats awareness
+
+Driving attention to a token that is hard to buy wastes the scarcest resource:
+**first contact with an interested person**. You get one per person.
+
+Before spending attention, either fix the buy path or measure completion rate on
+it. If you do not know what share of interested people successfully buy, you do
+not know anything.
+
+### 13.8 Thesis-carrier over raiders
+
+What moves a project is one credible person carrying an **arguable thesis**, not
+volume of paid replies. Paid raiders are the low tier and cannot do this.
+Finding one credible voice who genuinely believes the argument outranks any
+amount of amplification spend.
+
+### 13.9 Verification discipline
+
+Repeated failure mode: asserting stale notes as current fact. Live state changes
+and notes rot.
+
+**Before stating any number, balance, follower count, fee split or account state:
+check it.** Never quote a stored figure as current. Say "unverified" or go look.
+
