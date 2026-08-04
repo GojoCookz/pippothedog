@@ -291,6 +291,15 @@
   .step h4{font-size:1rem;font-weight:800}
   .step p{color:var(--muted);font-size:.85rem;line-height:1.5}
 
+  /* receipt proof pair */
+  .rcpt .proof{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
+  .rcpt .flag{
+    font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:.2rem .5rem;border-radius:999px;white-space:nowrap
+  }
+  .rcpt .flag.full{background:rgba(219,176,140,.16);color:#F0D9BE}
+  .rcpt .flag.part{background:rgba(255,255,255,.06);color:#A99B89}
+
   /* receipts wall */
   .rcpt-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
   .rcpt-head h3{font-size:1.15rem;font-weight:900}
@@ -1948,13 +1957,13 @@ nav .links a{white-space:nowrap}
 
   <div class="goal">
     <div class="goal-top">
-      <h3>SDF is raising $600,000 by September 15</h3>
-      <em>independent community support &#183; not affiliated</em>
+      <h3 id="goalTitle">SDF is raising $600,000 by September 15</h3>
+      <em id="goalTag">independent community support &#183; not affiliated</em>
     </div>
     <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
     <div class="goal-legend">
       <span>community contributed: <b id="goalRaised">$0</b></span>
-      <span>goal: $600,000</span>
+      <span>goal: <b id="goalTarget">$600,000</b></span>
     </div>
   </div>
 
@@ -2244,16 +2253,37 @@ nav .links a{white-space:nowrap}
     /* total USD value received into the wallet so far */
     received: 0,
 
-    /* SDF's own published campaign goal */
-    goal: 600000,
+    /* ----------------------------------------------------------
+       THE CURRENT SEASON.
+       The cause is permanent. The beneficiary rotates.
+       When this season closes, edit these four lines - nothing else.
+       Do NOT announce a next season until this one has a paired
+       receipt (tx hash + written acknowledgement).
+       ---------------------------------------------------------- */
+    season: {
+      n:     1,
+      who:   "SDF",
+      goal:  600000,
+      title: "SDF is raising $600,000 by September 15",
+      tag:   "independent community support &#183; not affiliated"
+    },
 
-    /* newest first. amount is USD. link is optional. */
+    /* ----------------------------------------------------------
+       Newest first. amount is USD.
+       A donation is only FULLY VERIFIED when it has BOTH:
+         tx  - the on-chain hash. proves the crypto left us.
+         ack - SDF's written receipt. proves the dollars landed.
+       On-chain alone does not prove the charity received anything.
+       Post with just tx if that is all you have - the page will
+       label it honestly as awaiting acknowledgement.
+       ---------------------------------------------------------- */
     receipts: [
       /* {
         amount: 250,
         when:   "SUN 14:22 UTC",
         note:   "Community donation to SDF - card",
-        link:   "https://link-to-receipt-image"
+        tx:     "https://explorer/tx/0x...",
+        ack:    "https://link-to-sdf-acknowledgement"
       }, */
     ]
   };
@@ -2302,11 +2332,18 @@ nav .links a{white-space:nowrap}
     set("trkOut",   usd(donated));
     set("trkCount", String(CAUSE.receipts.length));
 
-    /* --- goal bar --- */
+    /* --- goal bar (season driven) --- */
+    var season = CAUSE.season || { goal: CAUSE.goal || 0, title: "", tag: "" };
+    var gT = document.getElementById("goalTitle");
+    var gG = document.getElementById("goalTag");
+    if (gT && season.title) gT.textContent = season.title;
+    if (gG && season.tag)   gG.innerHTML   = season.tag;
+    set("goalTarget", usd(season.goal));
+
     set("goalRaised", usd(donated));
     var fill = document.getElementById("goalFill");
     if (fill) {
-      var pct = Math.max(0, Math.min(100, (donated / CAUSE.goal) * 100));
+      var pct = Math.max(0, Math.min(100, (donated / season.goal) * 100));
       if (donated > 0 && pct < 0.8) pct = 0.8;
       setTimeout(function(){ fill.style.width = pct + "%"; }, 500);
     }
@@ -2335,6 +2372,33 @@ nav .links a{white-space:nowrap}
       row.appendChild(amt);
       row.appendChild(when);
       row.appendChild(who);
+
+      var proof = document.createElement("span");
+      proof.className = "proof";
+
+      var mkLink = function(href, label){
+        var a = document.createElement("a");
+        a.className = "view";
+        a.href = href;
+        a.target = "_blank";
+        a.rel = "noopener";
+        a.textContent = label;
+        return a;
+      };
+
+      if (r.tx)  proof.appendChild(mkLink(r.tx,  "Transaction"));
+      if (r.ack) proof.appendChild(mkLink(r.ack, "SDF receipt"));
+
+      var flag = document.createElement("span");
+      if (r.tx && r.ack) {
+        flag.className = "flag full";
+        flag.textContent = "Verified both ends";
+      } else if (r.tx || r.ack) {
+        flag.className = "flag part";
+        flag.textContent = r.tx ? "Awaiting acknowledgement" : "Sent - hash pending";
+      }
+      if (flag.className) proof.appendChild(flag);
+      if (proof.childNodes.length) row.appendChild(proof);
 
       if (r.link) {
         var a = document.createElement("a");
