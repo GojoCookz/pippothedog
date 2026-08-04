@@ -230,6 +230,7 @@ const TILES = [
   ["16", "StockTwits", "/stocktwits", "The $HOOD stream play. Robinhood's own retail audience, and nobody in crypto is using it.", "comm"],
   ["17", "14-day calendar", "/calendar", "One card per day. Exactly what posts where, referencing every other page. Start here each morning.", "comm"],
   ["18", "Listings", "/listings", "CoinGecko, CMC, DexScreener, StockTwits. What works pre-bond, what unlocks at graduation, and the exact order.", "comm"],
+  ["19", "Paid raiders", "/raiders", "Sourcing, payment, QC, 20 rotating variants and the under-competed venues. Admin only - keep the coordination private.", "admin"],
 ];
 
 const hubBody = `
@@ -247,7 +248,7 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders"],
     main:["/marketing"],
     press:["/press"],
     comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings"]

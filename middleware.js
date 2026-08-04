@@ -33,6 +33,7 @@ export const config = {
     "/stocktwits", "/stocktwits.html",
     "/calendar", "/calendar.html",
     "/listings", "/listings.html",
+    "/raiders", "/raiders.html",
   ],
 };
 
