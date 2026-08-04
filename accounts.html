@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - Account Building</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.chan{gap:.7rem}
+  .chan-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin:.1rem 0 0}
+  .chan-verdict{font-size:.92rem;line-height:1.5;color:var(--fur-hi);font-weight:600}
+  .chan-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chan-meta span{
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;
+  }
+  .chan-meta b{color:var(--fur);font-weight:900;margin-left:.25rem}
+  .chan-split{display:grid;grid-template-columns:1fr;gap:.7rem}
+  @media(min-width:520px){.chan-split{grid-template-columns:1fr 1fr}}
+  .chan-pro,.chan-con{
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;
+  }
+  .chan-pro{border-left:2px solid rgba(110,231,168,.55)}
+  .chan-con{border-left:2px solid rgba(239,68,68,.5)}
+  .chan-lbl{
+    display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:.35rem;
+  }
+  .chan-pro .chan-lbl{color:#6EE7A8}
+  .chan-con .chan-lbl{color:#F0A090}
+  .chan-split ul{list-style:none;margin:0;padding:0}
+  .chan-split li{
+    font-size:.8rem;line-height:1.5;color:var(--dim);padding-left:.75rem;position:relative;
+  }
+  .chan-split li + li{margin-top:.35rem}
+  .chan-split li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Tier 2 &middot; Reddit and StockTwits from zero</span>
+    <h1>Building <em>standing.</em></h1>
+    <p class="sub">How to take a Reddit and a StockTwits account from nothing to credible. Reddit is a six-month investment and the clock starts the day you create it. StockTwits pays out in a week.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>The five that matter</h2>
+    <div class="rules">
+      <div class="rule"><b>Create the Reddit account today</b><p>Karma can be earned in weeks. Account age cannot be faked or accelerated. Six months from now you either have it or you do not.</p></div>
+      <div class="rule"><b>Your dog content IS the karma farm</b><p>Card 01. Most projects burn weeks on filler. Your Hall of Fame stories build karma, brand and audience in the same action.</p></div>
+      <div class="rule"><b>90/10, forever</b><p>No more than one in ten posts about your own thing. It is enforced by automod and by humans, and breaking it is the top cause of shadowbans.</p></div>
+      <div class="rule"><b>One good account beats five linked ones</b><p>Card 08. If Reddit links your alts, they all die together - including the six-month-old one.</p></div>
+      <div class="rule"><b>Tag sentiment honestly on StockTwits</b><p>Card 14. An account that tags everything Bullish is instantly readable as promotional. Being visibly bearish sometimes is the cheapest credibility on the platform.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>You are unusually well set up for this.</b> The normal Reddit karma grind is weeks of unrelated filler with zero brand value. You have eight sourced dog stories that genuinely perform in r/rescuedogs - so the farm and the brand build are the same activity. Almost no project can say that.<br><br><b>Card 19 is the one that ends both at once.</b> Posting the ticker in a dog subreddit bans the account, burns the karma, turns the community, and is screenshottable forever. The dog subs are the reason the account is worth building. Never spend that standing on a ticker post.<br><br><b>StockTwits is the near-term bet.</b> No karma system, no age gate - you can be effective within a week. Reddit is the quarter-out play. Start both today.</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="Notes", DATA=[{"n":1,"cat":"Read first","hook":"The lucky part: your karma farm and your brand building are the same activity.","t":"MOST PROJECTS CANNOT DO THIS\n\nThe normal way to build Reddit karma is to spend weeks posting things unrelated to your project - memes, comments, filler. Pure cost, zero brand value.\n\nYou have eight genuinely good dog stories, sourced, with real names and real deployments.\n\nPosting those in dog subreddits builds karma AND builds the brand AND warms the exact audience you want, all at once. No ticker, no link, no crypto.\n\nThat is not a workaround. It is the only version that actually works, and you happen to be perfectly set up for it.","img":"Everything below assumes ONE real account per person, built honestly. Bought or farmed accounts get shadowbanned and Reddit is very good at detecting them."},{"n":2,"cat":"Reddit","hook":"The hard requirements you are building toward.","t":"WHAT THE GATES ACTUALLY ARE\n\nr/CryptoMoonShots   6 months old + 2,000 karma\nr/CryptoCurrency    heavily moderated, needs real substance\nr/AltStreetBets     ~150K, much lower bar\nr/memecoins         low bar\nMost small subs     no formal minimum, but auto-mod filters new accounts\n\nAccount age CANNOT be faked or bought safely. Karma can be earned in weeks.\n\nSTART THE CLOCK TODAY. Six months from now you either have the account or you do not.","img":"The single most valuable thing you can do on Reddit this week is create the account and make ten genuine comments. Age is the only input you cannot accelerate later."},{"n":3,"cat":"Reddit","hook":"Week 1-2. Comments only. No posts.","t":"PHASE 1 - PURE COMMENTING\n\nTarget: 200-400 karma\n\nWHERE\n  r/rescuedogs, r/dogs, r/DogTraining, r/SearchAndRescue\n  r/Firefighting, r/AskReddit dog threads\n\nHOW\n  - reply to NEW posts (under 1h old) - top comments get the karma\n  - 3-5 sentences, actually useful\n  - never link anything\n  - 5-10 comments a day, spread out\n\nDog subs are unusually generous with upvotes. A thoughtful comment on a rescue post routinely gets 50-200.","img":"Comment karma is easier than post karma and counts the same toward most thresholds. Start here."},{"n":4,"cat":"Reddit","hook":"Week 3-6. Start posting the dog stories.","t":"PHASE 2 - POSTS IN DOG SUBS\n\nTarget: 1,000-2,000 karma\n\nWHAT TO POST\n  Cole's full story. Keila's. Bond's rejection-to-Turkey arc.\n  The 1-in-30 stat and what happens to the other 29.\n  \"The traits that got him surrendered are the job requirements.\"\n\nFORMAT\n  Text post, no link, tell the story properly.\n  Credit SDF in the body.\n  If someone asks where you read it, THEN link searchdogfoundation.org - not toomuch.dog.\n\nNo ticker. No crypto. Not once.","img":"These stories genuinely perform in dog subs because they are genuinely good. That is why this works and generic karma farming does not."},{"n":5,"cat":"Reddit","hook":"Week 6+. Start appearing in crypto subs.","t":"PHASE 3 - BUILD CRYPTO STANDING\n\nOnce you have 1,000+ karma, start commenting in crypto subs WITHOUT mentioning $PIPPO.\n\n  - answer questions about Robinhood Chain\n  - comment on other people's calls honestly, including negatively\n  - be the person who says \"the liquidity on that is thin\"\n\nBy the time you post about $PIPPO, your history shows someone who talks about crypto normally - not an account created to shill one thing.\n\nAnyone can click your profile. Make sure what they find helps.","img":"The profile check is the real gate, not the karma number. A 2,000-karma account whose entire history is one ticker is more suspicious than a 500-karma account with a real life."},{"n":6,"cat":"Reddit","hook":"The 90/10 rule. This is the actual Reddit rule.","t":"REDDIT'S OWN SELF-PROMOTION GUIDELINE\n\nNo more than 1 in 10 of your posts and comments should be about your own thing.\n\nIn practice:\n  90% genuine participation\n  10% your project\n\nBreaking this is the single most common reason accounts get shadowbanned. Mods check profiles when they see a promotional post, and a profile that is 80% one ticker gets removed and banned instantly.\n\nWith the dog content, hitting 90/10 is easy - most of what you post is not about the token anyway.","img":"This ratio is not a suggestion. It is enforced by both automod and human mods across most large subs."},{"n":7,"cat":"Reddit","hook":"What gets you shadowbanned.","t":"INSTANT KILLERS\n\n- multiple accounts from one IP or device (Reddit fingerprints this)\n- buying an aged account (they get flagged on ownership change)\n- posting the same text in multiple subs\n- link-only posts with no context\n- posting the CA in a non-crypto sub\n- vote manipulation - never ask anyone to upvote a specific post\n- new account + immediate promotion\n\nShadowbans are silent. You keep posting, nobody sees it, and you find out weeks later.","img":"Check for a shadowban at reddit.com/r/ShadowBan - post there and the bot tells you. Do this monthly."},{"n":8,"cat":"Reddit","hook":"Multiple accounts. The honest risk.","t":"CAN YOU RUN SEVERAL?\n\nTechnically yes. Reddit allows alts. But:\n\n- same IP + same device + same subs + same timing = detected\n- if linked, ALL of them get banned, including the good one\n- one clean 6-month account is worth more than five that get nuked together\n\nIF you do run more than one:\n  different devices or a real VPN per account\n  different subreddit mixes\n  never comment on each other's posts\n  never post the same content\n\nMy honest read: build ONE good account. The 6-month clock is the constraint, and burning it to save time is a bad trade.","img":"The failure mode is not one account getting banned. It is all of them getting banned at once because they were linked."},{"n":9,"cat":"Reddit","hook":"Account hygiene from day one.","t":"SET IT UP RIGHT\n\n- username: normal, human, not $PIPPO or dog-related-and-obvious\n- avatar and a short bio - default profiles look like bots\n- verify the email\n- enable 2FA\n- join 15-20 subs across varied interests, not just dogs and crypto\n- comment in unrelated subs occasionally - sports, gaming, whatever you actually care about\n\nA profile that looks like a person is the entire defence.","img":"Do not name the account after the project. That is the first thing a mod checks and it fails the 90/10 test on sight."},{"n":10,"cat":"Reddit","hook":"When you finally post about the project.","t":"THE PROMOTIONAL POST - month 6+\n\nr/CryptoMoonShots format:\n  - 1,000+ characters minimum\n  - ticker, chain, CA, tokenomics all stated\n  - NO links in the body (they get removed) - put them in a comment\n  - no CAPS, no emoji spam\n  - disclose the risks yourself, honestly\n\nThey expect MORE honesty than most subs. A post that admits the downsides outperforms one that hides them, every time.\n\nAnswer every comment. Hostile ones especially.","img":"Write the post from the /marketing Tier 1 material, not from a shill template. The register that works there is closer to a report than an advert."},{"n":11,"cat":"StockTwits","hook":"Why this is easier and why you were right about it.","t":"THE BAR IS MUCH LOWER\n\nNo karma system. No age gate. No 90/10 rule.\n\nWhat matters instead:\n  - account age affects visibility weighting\n  - post history makes you look real\n  - watchlist makes you look native\n  - sentiment tagging honestly\n\nYou can be effective on StockTwits within days, not months. That is the opposite of Reddit and it is why it is the better near-term bet.","img":"Reddit is a 6-month investment. StockTwits is a 1-week one. Start both today, expect returns on very different timelines."},{"n":12,"cat":"StockTwits","hook":"Day 1 setup. Do it properly.","t":"PROFILE\n\nUsername   normal, human, or match X (PippoOnHood)\nAvatar     real image, never default\nBio        short, mentions what you actually follow\nLink       toomuch.dog\n\nWATCHLIST - this is the credibility signal\n  add $HOOD, $DOGE, $ETH, $BTC, $SOL\n  plus 5-10 actual stocks you have an opinion on\n\nA profile watching only one thing is obviously promotional. A profile watching fifteen tickers is a trader.","img":"The watchlist takes two minutes and it is the difference between 'trader' and 'shill account' at a glance."},{"n":13,"cat":"StockTwits","hook":"Week 1. Build history before you promote.","t":"PHASE 1 - BE A NORMAL POSTER\n\nFor 5-7 days, post about things that are not $PIPPO.\n\n  - $HOOD earnings, price action, news\n  - $DOGE moves\n  - general market takes\n  - tag sentiment honestly, including Bearish sometimes\n\n15-20 posts across a week. That is your history.\n\nThen your first $PIPPO-adjacent post lands on a profile that looks like a person who trades, not an account created yesterday to post a link.","img":"An account whose very first post is a token link gets ignored by users and down-weighted by the platform. One week of history fixes both."},{"n":14,"cat":"StockTwits","hook":"The sentiment tag. Most people get this wrong.","t":"TAG HONESTLY\n\nEvery post can be tagged Bullish, Bearish, or nothing.\n\nAn account that tags EVERYTHING Bullish is instantly readable as promotional. Users filter those out mentally.\n\nDO\n  - tag Bearish when you actually are\n  - leave story posts untagged\n  - tag Bullish on things you genuinely hold\n\nBeing visibly bearish on something occasionally buys enormous credibility for the times you are bullish.","img":"This costs nothing and almost nobody does it. It is the cheapest credibility available on the platform."},{"n":15,"cat":"StockTwits","hook":"How to actually get seen.","t":"VISIBILITY MECHANICS\n\nStreams, not followers. You appear to everyone watching a ticker, regardless of who follows you.\n\nTHAT MEANS\n  - post into BIG streams for reach ($BTC, $DOGE, $ETH)\n  - post into RELEVANT streams for conversion ($HOOD)\n  - timing matters: US market open 9:30-10:30am ET is peak\n  - replies appear in the stream too, and often outperform fresh posts\n\nA reply to a busy $HOOD thread at 9:45am beats a standalone post at 9pm by a wide margin.","img":"This is why follower count does not matter here. You are renting attention from the ticker, not building an audience."},{"n":16,"cat":"StockTwits","hook":"Building 'most watched' and why it matters later.","t":"AFTER $PIPPO HAS A STREAM\n\nOnce CoinGecko lists us, $PIPPO gets its own StockTwits stream with a public Watchers count.\n\nThat number:\n  - only goes up\n  - is visible to everyone\n  - feeds trending placement\n  - is free social proof\n\nPLAY: when the stream exists, ask every holder to add $PIPPO to their watchlist. It is a one-tap action and it moves a public number.","img":"Same mechanic as holder milestones - a number that only goes up, visible to strangers, that costs your community one tap."},{"n":17,"cat":"StockTwits","hook":"What gets you ignored or flagged here.","t":"AVOID\n\n- posting the CA in a stock stream (site link only)\n- more than 2-3 posts a day\n- the same text in multiple streams\n- posting in streams you cannot justify ($TSLA, $NVDA, $GME)\n- everything tagged Bullish\n- arguing with skeptics in-thread\n\nModeration is lighter than Reddit but the users are far more cynical. Getting roasted publicly in a $HOOD thread is worse than being removed - the audience remembers.","img":"On Reddit the mods stop you. On StockTwits the users do, and in public."},{"n":18,"cat":"Both","hook":"The realistic timeline.","t":"WHAT TO EXPECT\n\nSTOCKTWITS\n  day 1     account, profile, watchlist\n  day 2-7   15-20 normal posts, build history\n  day 8     first $HOOD lore post\n  week 2+   2-3 posts daily, rotating\n\nREDDIT\n  day 1     account created - THE CLOCK STARTS\n  week 1-2  comments only, dog subs, 200-400 karma\n  week 3-6  dog story posts, 1,000-2,000 karma\n  week 6-12 crypto sub commenting, no promotion\n  month 6+  eligible for r/CryptoMoonShots\n\nStart both today. One pays out next week, the other next quarter.","img":"The Reddit clock is the reason to create the account today even though you will not use it for months."},{"n":19,"cat":"Both","hook":"The thing that ruins both at once.","t":"ONE MISTAKE KILLS BOTH\n\nPosting the ticker in a dog subreddit.\n\n- the Reddit account gets banned and the karma is gone\n- the dog community that would have carried the story turns on it\n- and it is screenshottable forever\n\nThe dog subs are the reason the Reddit account is worth building. Treat them as the asset, not the exit.\n\nNever paid raiders there. Never a link. Never once.","img":"Everything on this page is built on one bet: that the dog content earns you standing. Spending that standing on a ticker post ends it permanently."},{"n":20,"cat":"Both","hook":"Monthly maintenance once it is running.","t":"KEEPING THEM ALIVE\n\nREDDIT\n  - 5+ genuine comments a week minimum\n  - check r/ShadowBan monthly\n  - maintain 90/10 forever, not just at the start\n\nSTOCKTWITS\n  - 2-3 posts daily on weekdays\n  - keep the watchlist varied\n  - occasionally post something bearish\n\nAn account that goes quiet for a month loses most of its weighting on both platforms. Consistency is the whole thing.","img":"These are long-lived assets. A 2-year-old Reddit account with real history is worth more than any amount of paid promotion, and it cannot be bought safely."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else if(KIND==="channel"){
+        var li=function(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join("");};
+        c.className="card chan";
+        c.innerHTML=head+
+          '<h3 class="chan-name">'+esc(d.name)+'</h3>'+
+          '<p class="chan-verdict">'+esc(d.verdict)+'</p>'+
+          '<div class="chan-meta"><span>effort <b>'+esc(d.effort)+'</b></span><span>ceiling <b>'+esc(d.ceiling)+'</b></span></div>'+
+          '<div class="chan-split">'+
+            '<div class="chan-pro"><span class="chan-lbl">Pro</span><ul>'+li(d.pros)+'</ul></div>'+
+            '<div class="chan-con"><span class="chan-lbl">Con</span><ul>'+li(d.cons)+'</ul></div>'+
+          '</div>'+
+          '<span class="prompt-label">How to win it</span>'+
+          '<div class="prompt">'+esc(d.algo)+'</div>'+
+          '<div class="btns"><button class="b-main">Copy playbook</button></div>';
+        var NL=String.fromCharCode(10);
+        c.querySelector(".b-main").addEventListener("click",function(){copy([d.name,"",d.verdict,"","PRO","- "+d.pros.join(NL+"- "),"","CON","- "+d.cons.join(NL+"- "),"",d.algo].join(NL),this);});
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

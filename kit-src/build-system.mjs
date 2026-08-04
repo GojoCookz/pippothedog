@@ -231,6 +231,7 @@ const TILES = [
   ["17", "14-day calendar", "/calendar", "One card per day. Exactly what posts where, referencing every other page. Start here each morning.", "comm"],
   ["18", "Listings", "/listings", "CoinGecko, CMC, DexScreener, StockTwits. What works pre-bond, what unlocks at graduation, and the exact order.", "comm"],
   ["19", "Paid raiders", "/raiders", "Sourcing, payment, QC, 20 rotating variants and the under-competed venues. Admin only - keep the coordination private.", "admin"],
+  ["20", "Account building", "/accounts", "How to build a credible Reddit and StockTwits account from zero. The karma clock starts the day you create it.", "comm"],
 ];
 
 const hubBody = `
@@ -248,10 +249,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -596,3 +597,20 @@ kitPage({
   ],
   note: `<b>Card 13 is the real find.</b> StockTwits is not the only under-competed venue - TradingView's $HOOD chart has an Ideas feed and a chat stream with effectively zero crypto presence, and Yahoo Finance and Investing.com both have HOOD conversation tabs full of retail and no memecoins. All of them share a Robinhood audience and no competition.<br><br><b>Card 19 needs deciding before the first wave.</b> If a raider is asked directly whether they are paid, the answer has to be yes. A disclosed bounty program is boring and normal. A denied one that gets proven is the story that ends this.<br><br><b>Card 20 is the kill switch.</b> The organic channels are worth more than every raid wave combined. Never risk those to save a campaign.`,
 }, JSON.parse(readFileSync(T + "raiders.json", "utf8")));
+
+kitPage({
+  file: "accounts.html", kind: "press", label: "Notes", expect: 20,
+  title: "$PIPPO - Account Building",
+  eyebrow: "Tier 2 &middot; Reddit and StockTwits from zero",
+  h1: "Building <em>standing.</em>",
+  sub: "How to take a Reddit and a StockTwits account from nothing to credible. Reddit is a six-month investment and the clock starts the day you create it. StockTwits pays out in a week.",
+  rulesTitle: "The five that matter",
+  rules: [
+    ["Create the Reddit account today", "Karma can be earned in weeks. Account age cannot be faked or accelerated. Six months from now you either have it or you do not."],
+    ["Your dog content IS the karma farm", "Card 01. Most projects burn weeks on filler. Your Hall of Fame stories build karma, brand and audience in the same action."],
+    ["90/10, forever", "No more than one in ten posts about your own thing. It is enforced by automod and by humans, and breaking it is the top cause of shadowbans."],
+    ["One good account beats five linked ones", "Card 08. If Reddit links your alts, they all die together - including the six-month-old one."],
+    ["Tag sentiment honestly on StockTwits", "Card 14. An account that tags everything Bullish is instantly readable as promotional. Being visibly bearish sometimes is the cheapest credibility on the platform."],
+  ],
+  note: `<b>You are unusually well set up for this.</b> The normal Reddit karma grind is weeks of unrelated filler with zero brand value. You have eight sourced dog stories that genuinely perform in r/rescuedogs - so the farm and the brand build are the same activity. Almost no project can say that.<br><br><b>Card 19 is the one that ends both at once.</b> Posting the ticker in a dog subreddit bans the account, burns the karma, turns the community, and is screenshottable forever. The dog subs are the reason the account is worth building. Never spend that standing on a ticker post.<br><br><b>StockTwits is the near-term bet.</b> No karma system, no age gate - you can be effective within a week. Reddit is the quarter-out play. Start both today.`,
+}, JSON.parse(readFileSync(T + "accounts.json", "utf8")));
