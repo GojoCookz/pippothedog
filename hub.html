@@ -191,7 +191,20 @@
   .skip:focus{left:0}
   .logout{margin-left:auto}
   /* hub */
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .state{border:1px solid rgba(219,176,140,.28);background:rgba(255,255,255,.03);border-radius:16px;padding:1.3rem 1.4rem;margin-top:1.6rem}
+.state h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#DBB08C;font-weight:800;margin-bottom:.2rem}
+.state .asof{font-size:.72rem;color:#8B8175;font-weight:600;margin-bottom:1rem;display:block}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.7rem}
+.state-grid div{background:rgba(0,0,0,.3);border:1px solid rgba(219,176,140,.14);border-radius:11px;padding:.7rem .8rem}
+.state-grid b{display:block;font-size:1.12rem;color:#F0D9BE;font-weight:800;line-height:1.25;word-break:break-word}
+.state-grid span{display:block;font-size:.72rem;color:#948A7D;font-weight:700;margin-top:.2rem}
+.state-grid div.bad{border-color:rgba(239,68,68,.45)}
+.state-grid div.bad b{color:#FCA5A5}
+.next{margin-top:1.1rem;border-top:1px solid rgba(219,176,140,.16);padding-top:.95rem}
+.next h4{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:#DBB08C;font-weight:800;margin-bottom:.55rem}
+.next ol{margin:0;padding-left:1.15rem;color:#A99B89;font-size:.85rem;line-height:1.75}
+.next ol b{color:#F2E9DC}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
   .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
     border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
     transition:transform .18s,border-color .18s}
@@ -231,6 +244,32 @@
     <span>&middot;</span>
     <span>August 2026</span>
   </div>
+
+  <div class="state">
+    <h3>Verified state</h3>
+    <span class="asof">Checked on-chain and on-platform. Re-verify before quoting any of these.</span>
+    <div class="state-grid">
+      <div><b>35</b><span>holders</span></div>
+      <div><b>341,502,484</b><span>distributed of 1B (34.2%)</span></div>
+      <div><b>3.0%</b><span>largest non-curve holder</span></div>
+      <div><b>3% + 1%</b><span>tax split 50/50, plus Flap fee</span></div>
+      <div class="bad"><b>NOT SET</b><span>charity wallet address</span></div>
+      <div class="bad"><b>$0</b><span>donated to date</span></div>
+      <div><b>3% disclosed</b><span>dev wallet, public on site</span></div>
+      <div class="bad"><b>~85-90% spam</b><span>X follower sample (53)</span></div>
+    </div>
+    <div class="next">
+      <h4>Next actions, ranked</h4>
+      <ol>
+        <li><b>Lock replies on the pinned post.</b> 28 of 28 are spam sitting under the best asset. 10 minutes.</li>
+        <li><b>Get the charity wallet address published.</b> Blocks the live balance and three kit claims.</li>
+        <li><b>Publish the distribution trigger</b> - "first distribution at $X or by [date]". Removes the hoarding read.</li>
+        <li><b>DM all 35 holders individually.</b> One evening. Never possible again after this.</li>
+        <li><b>Move acquisition to dog communities.</b> Crypto X is proven worthless for us.</li>
+      </ol>
+    </div>
+  </div>
+
   <div class="tiles" id="tiles"></div>
 
   <div class="note"><b>This system is built to run for months.</b> Each campaign gets its own content set. When a new S-tier narrative appears, we archive the current cards and drop in a new campaign - the tiers, passwords and rules stay exactly the same.
@@ -241,12 +280,12 @@
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts","/community","/persuasion"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts","/community"]
   };
-  var TILES=[["01","Tier 1 - Main account","/marketing","The brand voice. Long-form, sourced, full punctuation. 30 posts.","main"],["02","Tier 2 - Amplify","/amplify","When the main account posts, you reply. 30 triggers, 90 replies.","comm"],["03","Tier 3 - KOL replies","/raid","Replies for other people's threads. Ticker included. 30 scenarios.","comm"],["04","Tier 4 - Press","/press","Journalist targets, email templates and the rules that keep you out of trouble.","press"],["05","Ops - admin only","/ops","Gate checklist, weekly rhythm, onboarding homework, scripts and the experiment log.","admin"],["06","Launch sequence","/plan","Phase 0 through the flywheel. Order of operations for X, short-form, press and the Robinhood moment.","admin"],["07","Meeting questions","/questions","20 questions for the GBACK meeting, with good vs bad answers for each.","admin"],["08","The presentation","/presentation","What we present, in order. Opens with the dogs, closes with Card 09.","admin"],["09","Pitches","/pitches","Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.","admin"],["10","The SDF call","/call","Live call sheet for Debra Roets, word for word. Plus the X accounts to follow today.","admin"],["11","Onboarding","/onboarding","Every channel that brings holders, ranked. Plus DM templates and the week-one order of operations.","comm"],["12","War room","/warroom","Every channel and tactic with an honest pro/con and how its algorithm actually works. Start here.","comm"],["13","TikTok scripts","/tiktok","30 finished videos. Frame-by-frame timing, on-screen text, captions, sound and footage notes. Copy and shoot.","comm"],["14","Telegram","/telegram","Group setup, buybot config, pinned message, announcement templates, raid protocol and how to run the room daily.","comm"],["15","Instagram","/instagram","@1in30dogs. Bio, grid, carousels, Stories, hashtags and every AI image prompt you need.","comm"],["16","StockTwits","/stocktwits","The $HOOD stream play. Robinhood's own retail audience, and nobody in crypto is using it.","comm"],["17","14-day calendar","/calendar","One card per day. Exactly what posts where, referencing every other page. Start here each morning.","comm"],["18","Listings","/listings","CoinGecko, CMC, DexScreener, StockTwits. What works pre-bond, what unlocks at graduation, and the exact order.","comm"],["19","Paid raiders","/raiders","Sourcing, payment, QC, 20 rotating variants and the under-competed venues. Admin only - keep the coordination private.","admin"],["20","Account building","/accounts","How to build a credible Reddit and StockTwits account from zero. The karma clock starts the day you create it.","comm"]];
+  var TILES=[["01","Tier 1 - Main account","/marketing","The brand voice. Long-form, sourced, full punctuation. 30 posts.","main"],["02","Tier 2 - Amplify","/amplify","When the main account posts, you reply. 30 triggers, 90 replies.","comm"],["03","Tier 3 - KOL replies","/raid","Replies for other people's threads. Ticker included. 30 scenarios.","comm"],["04","Tier 4 - Press","/press","Journalist targets, email templates and the rules that keep you out of trouble.","press"],["05","Ops - admin only","/ops","Gate checklist, weekly rhythm, onboarding homework, scripts and the experiment log.","admin"],["06","Launch sequence","/plan","Phase 0 through the flywheel. Order of operations for X, short-form, press and the Robinhood moment.","admin"],["07","Meeting questions","/questions","20 questions for the GBACK meeting, with good vs bad answers for each.","admin"],["08","The presentation","/presentation","What we present, in order. Opens with the dogs, closes with Card 09.","admin"],["09","Pitches","/pitches","Scripts for every outbound conversation: SDF crypto onboarding, GBF, CoinBarrel, partners, creators, shelters.","admin"],["10","The SDF call","/call","Live call sheet for Debra Roets, word for word. Plus the X accounts to follow today.","admin"],["11","Onboarding","/onboarding","Every channel that brings holders, ranked. Plus DM templates and the week-one order of operations.","comm"],["12","War room","/warroom","Every channel and tactic with an honest pro/con and how its algorithm actually works. Start here.","comm"],["13","TikTok scripts","/tiktok","30 finished videos. Frame-by-frame timing, on-screen text, captions, sound and footage notes. Copy and shoot.","comm"],["14","Telegram","/telegram","Group setup, buybot config, pinned message, announcement templates, raid protocol and how to run the room daily.","comm"],["15","Instagram","/instagram","@1in30dogs. Bio, grid, carousels, Stories, hashtags and every AI image prompt you need.","comm"],["16","StockTwits","/stocktwits","The $HOOD stream play. Robinhood's own retail audience, and nobody in crypto is using it.","comm"],["17","14-day calendar","/calendar","One card per day. Exactly what posts where, referencing every other page. Start here each morning.","comm"],["18","Listings","/listings","CoinGecko, CMC, DexScreener, StockTwits. What works pre-bond, what unlocks at graduation, and the exact order.","comm"],["19","Paid raiders","/raiders","Sourcing, payment, QC, 20 rotating variants and the under-competed venues. Admin only - keep the coordination private.","admin"],["20","Account building","/accounts","How to build a credible Reddit and StockTwits account from zero. The karma clock starts the day you create it.","comm"],["21","Community + CTA","/community","The ladder from stranger to advocate, CTA design, rituals and roles. Built for 35 holders, not 35,000.","comm"],["22","Persuasion / NEPQ","/persuasion","The question framework for the SDF call, partners, contributors and press. Plus objection handling.","admin"]];
   function cookie(n){
     var m=document.cookie.match(new RegExp("(?:^|; )"+n+"=([^;]*)"));
     return m?decodeURIComponent(m[1]):null;

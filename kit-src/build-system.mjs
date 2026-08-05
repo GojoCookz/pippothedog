@@ -58,7 +58,20 @@ const EXTRA_CSS = `
   .skip:focus{left:0}
   .logout{margin-left:auto}
   /* hub */
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .state{border:1px solid rgba(219,176,140,.28);background:rgba(255,255,255,.03);border-radius:16px;padding:1.3rem 1.4rem;margin-top:1.6rem}
+.state h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#DBB08C;font-weight:800;margin-bottom:.2rem}
+.state .asof{font-size:.72rem;color:#8B8175;font-weight:600;margin-bottom:1rem;display:block}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.7rem}
+.state-grid div{background:rgba(0,0,0,.3);border:1px solid rgba(219,176,140,.14);border-radius:11px;padding:.7rem .8rem}
+.state-grid b{display:block;font-size:1.12rem;color:#F0D9BE;font-weight:800;line-height:1.25;word-break:break-word}
+.state-grid span{display:block;font-size:.72rem;color:#948A7D;font-weight:700;margin-top:.2rem}
+.state-grid div.bad{border-color:rgba(239,68,68,.45)}
+.state-grid div.bad b{color:#FCA5A5}
+.next{margin-top:1.1rem;border-top:1px solid rgba(219,176,140,.16);padding-top:.95rem}
+.next h4{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:#DBB08C;font-weight:800;margin-bottom:.55rem}
+.next ol{margin:0;padding-left:1.15rem;color:#A99B89;font-size:.85rem;line-height:1.75}
+.next ol b{color:#F2E9DC}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
   .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
     border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
     transition:transform .18s,border-color .18s}
@@ -232,6 +245,8 @@ const TILES = [
   ["18", "Listings", "/listings", "CoinGecko, CMC, DexScreener, StockTwits. What works pre-bond, what unlocks at graduation, and the exact order.", "comm"],
   ["19", "Paid raiders", "/raiders", "Sourcing, payment, QC, 20 rotating variants and the under-competed venues. Admin only - keep the coordination private.", "admin"],
   ["20", "Account building", "/accounts", "How to build a credible Reddit and StockTwits account from zero. The karma clock starts the day you create it.", "comm"],
+  ["21", "Community + CTA", "/community", "The ladder from stranger to advocate, CTA design, rituals and roles. Built for 35 holders, not 35,000.", "comm"],
+  ["22", "Persuasion / NEPQ", "/persuasion", "The question framework for the SDF call, partners, contributors and press. Plus objection handling.", "admin"],
 ];
 
 const hubBody = `
@@ -241,6 +256,32 @@ const hubBody = `
     <span>&middot;</span>
     <span>${MONTH}</span>
   </div>
+
+  <div class="state">
+    <h3>Verified state</h3>
+    <span class="asof">Checked on-chain and on-platform. Re-verify before quoting any of these.</span>
+    <div class="state-grid">
+      <div><b>35</b><span>holders</span></div>
+      <div><b>341,502,484</b><span>distributed of 1B (34.2%)</span></div>
+      <div><b>3.0%</b><span>largest non-curve holder</span></div>
+      <div><b>3% + 1%</b><span>tax split 50/50, plus Flap fee</span></div>
+      <div class="bad"><b>NOT SET</b><span>charity wallet address</span></div>
+      <div class="bad"><b>$0</b><span>donated to date</span></div>
+      <div><b>3% disclosed</b><span>dev wallet, public on site</span></div>
+      <div class="bad"><b>~85-90% spam</b><span>X follower sample (53)</span></div>
+    </div>
+    <div class="next">
+      <h4>Next actions, ranked</h4>
+      <ol>
+        <li><b>Lock replies on the pinned post.</b> 28 of 28 are spam sitting under the best asset. 10 minutes.</li>
+        <li><b>Get the charity wallet address published.</b> Blocks the live balance and three kit claims.</li>
+        <li><b>Publish the distribution trigger</b> - "first distribution at $X or by [date]". Removes the hoarding read.</li>
+        <li><b>DM all 35 holders individually.</b> One evening. Never possible again after this.</li>
+        <li><b>Move acquisition to dog communities.</b> Crypto X is proven worthless for us.</li>
+      </ol>
+    </div>
+  </div>
+
   <div class="tiles" id="tiles"></div>
 `;
 
@@ -249,10 +290,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts","/community","/persuasion"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts","/community"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -614,3 +655,37 @@ kitPage({
   ],
   note: `<b>You are unusually well set up for this.</b> The normal Reddit karma grind is weeks of unrelated filler with zero brand value. You have eight sourced dog stories that genuinely perform in r/rescuedogs - so the farm and the brand build are the same activity. Almost no project can say that.<br><br><b>Card 19 is the one that ends both at once.</b> Posting the ticker in a dog subreddit bans the account, burns the karma, turns the community, and is screenshottable forever. The dog subs are the reason the account is worth building. Never spend that standing on a ticker post.<br><br><b>StockTwits is the near-term bet.</b> No karma system, no age gate - you can be effective within a week. Reddit is the quarter-out play. Start both today.`,
 }, JSON.parse(readFileSync(T + "accounts.json", "utf8")));
+
+kitPage({
+  file: "community.html", kind: "press", label: "Notes", expect: 22,
+  title: "$PIPPO - Community + CTA",
+  eyebrow: "Tier 2 &middot; building from 35",
+  h1: "Thirty-five <em>people.</em>",
+  sub: "Community building and CTA design for the stage we are actually at. Verified on-chain: 35 holders. Every broadcast tactic is wrong at that number, and that is an advantage nobody gets twice.",
+  rulesTitle: "The five that matter",
+  rules: [
+    ["You do not have an audience, you have 35 people", "Card 01. At 35 you can contact every single holder individually in one evening. Once you pass a few hundred that is gone forever."],
+    ["Crypto X is proven worthless for us", "Card 02. All 28 replies on the pinned post are spam. ~85-90% of a 53-follower sample are reply guys and promo sellers. 2,395 views produced 35 holders."],
+    ["One ask per rung of the ladder", "Cards 03-04. Asking a stranger to join a community fails. Asking them to read one dog story works."],
+    ["Cadence beats campaigns", "Card 10. Two rituals held every week for six months beat twelve launched and abandoned."],
+    ["Never post the ticker in a dog community", "Card 16. It bans the account, burns the standing, and it is screenshottable forever. Those communities are the asset, not the exit."],
+  ],
+  note: `<b>The number that reframes everything: 2,395 views produced 35 holders.</b> The views were real. The viewers were sellers, not buyers. Growth on crypto X is not slow here, it is structurally impossible - the audience is the crypto services industry.<br><br><b>The flagship CTA is "post your rescue".</b> Free, 20 seconds, no wallet, makes the poster look good, and works on people who will never buy. Same mechanic that got Binance to change its logo for \$FUR - the ask cost them nothing and was reversible. Ours does not expire, because rescue dogs are not a trend.<br><br><b>Do the 35 DMs first.</b> Card 08. It is the highest-value action available and the window closes permanently.`,
+}, JSON.parse(readFileSync(T + "community.json", "utf8")));
+
+kitPage({
+  file: "persuasion.html", kind: "press", label: "Notes", expect: 22,
+  title: "$PIPPO - Persuasion / NEPQ",
+  eyebrow: "Admin &middot; conversations, not campaigns",
+  h1: "Ask, don't <em>pitch.</em>",
+  sub: "The NEPQ question framework applied to the conversations we actually have: SDF, fiscal sponsorship, contributors, press and public skeptics. Neutral tone throughout.",
+  rulesTitle: "The five that matter",
+  rules: [
+    ["Not for pressuring retail buyers", "Card 01. Consequence and urgency questions aimed at someone buying a volatile token manufacture financial pressure. With a charity as the hook that ends in real harm. For buyers the pitch is one sentence: here is the claim, go check it."],
+    ["Detachment is congruent with our thesis", "Card 02. Our claim is 'go check it'. Sounding excited undermines that. Sound like a report."],
+    ["Build The Gap by asking, never by telling", "Card 04. The moment they describe the problem in their own words, the persuasion is finished."],
+    ["If they will not commit, go back to stage 2", "Card 03. There is a concern you never uncovered. Do not push harder at the close."],
+    ["Concede the true part immediately", "Cards 14 and 21. 'Yes, the cause is why you heard of us' is what makes everything after it credible. Defending errors is the threat, not the errors."],
+  ],
+  note: `<b>NEPQ is the anti-shill methodology, which is exactly why it fits.</b> Jeremy Miner's framework runs on a neutral, detached, curious posture - you ask questions until the other person reaches their own conclusion, and you actively disqualify people who are not a fit. Someone you talk INTO something can be talked out of it. Someone who reached their own conclusion cannot.<br><br><b>Never open a charity conversation with the token.</b> Card 08. Open as a donor who has already given and is not asking for anything.<br><br><b>Consequence questions are off-limits with SDF.</b> Card 10. Applying urgency to a nonprofit's funding gap is coercive. Use them with commercial partners, never with the charity.`,
+}, JSON.parse(readFileSync(T + "persuasion.json", "utf8")));
