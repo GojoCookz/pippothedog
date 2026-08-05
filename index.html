@@ -291,6 +291,24 @@
   .step h4{font-size:1rem;font-weight:800}
   .step p{color:var(--muted);font-size:.85rem;line-height:1.5}
 
+  /* hall of fame deck controls */
+  .deck-nav{
+    display:flex;align-items:center;gap:.7rem;margin:.2rem auto 1.6rem;
+    max-width:1200px;padding-inline:.4rem
+  }
+  .deck-btn{
+    width:42px;height:42px;border-radius:999px;flex:0 0 auto;cursor:pointer;
+    background:rgba(255,255,255,.04);border:1px solid rgba(219,176,140,.3);
+    color:#F0D9BE;font-size:1.05rem;font-family:inherit;line-height:1;
+    display:grid;place-items:center;transition:background .15s,border-color .15s
+  }
+  .deck-btn:hover{background:rgba(219,176,140,.16);border-color:rgba(219,176,140,.6)}
+  .deck-btn:disabled{opacity:.3;cursor:default}
+  .deck-count{font-size:.86rem;font-weight:800;color:#8B8175;letter-spacing:.04em}
+  .deck-count b{color:#F0D9BE}
+  .deck-hint{font-size:.75rem;color:#6F675E;font-weight:600;margin-left:.35rem}
+  @media(max-width:600px){ .deck-hint{display:none} .deck-nav{padding-inline:6vw} }
+
   /* hero dog - the face above the fold */
   .hero-dog{
     display:grid;grid-template-columns:minmax(0,168px) 1fr;gap:1.15rem;align-items:center;
@@ -1284,8 +1302,8 @@ nav .btn:hover{box-shadow:var(--inset),0 10px 24px -8px rgba(219,176,140,.85)}
 
 @media(min-width:1024px){
   .roster{
-    grid-auto-flow:row;grid-template-columns:repeat(4,1fr);
-    overflow:visible;scroll-snap-type:none;gap:1.2rem;padding-bottom:.4rem;
+    grid-auto-flow:column;grid-auto-columns:340px;
+    overflow-x:auto;scroll-snap-type:x mandatory;gap:1.2rem;padding-bottom:1rem;
   }
 }
 @media(max-width:640px){
@@ -2193,6 +2211,13 @@ nav .links a{white-space:nowrap}
 
   </div>
 
+  <div class="deck-nav">
+    <button class="deck-btn" id="deckPrev" aria-label="Previous dog">&#8592;</button>
+    <span class="deck-count"><b id="deckNow">1</b> / <span id="deckAll">8</span></span>
+    <button class="deck-btn" id="deckNext" aria-label="Next dog">&#8594;</button>
+    <span class="deck-hint">swipe or use the arrows</span>
+  </div>
+
   <div class="credit-box">
     <b>Photos and stories on this page belong to the National Disaster Search Dog Foundation.</b>
     <p>Every image and every detail above comes from SDF&#8217;s own published dog profiles, and every card links back to the source. We are fans and donors. We are not affiliated with SDF, we do not speak for them, and they have endorsed nothing.</p>
@@ -2284,6 +2309,30 @@ nav .links a{white-space:nowrap}
 <script>
 (function(){
   "use strict";
+  /* ---- hall of fame deck ---- */
+  var rail = document.getElementById("roster-rail");
+  if (rail) {
+    var cards = rail.querySelectorAll(".dog");
+    var now = document.getElementById("deckNow");
+    var all = document.getElementById("deckAll");
+    var pv = document.getElementById("deckPrev");
+    var nx = document.getElementById("deckNext");
+    if (all) all.textContent = String(cards.length);
+    var step = function(){ return cards.length ? cards[0].getBoundingClientRect().width + 19 : 320; };
+    var sync = function(){
+      var i = Math.round(rail.scrollLeft / step()) + 1;
+      if (i < 1) i = 1;
+      if (i > cards.length) i = cards.length;
+      if (now) now.textContent = String(i);
+      if (pv) pv.disabled = rail.scrollLeft < 6;
+      if (nx) nx.disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 6;
+    };
+    if (pv) pv.addEventListener("click", function(){ rail.scrollBy({left:-step(),behavior:"smooth"}); });
+    if (nx) nx.addEventListener("click", function(){ rail.scrollBy({left:step(),behavior:"smooth"}); });
+    var t; rail.addEventListener("scroll", function(){ clearTimeout(t); t = setTimeout(sync, 90); });
+    window.addEventListener("resize", sync);
+    sync();
+  }
 
   /* ============================================================
      PIPPO x SDF - THE ONLY THING YOU EDIT
