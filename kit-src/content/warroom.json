@@ -616,5 +616,77 @@
    "Homepage does not yet route through /start"
   ],
   "algo": "MEASURE IT BEFORE SPENDING ANOTHER HOUR ON ACQUISITION\n\nIf completion is 5%, every channel on this board is 20x less\neffective than it looks.\n\n1. watch five people who have never bought try it. 30 minutes.\n2. add attribution paths - /start?c=tg, ?c=fb, ?c=rd\n3. route the homepage trade panel through /start\n4. ask every new holder how they found it. At 35 you can just ask."
+ },
+ {
+  "n": 29,
+  "cat": "Ticker streams",
+  "name": "TradingView",
+  "status": "NOT STARTED",
+  "lane": "MID",
+  "effort": "LOW",
+  "ceiling": "VERY HIGH",
+  "verdict": "StockTwits again, roughly 10x the size. 100M users and effectively no memecoin presence.",
+  "pros": [
+   "100M+ users - the world's top investing site by traffic",
+   "'Minds' is a per-symbol social feed, the exact StockTwits stream mechanic",
+   "Every symbol page has a Discussions tab, including $HOOD",
+   "Trading Ideas are long-form, persist, and get surfaced by editors",
+   "Jan 2026 added crypto Social indicators - active posts, contributors, social dominance"
+  ],
+  "cons": [
+   "House Rules and real moderators - straight promotion gets removed",
+   "The audience wants analysis, not narrative. You must actually say something.",
+   "No direct buy path from there, so it is awareness not conversion",
+   "Reputation is slow to build, same as everywhere"
+  ],
+  "algo": "POST ANALYSIS, NOT A PITCH\n\nThe honest angle needs no spin: Robinhood Chain did $825M in daily DEX\nvolume and $3.1B in its first seven days, briefly flipping Hyperliquid.\nThat is genuinely material to anyone holding $HOOD - and almost nobody\non TradingView has written it up.\n\nTHE PLAY\n  1. publish a Trading Idea on the $HOOD chart about chain volume and\n     what it means for the equity. Real analysis, properly argued.\n  2. use Minds on $HOOD for shorter observations, same as StockTwits\n  3. the token is a footnote at most, or absent entirely\n  4. build the profile the same way - varied tickers, honest calls,\n     including bearish ones\n\nYou are not selling anything here. You are becoming the person who\nexplains the chain to the people who own the stock."
+ },
+ {
+  "n": 30,
+  "cat": "Forums",
+  "name": "BitcoinTalk ANN",
+  "status": "NOT STARTED",
+  "lane": "TOP",
+  "effort": "MED",
+  "ceiling": "MED",
+  "verdict": "The actual Craigslist of crypto. Literal classified ads for coins, running since 2009, active today.",
+  "pros": [
+   "3,746,728 members - the largest crypto forum that exists",
+   "Announcements (Altcoins): 8.6M posts across 55,809 topics, posting daily",
+   "Tokens (Altcoins) sub-board: 1.49M posts, 13,698 topics",
+   "ANN threads rank in Google and persist for years",
+   "AltcoinsTalks is the smaller mirror - 2.1M posts, 94k members, easier to stand out"
+  ],
+  "cons": [
+   "Rank and merit system - a Newbie account has limited posting and low credibility",
+   "The board is mostly PoW chains and presales, so a tax token on an L2 is unusual there",
+   "ANN threads need ongoing maintenance or they read as abandoned",
+   "Reputation is public and permanent. A bad thread follows the project."
+  ],
+  "algo": "THE ANN THREAD IS A LIVING DOCUMENT\n\nCreate the account NOW - rank is earned by activity and merit over\ntime, exactly like the Reddit clock. It cannot be rushed later.\n\nTHREAD STRUCTURE\n  - what it is, in two lines, no hype\n  - contract, chain, explorer link\n  - the 50/50 tax split, stated plainly\n  - dev holdings disclosed up front - this board rewards that\n  - the charity wallet and zero withdrawals\n  - update the OP every time something changes\n\nThis audience has seen ten thousand scams and is unusually good at\nspotting them. Disclosure is not a nice-to-have here, it is the only\nthing that gets you taken seriously.\n\nMirror it on AltcoinsTalks - lower reach, far less competition."
+ },
+ {
+  "n": 31,
+  "cat": "Owned",
+  "name": "Nextdoor + Rescue Squad",
+  "status": "NOT STARTED",
+  "lane": "JUNGLE",
+  "effort": "MED",
+  "ceiling": "HIGH",
+  "verdict": "110M verified neighbours, and an organised rescue community already operating on it.",
+  "pros": [
+   "110 million verified neighbours, 22.3M weekly active (Q1 2026, NYSE: NXDR)",
+   "345,000+ neighbourhoods, real names and verified addresses - very high trust",
+   "Nextdoor Rescue Squad already exists: volunteer network for at-risk animals",
+   "They organise by city and state and partner with transport orgs like Wings of Rescue",
+   "Their own motto is 'seen is saved' - almost the same thesis as 1-in-30"
+  ],
+  "cons": [
+   "Real name and real address are attached to everything you post",
+   "Hyperlocal, so reach per post is small - it compounds through sharing, not virality",
+   "Extremely intolerant of anything commercial. Neighbours report fast.",
+   "Zero crypto tolerance. This is the strictest ticker-rule channel on the board."
+  ],
+  "algo": "BE A NEIGHBOUR WHO CARES ABOUT DOGS. FULL STOP.\n\nThis is the highest-trust and highest-risk channel here, because your\nactual identity is attached to it.\n\nWHAT WORKS\n  - share local shelter pleas, which is what the platform is for\n  - contribute to Nextdoor Rescue Squad efforts genuinely\n  - post the 1-in-30 story as a neighbour, with no link\n  - build a relationship with local rescue volunteers\n\nWHAT ENDS IT\n  - the ticker. ever. under your real name, in front of neighbours.\n\nTHE REAL PRIZE is not traffic. It is one rescue volunteer who finds\nthe story compelling and repeats it in their own words. That person\ncarries more weight than any campaign, because they are local and\nverified and nobody thinks they are selling anything."
  }
 ]

@@ -535,7 +535,7 @@ kitPage({
 }, JSON.parse(readFileSync(T + "onboarding.json", "utf8")));
 
 kitPage({
-  file: "warroom.html", kind: "channel", label: "How to win it", expect: 28,
+  file: "warroom.html", kind: "channel", label: "How to win it", expect: 31,
   title: "$PIPPO - War Room",
   eyebrow: "Tier 2 &middot; every channel, honestly assessed",
   h1: "The <em>war room.</em>",
