@@ -291,6 +291,31 @@
   .step h4{font-size:1rem;font-weight:800}
   .step p{color:var(--muted);font-size:.85rem;line-height:1.5}
 
+  /* hero dog - the face above the fold */
+  .hero-dog{
+    display:grid;grid-template-columns:minmax(0,168px) 1fr;gap:1.15rem;align-items:center;
+    background:rgba(255,255,255,.032);border:1px solid rgba(219,176,140,.22);
+    border-radius:20px;padding:1rem;margin:1.6rem 0 1.5rem;max-width:640px
+  }
+  .hero-dog img{
+    width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;display:block
+  }
+  .hero-dog figcaption{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+  .hero-dog figcaption b{font-size:1.02rem;line-height:1.35;color:var(--cream);font-weight:800}
+  .hero-dog figcaption span{font-size:.87rem;line-height:1.6;color:var(--muted)}
+  .hero-dog figcaption a{font-size:.76rem;font-weight:700;color:var(--warm);text-decoration:none}
+  .hero-dog figcaption a:hover{color:var(--warm-hi)}
+  @media(max-width:640px){
+    .hero-dog{grid-template-columns:1fr;gap:.9rem;padding:.85rem;margin:1.3rem 0 1.2rem}
+    .hero-dog img{aspect-ratio:16/10}
+    .hero-dog figcaption b{font-size:.97rem}
+  }
+  .door-note{
+    font-size:.83rem;line-height:1.65;color:var(--muted);max-width:56ch;margin:.85rem 0 1.7rem;
+    border-left:2px solid rgba(219,176,140,.32);padding-left:.9rem
+  }
+  .door-note b{color:var(--cream)}
+
   /* proactive dev disclosure */
   .split-note.dev-disc{
     border-left:2px solid rgba(219,176,140,.42);
@@ -1877,12 +1902,24 @@ nav .links a{white-space:nowrap}
   <div>
     <span class="kicker">PIPPO &#183; THE THIRD DOG ROBINHOOD NAMED</span>
     <h1>We&#8217;re not a dog coin. <em>We&#8217;re a rescue.</em></h1>
-    <p class="sub big-claim"><b>Half the tax pays holders.<br>Half pays for search dogs.<br>Nothing pays the team.</b></p>
+
+    <figure class="hero-dog">
+      <img loading="eager" decoding="async" src="photos/echo.jpg" width="800" height="600"
+           alt="Search Dog Echo with handler Brook Rowley on a rubble training pile">
+      <figcaption>
+        <b>Echo was surrendered in Tennessee for having too much energy.</b>
+        <span>Shipped a thousand miles north because someone hoped he&#8217;d have better odds up there. He now finds living people under collapsed concrete.</span>
+        <a href="https://www.searchdogfoundation.org/" target="_blank" rel="noopener">Photo &amp; story: Search Dog Foundation &#8594;</a>
+      </figcaption>
+    </figure>
+
     <div class="hero-cta">
-      <a class="btn" href="#roster">Meet the dogs</a>
-      <a class="btn lime" href="#cause">How the money moves</a>
-      <a class="btn ghost" href="https://axiom.trade/@robinh00d" target="_blank" rel="noopener">Trade on Axiom</a>
+      <a class="btn" href="https://donate.searchdogfoundation.org/1170" target="_blank" rel="noopener">Help a search dog</a>
+      <a class="btn ghost" href="#roster">Meet the dogs</a>
     </div>
+    <p class="door-note">That first button goes straight to the Search Dog Foundation. <b>Your money never touches us</b> and they give you the tax receipt. You do not need to own anything to help.</p>
+
+    <p class="sub big-claim"><b>Half the tax pays holders.<br>Half pays for search dogs.<br>Nothing pays the team.</b></p>
     <div class="split-strip">
     <div class="ss"><b>50%</b><span>you</span></div>
     <div class="ss"><b>50%</b><span>the dogs</span></div>
