@@ -291,6 +291,19 @@
   .step h4{font-size:1rem;font-weight:800}
   .step p{color:var(--muted);font-size:.85rem;line-height:1.5}
 
+  /* bare bones spacing pass */
+  #cause, #roster{padding-top:3rem;padding-bottom:3rem}
+  #trade{padding-top:2.6rem;padding-bottom:2.6rem}
+  .closer{padding-top:3rem;padding-bottom:2.6rem}
+  .closer-punch{font-size:clamp(1.35rem,3.4vw,1.9rem);line-height:1.25}
+  header{padding-top:2.4rem;padding-bottom:2rem}
+  .hof-head{margin-bottom:1.4rem}
+  .roster-lede{margin-bottom:1.2rem}
+  .credit-line{
+    max-width:70ch;margin:1rem auto 0;font-size:.79rem;line-height:1.7;color:#8B8175
+  }
+  .credit-line a{color:#A99B89;font-weight:600}
+
   /* compact replacements for the gutted blocks */
   .origin-line{
     max-width:62ch;margin:0 auto;text-align:center;font-size:.98rem;line-height:1.7;
@@ -2028,16 +2041,9 @@ nav .links a{white-space:nowrap}
 <!-- roster -->
 <section id="roster" class="reveal">
   <div class="hof-head">
-    <span class="eyebrow">Inductees &middot; the class nobody wanted</span>
     <h2 class="hof-title">Hall of <em>Fame</em></h2>
-    <div class="hof-rule"><span></span><i>&#10022;</i><span></span></div>
     <p class="roster-lede">Robinhood named three dogs. <b>Here are eight nobody tweeted about.</b> Every one was given up, surrendered, or washed out for being <b>too much</b>. Every one now does a job no human can do.</p>
-    <div class="hof-stats">
-      <div class="hof-stat"><b>8</b><span>Inductees</span></div>
-      <div class="hof-stat"><b>8</b><span>Given up by someone</span></div>
-      <div class="hof-stat"><b>0</b><span>Ever sent back</span></div>
-      <div class="hof-stat"><b>2</b><span>On the memorial wall</span></div>
-    </div>
+  </div>
   </div>
 
   <div class="roster" id="roster-rail">
@@ -2147,16 +2153,10 @@ nav .links a{white-space:nowrap}
     <span class="deck-hint">swipe or use the arrows</span>
   </div>
 
-  <div class="credit-box">
-    <b>Photos and stories on this page belong to the National Disaster Search Dog Foundation.</b>
-    <p>Every image and every detail above comes from SDF&#8217;s own published dog profiles, and every card links back to the source. We are fans and donors. We are not affiliated with SDF, we do not speak for them, and they have endorsed nothing.</p>
-    <p class="pledge">If SDF asks us to remove any of it, we remove it the same day, no questions and no argument. <a href="https://www.searchdogfoundation.org/" target="_blank" rel="noopener">searchdogfoundation.org</a></p>
-  </div>
+  <p class="credit-line">Every photo and detail belongs to the <a href="https://www.searchdogfoundation.org/" target="_blank" rel="noopener">National Disaster Search Dog Foundation</a> and links back to their profile. They have endorsed nothing. If they ask us to remove it, we remove it the same day.</p>
 
-  <div class="cause-cta">
-    <a class="btn warm" href="https://donate.searchdogfoundation.org/1170" target="_blank" rel="noopener">Fund the next one</a>
-    <a class="btn ghost-warm" href="#cause">How the money moves</a>
-  </div>
+
+
 </section>
 
 <!-- lore -->
