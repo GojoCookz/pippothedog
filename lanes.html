@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - Lanes + Roles</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.chan{gap:.7rem}
+  .chan-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin:.1rem 0 0}
+  .chan-verdict{font-size:.92rem;line-height:1.5;color:var(--fur-hi);font-weight:600}
+  .chan-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chan-meta span{
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;
+  }
+  .chan-meta b{color:var(--fur);font-weight:900;margin-left:.25rem}
+  .chan-split{display:grid;grid-template-columns:1fr;gap:.7rem}
+  @media(min-width:520px){.chan-split{grid-template-columns:1fr 1fr}}
+  .chan-pro,.chan-con{
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;
+  }
+  .chan-pro{border-left:2px solid rgba(110,231,168,.55)}
+  .chan-con{border-left:2px solid rgba(239,68,68,.5)}
+  .chan-lbl{
+    display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:.35rem;
+  }
+  .chan-pro .chan-lbl{color:#6EE7A8}
+  .chan-con .chan-lbl{color:#F0A090}
+  .chan-split ul{list-style:none;margin:0;padding:0}
+  .chan-split li{
+    font-size:.8rem;line-height:1.5;color:var(--dim);padding-left:.75rem;position:relative;
+  }
+  .chan-split li + li{margin-top:.35rem}
+  .chan-split li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .state{border:1px solid rgba(219,176,140,.28);background:rgba(255,255,255,.03);border-radius:16px;padding:1.3rem 1.4rem;margin-top:1.6rem}
+.state h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#DBB08C;font-weight:800;margin-bottom:.2rem}
+.state .asof{font-size:.72rem;color:#8B8175;font-weight:600;margin-bottom:1rem;display:block}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.7rem}
+.state-grid div{background:rgba(0,0,0,.3);border:1px solid rgba(219,176,140,.14);border-radius:11px;padding:.7rem .8rem}
+.state-grid b{display:block;font-size:1.12rem;color:#F0D9BE;font-weight:800;line-height:1.25;word-break:break-word}
+.state-grid span{display:block;font-size:.72rem;color:#948A7D;font-weight:700;margin-top:.2rem}
+.state-grid div.bad{border-color:rgba(239,68,68,.45)}
+.state-grid div.bad b{color:#FCA5A5}
+.next{margin-top:1.1rem;border-top:1px solid rgba(219,176,140,.16);padding-top:.95rem}
+.next h4{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:#DBB08C;font-weight:800;margin-bottom:.55rem}
+.next ol{margin:0;padding-left:1.15rem;color:#A99B89;font-size:.85rem;line-height:1.75}
+.next ol b{color:#F2E9DC}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Tier 2 &middot; team composition</span>
+    <h1>Five <em>lanes.</em></h1>
+    <p class="sub">489 cards and three people. The kit was never the bottleneck - unassigned strategy is worth nothing. This is who owns what, what to do on a dead day, and what breaks when a lane goes quiet.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>The five that matter</h2>
+    <div class="rules">
+      <div class="rule"><b>Build for how people actually work</b><p>Card 01. Some go quiet for days, some burst then vanish. A plan that only works if everyone shows up is a wish, not a plan.</p></div>
+      <div class="rule"><b>Jungle must never be empty</b><p>Cards 05 and 12. A quiet community lane reads as abandoned within 48 hours - nothing else fails that fast. If someone has to double-lane, they cover jungle.</p></div>
+      <div class="rule"><b>Empty lane beats wrong person</b><p>Card 21. A bad contributor must be managed, corrected and removed, and may say something publicly you cannot take back.</p></div>
+      <div class="rule"><b>Reversible decisions need no permission</b><p>Card 19. Ship posts, articles, pins, listings. Only irreversible things - published numbers, anything about SDF, moving funds - need two people to agree.</p></div>
+      <div class="rule"><b>Pay in status, never in supply</b><p>Card 16. Paying turns a member into a contractor and kills the identity. Capped dollar invoices for defined deliverables only - never percentages, never a contract wallet.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>Two people are carrying, and that is the actual risk.</b> Card 02. If either goes dark the project stops rather than slows. The fix is not effort - it is writing down what the carries know so a lane can be picked up cold. That is what the 489 cards are for, and they should be used that way.<br><br><b>Do not retire the raid lane, repoint it.</b> Card 17. Same people, different target: Disboard bumping, Quora answers, Pinterest, forum posts to earn signature rights. Repetitive and assignable, but pointed at channels that compound instead of an audience that is 85-90% service sellers.<br><br><b>Capacity, honestly:</b> card 22. Three people can run content plus community plus proof plus ONE acquisition channel. Not twelve. Pick one this month - Facebook rescue groups or SEO - and add the second only when the first is on rails.</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="Notes", DATA=[{"n":1,"cat":"Read first","hook":"The real constraint is not strategy. It is who does what.","t":"WE HAVE 489 CARDS AND THREE PEOPLE\n\nThe kit is not the bottleneck. Correct strategy sitting unassigned is worth exactly nothing.\n\nThe binding constraint is:\n  - people work differently\n  - some go quiet for days\n  - some do one big burst then vanish\n  - some need a defined lane or they freeze\n\nSo the plan has to be built for how people ACTUALLY work, not the version where everyone executes daily.\n\nAssign lanes. Make each lane survivable alone. Assume any lane can go dark this week.","img":"A plan that only works if everyone shows up is not a plan, it is a wish. Design for the roster you have."},{"n":2,"cat":"Read first","hook":"Name the actual problem out loud.","t":"TWO PEOPLE ARE CARRYING\n\nThat is fine short term and fatal long term. If either carry goes dark, the project stops - not slows, stops.\n\nTHE FIX IS NOT 'TRY HARDER'. It is:\n  1  write down what the carries know (that is what the kit is)\n  2  make lanes that need zero briefing to pick up\n  3  accept lower quality in a lane over an empty lane\n\nA lane run at 60% by someone else beats a lane run at 100% by a carry who is already running two others.","img":"The 489 cards exist so a new person can take a lane cold. That was always the point - use them that way."},{"n":3,"cat":"The lanes","hook":"Five lanes. Each one survivable solo.","t":"THE COMP\n\nTOP      CONTENT     solo, self-sufficient, low coordination\nJUNGLE   COMMUNITY   roams, sets tempo, enables everyone\nMID      THE VOICE   public face, calls, partnerships\nADC      PROOF       slow build, wins late, needs protecting\nSUPPORT  RECON       verification, research, tooling, audits\n\nEach lane has its own cards in the kit and its own success metric.\n\nNobody needs permission to play their lane. That is the whole design.","img":"If someone has to ask what to do next, the lane is badly defined. Every lane below has a default action for a dead day."},{"n":4,"cat":"TOP","hook":"Content. The lane that needs nobody.","t":"TOP LANE - CONTENT\n\nOWNS: dog stories, SEO articles, post copy, Pinterest pins, Quora answers, video scripts.\n\nWHY IT IS TOP: pure solo. No meetings, no dependencies, no timing. Can go heads-down for three days and come back with a month of material.\n\nDEFAULT ACTION ON A DEAD DAY:\n  write one more dog story. There are always more dogs.\n\nMETRIC: pieces published per week.\nCARDS: /marketing /distribution /instagram /tiktok\n\nBEST FIT: whoever writes without needing to be unblocked.","img":"This lane produces the compounding assets. An SEO article written today still delivers in two years."},{"n":5,"cat":"JUNGLE","hook":"Community. Controls the tempo of everything.","t":"JUNGLE - COMMUNITY\n\nOWNS: Telegram, Discord, greeting every arrival, replying to humans, the weekly rituals.\n\nWHY IT IS JUNGLE: it roams. It touches every other lane and sets the pace. When jungle is active everything feels alive. When jungle goes quiet the whole thing reads as abandoned.\n\nDEFAULT ACTION ON A DEAD DAY:\n  reply to every unanswered message. Then post the ritual.\n\nMETRIC: replies from real humans per week, and arrival response time.\nCARDS: /community /telegram /warroom /onboarding\n\nMOST IMPORTANT SINGLE JOB: nobody arrives to silence.","img":"This is the highest-impact lane and the most commonly left empty because it never feels like 'real work'."},{"n":6,"cat":"MID","hook":"The voice. High impact, high visibility.","t":"MID - THE VOICE\n\nOWNS: @gojocookz, the SDF call, partner conversations, press, public replies to skeptics, building in public.\n\nWHY IT IS MID: highest impact per action, most visible, and only one person can credibly play it. A founder voice cannot be delegated.\n\nDEFAULT ACTION ON A DEAD DAY:\n  post one honest number. Including a bad one.\n\nMETRIC: conversations opened with real people or orgs.\nCARDS: /persuasion /call /pitches /press /presentation\n\nTHE UNIQUE POWER: only this lane can say 'we got that wrong, fixed it'. A brand account structurally cannot.","img":"Mid is the only lane that can be vulnerable in public, which is the highest-trust content that exists."},{"n":7,"cat":"ADC","hook":"Proof. Scales late. Must be protected.","t":"ADC - THE PROOF ENGINE\n\nOWNS: charity wallet, receipts, disclosures, the site's accuracy, distribution triggers, the on-chain record.\n\nWHY IT IS ADC: slow, unglamorous, produces nothing visible early - and then becomes the only thing that matters. Every claim in every other lane is cashed against this one.\n\nDEFAULT ACTION ON A DEAD DAY:\n  post the wallet screenshot. Same format, every week.\n\nMETRIC: checkable facts published. Currently nine, target ten.\nCARDS: /ops /plan /listings\n\nPROTECT IT: never let another lane make a claim this one cannot back.","img":"One false claim from another lane kills this lane permanently. Everyone else exists to feed and protect it."},{"n":8,"cat":"SUPPORT","hook":"Recon. No credit, makes the carry possible.","t":"SUPPORT - RECON AND VERIFICATION\n\nOWNS: checking facts before they ship, on-chain verification, competitor research, building tools, auditing the kit for stale claims.\n\nWHY IT IS SUPPORT: produces nothing the public sees. Prevents the errors that would end the project. Gets no credit and that is fine.\n\nDEFAULT ACTION ON A DEAD DAY:\n  re-verify one number that everyone assumes is still true.\n\nMETRIC: errors caught before publication.\nCARDS: /questions /accounts, and the doctrine in CAMPAIGN-SPEC\n\nRECENT: found the tax split wrong in 12 places, and a false routing claim inside the SDF call script.","img":"Support wins games invisibly. The measure of this lane is things that did NOT happen."},{"n":9,"cat":"Wards","hook":"Vision. The habit that prevents disasters.","t":"WARDING = VERIFICATION\n\nEvery number rots. Follower counts, balances, holder counts, fee splits, live claims.\n\nTHE RULE: before stating any number publicly, check it. Never quote from memory or from these cards.\n\nWHAT WENT WRONG WITHOUT WARDS:\n  - '0 following' quoted from notes. It was 1, with 360 followers.\n  - tax split published as 50/40/10. It is 50/50.\n  - the SDF script claimed fees route to SDF automatically.\n    They route to a wallet. That one was going to be said\n    to the charity directly.\n\nUnwarded map, avoidable death.","img":"Anyone in any lane can ward. It takes 60 seconds and it has already prevented three serious errors."},{"n":10,"cat":"Objectives","hook":"What the whole team turns for.","t":"THE OBJECTIVES\n\nDRAGONS - stack them, each one small\n  a channel landing, a podcast, a Pinterest pin going evergreen,\n  a Facebook group post that travels, +10 holders\n\nBARON - changes the game state entirely\n  1  SDF acknowledges us, even neutrally\n  2  graduation at 800M distributed\n  3  a real press hit\n\nEverything else is farming. Farming is fine and necessary - but know which you are doing, and never skip an objective because you were busy farming.","img":"Baron 1 is earned, not forced: donate first, disclose everything, be the easiest yes a cautious nonprofit ever had."},{"n":11,"cat":"Farming","hook":"The compounding lanes nobody wants to play.","t":"WHAT ACTUALLY COMPOUNDS\n\n  SEO articles       deliver for years\n  Pinterest pins     deliver for years\n  Quora answers      deliver for years\n  forum posts        rank and persist\n  the email list     nobody can take it\n  charity wallet     only goes up\n\nWhat does NOT compound: tweets, raids, paid replies, giveaways.\n\nWe have been farming the non-compounding side almost exclusively. That is why 2,395 views produced 35 holders.\n\nFarm the boring side. It is the only side with interest.","img":"An article written this week is still working next year. A tweet is dead in six hours. Same effort, wildly different half-life."},{"n":12,"cat":"AFK","hook":"Design for people going dark. Because they will.","t":"WHAT BREAKS WHEN A LANE GOES QUIET\n\nTOP dark     -> content pipeline empties in ~2 weeks.\n                 SURVIVABLE. Batch ahead.\nJUNGLE dark  -> reads as abandoned within 48 hours.\n                 WORST FAILURE. Cover it first.\nMID dark     -> conversations stall, no new relationships.\n                 SURVIVABLE for a week.\nADC dark     -> claims go stale, wallet post missed.\n                 DANGEROUS after 2 weeks.\nSUPPORT dark -> errors ship unnoticed.\n                 SILENT DAMAGE. Worst kind.\n\nJungle is the one that must never be empty. If someone has to double-lane, they cover jungle.","img":"Two weeks of silence in Telegram undoes six months of trust building. Nothing else fails that fast."},{"n":13,"cat":"AFK","hook":"The batch rule.","t":"BUILD A BUFFER, ALWAYS\n\nEvery lane keeps two weeks of work banked:\n\n  TOP     4 posts and 1 article written and queued\n  JUNGLE  ritual posts pre-written, greeter script pinned\n  ADC     wallet post template ready to fill\n  MID     next 3 outreach targets identified\n\nThis is how a three-person team survives real life - illness, jobs, burnout, a bad week.\n\nA buffer is not procrastination. It is the difference between a quiet week and a dead project.","img":"Do the batching on a good day. Good days are for building the buffer that carries the bad ones."},{"n":14,"cat":"Handoff","hook":"Lanes must change hands without a meeting.","t":"THE PICKUP TEST\n\nCould a stranger take this lane using only the kit, with no call?\n\nIf no, the lane is not documented - it is in someone's head, and that is a single point of failure.\n\nFOR EVERY LANE, WRITTEN DOWN:\n  - what it owns\n  - the default action on a dead day\n  - the one metric\n  - which cards to read, in order\n  - what must never be done\n\nThat is exactly what cards 04-08 are. Keep them current as things change.","img":"The kit's real purpose is not being right. It is being transferable. Right-but-in-one-head does not scale past two people."},{"n":15,"cat":"Recruiting","hook":"Recruit to a lane, never to 'the team'.","t":"THE ASK THAT WORKS\n\nBAD:   \"want to help with our project?\"\nGOOD:  \"we need someone to answer new arrivals in Telegram\n        within the hour. About 20 minutes a day. You'd be\n        credited on the site as community lead.\"\n\nSpecific role, specific time cost, specific credit.\n\nVague asks get vague commitment. A named lane with a metric gets real work, because the person knows exactly when they have done well.","img":"Also tell them what it is NOT. 'You will never be asked to shill anything' removes the objection before it forms."},{"n":16,"cat":"Recruiting","hook":"Pay in status. Never in cash, never in tokens.","t":"THE CURRENCY\n\nStatus, credit and access. Not money.\n\nWHY:\n  - paying turns a member into a contractor and kills identity\n  - paid people stop when payment stops\n  - token payment creates a seller and a disclosure problem\n  - unpaid contributors with public credit stay for years\n\nWHAT TO GIVE INSTEAD:\n  name on the site, a titled role, first access to decisions,\n  a say in Season 2, being the person who is asked.\n\nThe one exception is capped dollar invoices for defined deliverables from ops. Never percentages, never supply.","img":"Never assign a contract wallet or a supply percentage to a contributor. Capped invoices for defined work only."},{"n":17,"cat":"Sav","hook":"The raid lane, honestly assessed.","t":"WHAT TO DO WITH PAID AMPLIFICATION\n\nThe audit says the crypto X audience is ~85-90% service sellers and reply guys. 28 of 28 pinned replies were solicitations. That lane produces vanity metrics and hurts the reply section.\n\nDO NOT retire it. REPOINT it.\n\nSame people, different target:\n  - Disboard bumping every 2 hours\n  - Quora answers\n  - Pinterest pinning\n  - forum posting to earn signature rights\n  - StockTwits $HOOD presence\n\nThese are repetitive, assignable, and they compound. Raiding does not.","img":"A raider who bumps Disboard 12 times a day is worth more than one posting 30 replies into a dead audience."},{"n":18,"cat":"Comms","hook":"How the team actually coordinates.","t":"MINIMUM VIABLE COORDINATION\n\n  ONE weekly message. Each lane posts three lines:\n    what I did / what I will do / what is blocking me\n\nThat is it. No standups, no calls, no schedule.\n\nWHY IT WORKS: async, five minutes, and 'what is blocking me' surfaces the thing that would otherwise sit for a fortnight.\n\nMore process than that and people stop reading it, which is worse than no process.","img":"If someone posts 'blocked' two weeks running, that is the whole team's problem, not theirs."},{"n":19,"cat":"Comms","hook":"The decision rule that prevents stalls.","t":"WHO DECIDES\n\n  REVERSIBLE  -> just do it. no permission. no discussion.\n  IRREVERSIBLE -> two people must agree.\n\nIRREVERSIBLE LIST:\n  publishing a number publicly\n  anything about SDF\n  moving funds\n  supply or contract changes\n  paying anyone\n\nEverything else - posts, articles, pins, replies, server listings - is reversible. Ship it.\n\nMost teams die of waiting for permission on reversible decisions.","img":"Deleting a bad tweet costs nothing. Publishing a wrong number about the charity costs the project. Treat them differently."},{"n":20,"cat":"Scaling","hook":"The order to fill lanes as people arrive.","t":"HIRING ORDER\n\n1  JUNGLE - greeter. lowest skill, highest impact.\n2  TOP - a writer. content is the compounding engine.\n3  SUPPORT - a checker. someone who enjoys being right.\n4  a second TOP for volume\n\nMID and ADC stay with the carries. The voice cannot be delegated and the proof engine must not be.\n\nFilling jungle first frees the most carry time for the least onboarding cost.","img":"The greeter role can be handed to a motivated stranger in ten minutes. Start there."},{"n":21,"cat":"Scaling","hook":"When to say no to a volunteer.","t":"NOT EVERY OFFER IS GOOD\n\nDECLINE:\n  - anyone who leads with 'I can pump this'\n  - anyone asking for supply or a percentage\n  - anyone wanting to 'do marketing' without a specific lane\n  - anyone who will not accept being credited instead of paid\n\nA bad contributor costs more than an empty lane: they must be managed, corrected, and eventually removed, and they may say something publicly you cannot take back.\n\nEmpty lane beats wrong person. Every time.","img":"The 28 spam replies are a preview of who volunteers unprompted in this space. Filter hard."},{"n":22,"cat":"Reality","hook":"What this comp can and cannot do.","t":"HONEST CAPACITY\n\nWITH 3 PEOPLE YOU CAN RUN:\n  content + community + proof, and ONE acquisition channel\n\nYOU CANNOT RUN:\n  twelve channels, daily video, a Discord and a Telegram at\n  full activity, paid raids, and press outreach\n\nAttempting the second list produces twelve dead surfaces and burns each audience once.\n\nPICK ONE ACQUISITION CHANNEL THIS MONTH. The distribution map says Facebook rescue groups or SEO. Choose one. Run it properly. Add the second only when the first is on rails.","img":"Every project fails by running eleven channels badly instead of one well. Choose, then defend the choice."},{"n":23,"cat":"Reality","hook":"The carry's actual job.","t":"WHAT CARRYING MEANS HERE\n\nNot doing everything. Doing the things only you can do, and making the rest pickup-able.\n\nONLY THE CARRIES CAN:\n  - decide what the project says about itself\n  - hold the SDF and partner conversations\n  - judge whether a claim is defensible\n  - choose the season and the direction\n\nEVERYTHING ELSE SHOULD LEAVE YOUR HANDS:\n  posting, greeting, bumping, pinning, answering, editing\n\nIf a carry is bumping Disboard, the comp is broken.","img":"Every hour a carry spends on a delegable task is an hour not spent on the four things nobody else can do."},{"n":24,"cat":"Reality","hook":"The win condition, stated plainly.","t":"HOW THIS IS ACTUALLY WON\n\nNot by a perfect push. The market decides, and it decides mostly on timing nobody controls.\n\nSo the win condition is:\n\n  STILL HERE IN SIX MONTHS,\n  WITH MORE LIVE SURFACES THAN WHEN YOU STARTED,\n  AND EVERY CLAIM STILL TRUE.\n\nA project alive in month eight has had eight months of lottery tickets. Most die in week three because the only thing holding them up was a push that ended.\n\nThe lanes exist to make month eight survivable. That is the whole comp.","img":"Duration is the strategy. Everything in this page is built to make quiet weeks non-fatal."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else if(KIND==="channel"){
+        var li=function(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join("");};
+        c.className="card chan";
+        c.innerHTML=head+
+          '<h3 class="chan-name">'+esc(d.name)+'</h3>'+
+          '<p class="chan-verdict">'+esc(d.verdict)+'</p>'+
+          '<div class="chan-meta"><span>effort <b>'+esc(d.effort)+'</b></span><span>ceiling <b>'+esc(d.ceiling)+'</b></span></div>'+
+          '<div class="chan-split">'+
+            '<div class="chan-pro"><span class="chan-lbl">Pro</span><ul>'+li(d.pros)+'</ul></div>'+
+            '<div class="chan-con"><span class="chan-lbl">Con</span><ul>'+li(d.cons)+'</ul></div>'+
+          '</div>'+
+          '<span class="prompt-label">How to win it</span>'+
+          '<div class="prompt">'+esc(d.algo)+'</div>'+
+          '<div class="btns"><button class="b-main">Copy playbook</button></div>';
+        var NL=String.fromCharCode(10);
+        c.querySelector(".b-main").addEventListener("click",function(){copy([d.name,"",d.verdict,"","PRO","- "+d.pros.join(NL+"- "),"","CON","- "+d.cons.join(NL+"- "),"",d.algo].join(NL),this);});
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>

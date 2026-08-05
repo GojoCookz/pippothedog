@@ -248,6 +248,7 @@ const TILES = [
   ["21", "Community + CTA", "/community", "The ladder from stranger to advocate, CTA design, rituals and roles. Built for 35 holders, not 35,000.", "comm"],
   ["22", "Persuasion / NEPQ", "/persuasion", "The question framework for the SDF call, partners, contributors and press. Plus objection handling.", "admin"],
   ["23", "Distribution map", "/distribution", "Every channel ranked by fit - search, Facebook groups, Pinterest, Quora, Discord discovery, forums, Telegram funnels, account architecture.", "comm"],
+  ["24", "Lanes + roles", "/lanes", "Team composition. Five lanes, what each owns, the default action on a dead day, and what breaks when someone goes quiet.", "comm"],
 ];
 
 const hubBody = `
@@ -291,10 +292,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts","/community","/persuasion","/distribution"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts","/community","/persuasion","/distribution","/lanes"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts","/community","/distribution"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts","/community","/distribution","/lanes"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -707,3 +708,20 @@ kitPage({
   ],
   note: `<b>Sequencing matters more than the list.</b> Card 21. Three people cannot run twelve channels - attempting it produces twelve dead channels and burns each audience once. Week 1 is: fix the pin, write one article, and create the Reddit and Facebook accounts so the clocks start. Those account tasks cost minutes and unlock everything later.<br><br><b>On Craigslist, honestly:</b> card 14. Poor fit - crypto posts get flagged, the audience is transactional, no community forms. The one version that works is recruiting volunteers in the community section. Nextdoor is the better version of that idea.<br><br><b>The highest-leverage move on this entire page is not a channel.</b> Card 26 - a single sentence of acknowledgement from SDF beats every tactic here, and it is earned by donating first and being impossible to object to.`,
 }, JSON.parse(readFileSync(T + "distribution.json", "utf8")));
+
+kitPage({
+  file: "lanes.html", kind: "press", label: "Notes", expect: 24,
+  title: "$PIPPO - Lanes + Roles",
+  eyebrow: "Tier 2 &middot; team composition",
+  h1: "Five <em>lanes.</em>",
+  sub: "489 cards and three people. The kit was never the bottleneck - unassigned strategy is worth nothing. This is who owns what, what to do on a dead day, and what breaks when a lane goes quiet.",
+  rulesTitle: "The five that matter",
+  rules: [
+    ["Build for how people actually work", "Card 01. Some go quiet for days, some burst then vanish. A plan that only works if everyone shows up is a wish, not a plan."],
+    ["Jungle must never be empty", "Cards 05 and 12. A quiet community lane reads as abandoned within 48 hours - nothing else fails that fast. If someone has to double-lane, they cover jungle."],
+    ["Empty lane beats wrong person", "Card 21. A bad contributor must be managed, corrected and removed, and may say something publicly you cannot take back."],
+    ["Reversible decisions need no permission", "Card 19. Ship posts, articles, pins, listings. Only irreversible things - published numbers, anything about SDF, moving funds - need two people to agree."],
+    ["Pay in status, never in supply", "Card 16. Paying turns a member into a contractor and kills the identity. Capped dollar invoices for defined deliverables only - never percentages, never a contract wallet."],
+  ],
+  note: `<b>Two people are carrying, and that is the actual risk.</b> Card 02. If either goes dark the project stops rather than slows. The fix is not effort - it is writing down what the carries know so a lane can be picked up cold. That is what the 489 cards are for, and they should be used that way.<br><br><b>Do not retire the raid lane, repoint it.</b> Card 17. Same people, different target: Disboard bumping, Quora answers, Pinterest, forum posts to earn signature rights. Repetitive and assignable, but pointed at channels that compound instead of an audience that is 85-90% service sellers.<br><br><b>Capacity, honestly:</b> card 22. Three people can run content plus community plus proof plus ONE acquisition channel. Not twelve. Pick one this month - Facebook rescue groups or SEO - and add the second only when the first is on rails.`,
+}, JSON.parse(readFileSync(T + "lanes.json", "utf8")));
