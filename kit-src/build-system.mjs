@@ -247,6 +247,7 @@ const TILES = [
   ["20", "Account building", "/accounts", "How to build a credible Reddit and StockTwits account from zero. The karma clock starts the day you create it.", "comm"],
   ["21", "Community + CTA", "/community", "The ladder from stranger to advocate, CTA design, rituals and roles. Built for 35 holders, not 35,000.", "comm"],
   ["22", "Persuasion / NEPQ", "/persuasion", "The question framework for the SDF call, partners, contributors and press. Plus objection handling.", "admin"],
+  ["23", "Distribution map", "/distribution", "Every channel ranked by fit - search, Facebook groups, Pinterest, Quora, Discord discovery, forums, Telegram funnels, account architecture.", "comm"],
 ];
 
 const hubBody = `
@@ -290,10 +291,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts","/community","/persuasion"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts","/community","/persuasion","/distribution"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts","/community"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts","/community","/distribution"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -689,3 +690,20 @@ kitPage({
   ],
   note: `<b>NEPQ is the anti-shill methodology, which is exactly why it fits.</b> Jeremy Miner's framework runs on a neutral, detached, curious posture - you ask questions until the other person reaches their own conclusion, and you actively disqualify people who are not a fit. Someone you talk INTO something can be talked out of it. Someone who reached their own conclusion cannot.<br><br><b>Never open a charity conversation with the token.</b> Card 08. Open as a donor who has already given and is not asking for anything.<br><br><b>Consequence questions are off-limits with SDF.</b> Card 10. Applying urgency to a nonprofit's funding gap is coercive. Use them with commercial partners, never with the charity.`,
 }, JSON.parse(readFileSync(T + "persuasion.json", "utf8")));
+
+kitPage({
+  file: "distribution.html", kind: "press", label: "Notes", expect: 26,
+  title: "$PIPPO - Distribution Map",
+  eyebrow: "Tier 2 &middot; every channel, ranked",
+  h1: "Every <em>stone.</em>",
+  sub: "Search, Facebook groups, Pinterest, Quora, Discord discovery, forums, Telegram funnels, podcasts, email and the account architecture. Ranked by fit, sequenced so three people can actually run it.",
+  rulesTitle: "The five that matter",
+  rules: [
+    ["Tier A is almost entirely untouched", "Card 01. Facebook rescue groups, Google long-tail, Pinterest and Quora. Big, high-affinity, older, wealthier, and no crypto competition. We have been living in Tier D."],
+    ["Search compounds, social decays", "Cards 02-04. A ranking article delivers for years. A tweet is dead in six hours. Nobody competes for dog queries."],
+    ["The stories go in, the ticker never does", "Card 22. Every channel here bans on first offence and dog communities talk across platforms. One bad post closes several doors at once."],
+    ["Three disclosed voices, never fake ones", "Cards 15-16. A founder account saying 'I built this' beats a fake bystander, because it is accountable and cannot be exposed later."],
+    ["Measure buy-path completion before adding channel twelve", "Card 24. If completion is 5%, every channel here is 20x less effective than it looks. Nobody has measured it."],
+  ],
+  note: `<b>Sequencing matters more than the list.</b> Card 21. Three people cannot run twelve channels - attempting it produces twelve dead channels and burns each audience once. Week 1 is: fix the pin, write one article, and create the Reddit and Facebook accounts so the clocks start. Those account tasks cost minutes and unlock everything later.<br><br><b>On Craigslist, honestly:</b> card 14. Poor fit - crypto posts get flagged, the audience is transactional, no community forms. The one version that works is recruiting volunteers in the community section. Nextdoor is the better version of that idea.<br><br><b>The highest-leverage move on this entire page is not a channel.</b> Card 26 - a single sentence of acknowledgement from SDF beats every tactic here, and it is earned by donating first and being impossible to object to.`,
+}, JSON.parse(readFileSync(T + "distribution.json", "utf8")));

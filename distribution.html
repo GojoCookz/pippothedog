@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#DBB08C">
+<meta name="robots" content="noindex, nofollow">
+<title>$PIPPO - Distribution Map</title>
+<link rel="icon" href="/logo-pippo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;600;700;800;900&display=swap">
+<style>
+  :root{
+    --fur:#DBB08C; --fur-hi:#F0D9BE; --copper:#C98E49;
+    --cream:#F2E9DC; --dim:#A99B89; --bg:#0B0908;
+    --line:rgba(219,176,140,.2);
+    --surface:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.02));
+    --inset:inset 0 1px 0 rgba(255,255,255,.06);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    font-family:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    letter-spacing:-.012em;-webkit-font-smoothing:antialiased;
+    color:var(--cream);
+    background:
+      radial-gradient(1100px 620px at 50% -8%, rgba(219,176,140,.11), transparent 62%),
+      radial-gradient(760px 460px at 88% 20%, rgba(201,142,73,.07), transparent 60%),
+      var(--bg);
+    background-attachment:fixed;
+    padding-bottom:5rem;
+  }
+  ::selection{background:var(--fur);color:#1A1208}
+  a{color:var(--fur)}
+
+  .wrap{max-width:1180px;margin-inline:auto;padding-inline:clamp(1.15rem,5vw,3rem)}
+
+  header{padding:3.5rem 0 2.2rem}
+  .eyebrow{
+    display:block;font-size:.72rem;font-weight:800;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--fur);margin-bottom:1rem;
+  }
+  h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.06;font-weight:800;letter-spacing:-.04em;max-width:18ch}
+  h1 em{font-style:normal;color:var(--fur)}
+  .sub{color:var(--dim);font-size:1.02rem;line-height:1.68;max-width:60ch;margin-top:1.1rem}
+  .backlink{
+    display:inline-block;margin-top:1.4rem;font-size:.82rem;font-weight:700;
+    color:var(--fur);text-decoration:none;border-bottom:1px solid var(--line);
+  }
+
+  /* playbook */
+  .playbook{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:1.7rem;margin:2.4rem 0 3rem;box-shadow:var(--inset);
+  }
+  .playbook h2{font-size:1.1rem;font-weight:800;letter-spacing:-.025em;margin-bottom:.3rem}
+  .playbook > p{color:var(--dim);font-size:.86rem;margin-bottom:1.3rem}
+  .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1rem}
+  .rule{background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:1rem 1.15rem}
+  .rule b{display:block;color:var(--fur-hi);font-size:.82rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;margin-bottom:.4rem}
+  .rule p{font-size:.85rem;line-height:1.6;color:var(--dim)}
+
+  /* filters */
+  .filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+  .filters button{
+    font-family:inherit;font-size:.8rem;font-weight:700;cursor:pointer;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.5rem 1rem;
+    transition:background .15s,color .15s,border-color .15s;min-height:38px;
+  }
+  .filters button:hover{color:var(--cream)}
+  .filters button.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+
+  /* cards */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:1.1rem}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;
+    padding:1.3rem;display:flex;flex-direction:column;gap:.85rem;
+    box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+  }
+  .card-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem}
+  .num{font-size:.74rem;font-weight:900;letter-spacing:.1em;color:var(--fur)}
+  .tag{
+    font-size:.62rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+    color:var(--copper);border:1px solid rgba(201,142,73,.4);border-radius:999px;padding:.2rem .6rem;
+  }
+  .why{font-size:.76rem;color:var(--dim);font-style:italic;line-height:1.5}
+  .tweet{
+    background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;
+    padding:.95rem 1.05rem;font-size:.93rem;line-height:1.55;color:var(--cream);
+    white-space:pre-wrap;word-break:break-word;
+  }
+  .count{font-size:.7rem;color:var(--dim);text-align:right}
+  .prompt-label{font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+  .prompt{
+    background:rgba(0,0,0,.28);border:1px dashed rgba(219,176,140,.28);border-radius:12px;
+    padding:.8rem .95rem;font-size:.78rem;line-height:1.55;color:var(--dim);
+  }
+  .btns{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:auto}
+  .btns button,.btns a{
+    flex:1 1 auto;font-family:inherit;font-size:.8rem;font-weight:800;cursor:pointer;
+    border-radius:999px;padding:.62rem .9rem;min-height:42px;
+    display:inline-flex;align-items:center;justify-content:center;text-decoration:none;
+    transition:transform .12s,background .15s;
+  }
+  .btns button:active,.btns a:active{transform:scale(.97)}
+  .b-main{background:var(--fur);color:#1A1208;border:none}
+  .b-main:hover{background:var(--fur-hi)}
+  .b-alt{background:rgba(255,255,255,.06);color:var(--cream);border:1px solid var(--line)}
+  .b-alt:hover{background:rgba(255,255,255,.12)}
+  .b-x{background:rgba(219,176,140,.1);color:var(--fur);border:1px solid var(--line)}
+  .b-x:hover{background:rgba(219,176,140,.2)}
+
+  .note{
+    margin-top:2.6rem;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-left:3px solid var(--copper);border-radius:14px;padding:1.2rem 1.4rem;
+    font-size:.83rem;line-height:1.72;color:var(--dim);
+  }
+  .note b{color:var(--cream)}
+
+  @media(max-width:640px){
+    header{padding:2.4rem 0 1.6rem}
+    .playbook{padding:1.2rem 1.1rem;margin:1.8rem 0 2.2rem}
+    .card{padding:1.1rem}
+    .tweet{font-size:.89rem}
+  }
+
+  .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.5rem}
+  .tab{
+    font-size:.8rem;font-weight:700;text-decoration:none;
+    padding:.55rem 1.05rem;border-radius:999px;min-height:40px;
+    display:inline-flex;align-items:center;
+    background:rgba(255,255,255,.05);color:var(--dim);
+    border:1px solid var(--line);transition:background .15s,color .15s;
+  }
+  .tab:hover{color:var(--cream)}
+  .tab.on{background:var(--fur);color:#1A1208;border-color:var(--fur)}
+  .tab.ghost{background:transparent;border-color:transparent;color:var(--dim)}
+  .tab.ghost:hover{color:var(--fur)}
+  .playbook{padding-top:1.4rem}
+  .playbook h2{margin-bottom:1.1rem}
+
+  .trigger{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--copper);margin-bottom:.1rem}
+  .reply{background:rgba(0,0,0,.4);border:1px solid var(--line);border-radius:12px;padding:.75rem .9rem;
+    font-size:.88rem;line-height:1.5;color:var(--cream);white-space:pre-wrap;word-break:break-word;
+    display:flex;gap:.7rem;align-items:flex-start}
+  .reply + .reply{margin-top:.45rem}
+  .reply .rn{flex:0 0 auto;font-size:.66rem;font-weight:900;color:var(--copper);
+    border:1px solid rgba(201,142,73,.4);border-radius:6px;padding:.1rem .34rem;margin-top:.12rem}
+  .reply .rt{flex:1 1 auto}
+  .reply button{flex:0 0 auto;font-family:inherit;font-size:.68rem;font-weight:800;cursor:pointer;
+    background:rgba(219,176,140,.12);color:var(--fur);border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .62rem;min-height:30px}
+  .reply button:hover{background:rgba(219,176,140,.24)}
+  .card.never{border-color:rgba(239,68,68,.45);background:linear-gradient(180deg,rgba(239,68,68,.09),rgba(255,255,255,.02))}
+  .card.never .tag{color:#F0A090;border-color:rgba(239,68,68,.5)}
+  .card.never .tweet{color:#F3C9BE;border-color:rgba(239,68,68,.32)}
+  .card.chan{gap:.7rem}
+  .chan-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin:.1rem 0 0}
+  .chan-verdict{font-size:.92rem;line-height:1.5;color:var(--fur-hi);font-weight:600}
+  .chan-meta{display:flex;gap:.5rem;flex-wrap:wrap}
+  .chan-meta span{
+    font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
+    border:1px solid var(--line);border-radius:999px;padding:.2rem .6rem;
+  }
+  .chan-meta b{color:var(--fur);font-weight:900;margin-left:.25rem}
+  .chan-split{display:grid;grid-template-columns:1fr;gap:.7rem}
+  @media(min-width:520px){.chan-split{grid-template-columns:1fr 1fr}}
+  .chan-pro,.chan-con{
+    background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:12px;padding:.7rem .8rem;
+  }
+  .chan-pro{border-left:2px solid rgba(110,231,168,.55)}
+  .chan-con{border-left:2px solid rgba(239,68,68,.5)}
+  .chan-lbl{
+    display:block;font-size:.58rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+    margin-bottom:.35rem;
+  }
+  .chan-pro .chan-lbl{color:#6EE7A8}
+  .chan-con .chan-lbl{color:#F0A090}
+  .chan-split ul{list-style:none;margin:0;padding:0}
+  .chan-split li{
+    font-size:.8rem;line-height:1.5;color:var(--dim);padding-left:.75rem;position:relative;
+  }
+  .chan-split li + li{margin-top:.35rem}
+  .chan-split li::before{content:"";position:absolute;left:0;top:.55em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5}
+  .card.rule{border-color:rgba(219,176,140,.4)}
+  .card.rule .tag{color:var(--fur-hi);border-color:rgba(219,176,140,.55)}
+  .skip{position:absolute;left:-9999px;top:0;z-index:200;background:#DBB08C;color:#1A1208;
+    font-weight:800;font-size:.85rem;padding:.7rem 1.1rem;border-radius:0 0 10px 0}
+  .skip:focus{left:0}
+  .logout{margin-left:auto}
+  /* hub */
+  .state{border:1px solid rgba(219,176,140,.28);background:rgba(255,255,255,.03);border-radius:16px;padding:1.3rem 1.4rem;margin-top:1.6rem}
+.state h3{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:#DBB08C;font-weight:800;margin-bottom:.2rem}
+.state .asof{font-size:.72rem;color:#8B8175;font-weight:600;margin-bottom:1rem;display:block}
+.state-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:.7rem}
+.state-grid div{background:rgba(0,0,0,.3);border:1px solid rgba(219,176,140,.14);border-radius:11px;padding:.7rem .8rem}
+.state-grid b{display:block;font-size:1.12rem;color:#F0D9BE;font-weight:800;line-height:1.25;word-break:break-word}
+.state-grid span{display:block;font-size:.72rem;color:#948A7D;font-weight:700;margin-top:.2rem}
+.state-grid div.bad{border-color:rgba(239,68,68,.45)}
+.state-grid div.bad b{color:#FCA5A5}
+.next{margin-top:1.1rem;border-top:1px solid rgba(219,176,140,.16);padding-top:.95rem}
+.next h4{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:#DBB08C;font-weight:800;margin-bottom:.55rem}
+.next ol{margin:0;padding-left:1.15rem;color:#A99B89;font-size:.85rem;line-height:1.75}
+.next ol b{color:#F2E9DC}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:1rem;margin-top:1.6rem}
+  .tile{display:block;text-decoration:none;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;padding:1.4rem;box-shadow:var(--inset),0 24px 48px -30px rgba(0,0,0,.9);
+    transition:transform .18s,border-color .18s}
+  .tile:hover{transform:translateY(-3px);border-color:rgba(219,176,140,.5)}
+  .tile .tno{font-size:.66rem;font-weight:900;letter-spacing:.14em;color:var(--copper)}
+  .tile h3{margin:.5rem 0 .4rem;font-size:1.15rem;font-weight:800;letter-spacing:-.025em;color:var(--cream)}
+  .tile p{font-size:.83rem;line-height:1.6;color:var(--dim)}
+  .tile .who{display:inline-block;margin-top:.8rem;font-size:.62rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--fur);border:1px solid var(--line);border-radius:999px;padding:.22rem .6rem}
+  .tile.locked{opacity:.34;pointer-events:none}
+  .tile.locked .who{color:var(--dim)}
+  .campaign{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;
+    font-size:.76rem;color:var(--dim)}
+  .campaign b{color:var(--fur-hi)}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:.25rem .7rem;font-size:.68rem;
+    font-weight:700;color:var(--fur)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="wrap">
+  <header>
+    <span class="eyebrow">Tier 2 &middot; every channel, ranked</span>
+    <h1>Every <em>stone.</em></h1>
+    <p class="sub">Search, Facebook groups, Pinterest, Quora, Discord discovery, forums, Telegram funnels, podcasts, email and the account architecture. Ranked by fit, sequenced so three people can actually run it.</p>
+    <div class="tabs">
+      <a class="tab" href="/hub">&#8592; Hub</a>
+      <a class="tab ghost" href="/">Site</a>
+      <a class="tab ghost logout" href="/login">Switch access</a>
+    </div>
+  </header>
+
+  <div class="playbook">
+    <h2>The five that matter</h2>
+    <div class="rules">
+      <div class="rule"><b>Tier A is almost entirely untouched</b><p>Card 01. Facebook rescue groups, Google long-tail, Pinterest and Quora. Big, high-affinity, older, wealthier, and no crypto competition. We have been living in Tier D.</p></div>
+      <div class="rule"><b>Search compounds, social decays</b><p>Cards 02-04. A ranking article delivers for years. A tweet is dead in six hours. Nobody competes for dog queries.</p></div>
+      <div class="rule"><b>The stories go in, the ticker never does</b><p>Card 22. Every channel here bans on first offence and dog communities talk across platforms. One bad post closes several doors at once.</p></div>
+      <div class="rule"><b>Three disclosed voices, never fake ones</b><p>Cards 15-16. A founder account saying 'I built this' beats a fake bystander, because it is accountable and cannot be exposed later.</p></div>
+      <div class="rule"><b>Measure buy-path completion before adding channel twelve</b><p>Card 24. If completion is 5%, every channel here is 20x less effective than it looks. Nobody has measured it.</p></div>
+    </div>
+  </div>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+  <div class="note"><b>Sequencing matters more than the list.</b> Card 21. Three people cannot run twelve channels - attempting it produces twelve dead channels and burns each audience once. Week 1 is: fix the pin, write one article, and create the Reddit and Facebook accounts so the clocks start. Those account tasks cost minutes and unlock everything later.<br><br><b>On Craigslist, honestly:</b> card 14. Poor fit - crypto posts get flagged, the audience is transactional, no community forms. The one version that works is recruiting volunteers in the community section. Nextdoor is the better version of that idea.<br><br><b>The highest-leverage move on this entire page is not a channel.</b> Card 26 - a single sentence of acknowledgement from SDF beats every tactic here, and it is earned by donating first and being impossible to object to.</div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var KIND="press", LABEL="Notes", DATA=[{"n":1,"cat":"Read first","hook":"Ranked by fit, not by how fun they are.","t":"EVERY CHANNEL, HONESTLY RANKED\n\nTIER A - big audience, high affinity, low competition\n  Facebook rescue groups\n  Google search (long-tail dog queries)\n  Pinterest\n  Quora\n\nTIER B - real but slower\n  Reddit dog subs, Discord dog/SAR servers\n  dog + working-breed forums, StockTwits\n\nTIER C - situational\n  Telegram call channels, Nextdoor, podcasts, YouTube\n\nTIER D - proven worthless for us\n  crypto X replies, raid groups, engagement pods\n\nWe have been living in Tier D. Tier A is almost entirely untouched.","img":"Facebook and Google are the two biggest misses in this entire kit. Both are older, wealthier and far less competed than anything in crypto."},{"n":2,"cat":"Search","hook":"The biggest uncovered channel. Compounds forever.","t":"GOOGLE IS THE REAL PRIZE\n\nNobody in crypto competes for dog queries. The SERPs are wide open and traffic compounds instead of decaying.\n\nHIGH-INTENT, LOW-COMPETITION QUERIES:\n  \"my dog has too much energy for my house\"\n  \"surrendering a dog for being too hyper\"\n  \"what happens to dogs surrendered for behaviour\"\n  \"can a shelter dog become a search and rescue dog\"\n  \"how are search and rescue dogs chosen\"\n  \"donate to search dog foundation\"\n  \"what does it cost to train a search dog\"\n\nEvery one of those is a person already feeling the exact emotion the project is about.","img":"A blog post that ranks brings people every day for years. A tweet is dead in 6 hours. This is the only channel that compounds."},{"n":3,"cat":"Search","hook":"What to actually publish.","t":"THE ARTICLES TO WRITE\n\n1  \"Why the dogs nobody wants make the best search dogs\"\n     - the 1-in-30 stat, the trait inversion, all 8 dogs\n2  \"Surrendering a high-energy dog: read this first\"\n     - genuinely helpful, links to breed rescues and trainers\n3  \"How a shelter dog becomes a FEMA search dog\"\n     - the full pipeline, sourced to SDF\n4  \"What $20,000 actually buys in search dog training\"\n\nNONE of these mention the token above the fold. The token lives in an about page.\n\nWrite the thing that deserves to rank. That is the whole SEO strategy.","img":"Article 2 is the most valuable: it catches people at the exact moment of the decision the whole project is about, and it genuinely helps them."},{"n":4,"cat":"Search","hook":"The technical minimum.","t":"MAKE IT RANKABLE\n\n- put articles on toomuch.dog/ - subfolder, not subdomain\n- one H1, real headings, 1,200+ words\n- schema.org Article markup\n- internal links between all articles\n- submit sitemap in Google Search Console\n- cite SDF and link out to them (outbound links to authorities help)\n- never keyword stuff - Google is far past that\n\nCurrently the site is one page with no crawlable content depth. That is why it ranks for nothing.","img":"Set up Search Console first. Without it you are blind to which queries you already appear for."},{"n":5,"cat":"Facebook","hook":"The audience nobody in crypto goes near.","t":"FACEBOOK RESCUE GROUPS\n\nDog rescue on Facebook dwarfs Reddit. Groups run 10k-500k members, they are highly active, and the demographic skews 35-65 - people with actual disposable income.\n\nTHE TYPES:\n  breed-specific rescue (Malinois, GSD, husky, pit)\n  \"dogs surrendered for behaviour\" support groups\n  SAR and working dog groups\n  local shelter volunteer groups\n\nSAME RULE AS REDDIT: the stories go in, the ticker never does.\n\nThis is the single largest untapped pool of people who already feel what the project is about.","img":"Facebook groups require a real profile with history. Start warming one now, same as the Reddit clock."},{"n":6,"cat":"Facebook","hook":"How to enter without getting removed.","t":"GROUP ETIQUETTE\n\n1  join, then say nothing for a week\n2  comment helpfully on 10+ posts before posting\n3  read the rules - most ban links outright\n4  first post is a STORY, no link, no ask\n5  if people ask where to read more, answer in comments\n6  message admins before anything promotional\n\nAdmins are volunteers who are protective and permanent. One respected admin relationship is worth more than 50 posts.\n\nGetting banned from a 200k rescue group is unrecoverable and they talk to each other.","img":"Admins can be allies. Several run their own fundraisers and understand donation mechanics better than most crypto people."},{"n":7,"cat":"Pinterest","hook":"Massively underrated for this exact content.","t":"PINTEREST DRIVES REAL TRAFFIC\n\nIt is a search engine, not a social network. Pins rank and keep delivering for years. Dog content is one of its biggest categories, and the audience skews female 25-55 - a demographic almost entirely absent from crypto.\n\nWHAT TO PIN:\n  each dog's story as a tall image card\n  the 1-in-30 graphic\n  \"traits that get dogs surrendered\" infographic\n  quote cards from the pinned post\n\nVertical 1000x1500. Keyword-rich titles and descriptions. Link back to the article, never straight to the token.","img":"Pins from two years ago still drive traffic. Nothing else on this list has that half-life except Google."},{"n":8,"cat":"Quora","hook":"Answers rank in Google forever.","t":"QUORA IS AN SEO PLAY\n\nQuora answers rank highly and permanently. Answer once, get traffic for years.\n\nQUESTIONS TO ANSWER:\n  \"Can a rescue dog become a search and rescue dog?\"\n  \"Why do people give up high energy dogs?\"\n  \"How are FEMA search dogs trained?\"\n  \"What happens to dogs that fail temperament tests?\"\n\nWrite genuinely excellent 400+ word answers. Link to the ARTICLE, not the token, and only where it is actually relevant.\n\nBuild the profile with a real bio - \"writes about working dogs and shelter outcomes\".","img":"Quora punishes thin promotional answers hard, but rewards genuine expertise with permanent search real estate."},{"n":9,"cat":"Discord","hook":"Discovery is a real, gameable mechanic.","t":"HOW SERVERS ACTUALLY GET FOUND\n\n1  DISBOARD.org - the biggest server list. free listing, bump every 2h.\n2  Discord Server List, Discadia, top.gg - list on all of them\n3  Discord's own Discovery tab - needs 1,000+ members and\n     community features enabled. a real goal.\n4  partnered servers - mutual invite channels\n\nTAGS THAT MATTER: dogs, animals, rescue, pets, community.\nDO NOT tag crypto. It buries you among 40,000 identical servers and attracts the Tier D audience.\n\nPosition the server as a DOG server that happens to have a token.","img":"Bumping Disboard every 2 hours is the highest-yield repetitive task available. Assign it to someone as a named role."},{"n":10,"cat":"Discord","hook":"Where dog people already are on Discord.","t":"SERVERS TO JOIN AS A PERSON\n\n  dog training and behaviour servers\n  breed-specific servers (Malinois, GSD, border collie)\n  veterinary and vet-tech student servers\n  SAR / emergency services servers\n  pet photography servers\n\nSame rule. Participate genuinely, never post the ticker.\n\nDiscord is stricter than Reddit about outsiders promoting - most servers ban on first offence with no warning. But the people are far more engaged than anywhere on X.","img":"One genuine relationship with a mod of a 20k dog server is worth more than every raid group combined."},{"n":11,"cat":"Forums","hook":"Old internet. Low competition. High trust.","t":"FORUMS STILL WORK\n\n  dogforum.com, dogster community\n  workingdogforum.com\n  pedigreedatabase (working breeds)\n  firehouse.com forums (SAR/first responders)\n  officer.com (K9 units)\n  SARinfo and regional SAR boards\n\nWHY THEY MATTER:\n- posts rank in Google for years\n- small, loyal, high-trust memberships\n- almost zero crypto presence\n- a signature link is usually allowed after N posts\n\nMake 20 genuine posts, then put the article in your signature. That is the entire play.","img":"Forum signatures are one of the last places a link is welcome. Earn it with 20 real posts first."},{"n":12,"cat":"Telegram","hook":"How call channels actually grow.","t":"THE CALL CHANNEL FUNNEL\n\nGrowth comes from four things, in order:\n\n1  CROSS-PROMO - swap posts with channels of similar size.\n     free, and the highest-yield move by far.\n2  PAID ENTRIES in larger channels. price by member count;\n     always ask for view stats before paying.\n3  DIRECTORIES - tgstat, telemetr, Telegram channel lists\n4  REFERRAL - invite-link tracking, status not cash\n\nCross-promo is the engine. Ten swaps with 5k channels beats one paid post in a 50k channel, and costs nothing.","img":"Always request 24h view counts before paying for a post. Member counts are trivially faked; view counts are harder."},{"n":13,"cat":"Telegram","hook":"What makes people stay once they arrive.","t":"THE CHANNEL ITSELF\n\n- pinned message answers everything in 10 seconds\n- a greeter who replies to every arrival within the hour\n- the weekly wallet post, same format every time\n- one dog story per week\n- never delete criticism. answer it.\n\nA channel people join and leave is worse than no channel - it teaches them the project is empty.\n\nDo not open the funnel until the pin and the greeter are in place. Fill a leaking bucket and you burn the audience once.","img":"Fix retention before you fix acquisition. Every project gets this backwards and pays for the same user twice."},{"n":14,"cat":"Classifieds","hook":"Craigslist. Honest assessment: weak, but not zero.","t":"CRAIGSLIST AND LOCAL BOARDS\n\nHONEST: Craigslist is a poor fit. Crypto posts get flagged and removed fast, the audience is transactional, and there is no community to build.\n\nTHE ONE VERSION THAT WORKS - community/volunteers section:\n  \"Volunteers wanted: we write stories about shelter dogs\n   that became search and rescue dogs. Looking for writers\n   and editors. Unpaid, credited.\"\n\nThat is a real ask, it is honest, and it recruits contributors rather than buyers.\n\nNEXTDOOR is the better version of this idea - hyperlocal, dog-obsessed, real names.","img":"Do not post the token on Craigslist. It will be flagged, and 'crypto guy spamming Craigslist' is a bad first impression that sticks."},{"n":15,"cat":"Accounts","hook":"The account architecture question, answered straight.","t":"@gojocookz AND @megamanct\n\nUSE THEM AS THEMSELVES. Disclosed, publicly, as people connected to the project.\n\n  @PippoOnHood   the project. brand voice. the dogs.\n  @gojocookz     the founder. building in public, opinions,\n                 replies as a human being.\n  @megamanct     second builder, same deal.\n\nA founder account that says \"I'm the guy behind this\" is MORE persuasive than a fake bystander, because it is accountable and it cannot be exposed later.\n\nThree disclosed voices is a team. Three undisclosed voices is one screenshot away from ending the project.","img":"Card 16 explains why the fake version is also the tactically worse version, not just the riskier one."},{"n":16,"cat":"Accounts","hook":"Why sock puppets lose here specifically.","t":"THE MATH ON FAKE VOICES\n\nOur entire differentiator is that our claims are checkable. That invites people to check - including checking us.\n\nUndisclosed connected accounts posing as independent supporters:\n- are trivially linked (posting times, phrasing, follow graphs, devices)\n- get exposed at exactly the moment you have attention\n- and when exposed, the story is \"charity coin caught faking support\"\n\nThat headline does not damage the project, it ENDS it. And it takes SDF's name down with it.\n\nEvery other project can survive this. We cannot, because trust IS the product.","img":"The one asset we have that competitors cannot copy in an afternoon is verifiability. Do not trade it for fake replies."},{"n":17,"cat":"Accounts","hook":"What the founder account should actually post.","t":"@gojocookz PLAYBOOK\n\nThe founder account beats the brand account at three things:\n\n1  BUILDING IN PUBLIC - \"35 holders today. here's what I'm\n     trying this week.\" numbers, honestly, including bad ones.\n2  REPLIES - a human replying reads completely differently\n     from a brand replying. reply from here.\n3  THE ADMISSION - \"we got this wrong, fixed it\" is the\n     highest-trust content there is and a brand cannot post it.\n\nBrand accounts cannot be vulnerable. Founder accounts can, and vulnerability is the whole thesis.","img":"'Here's what didn't work this week' outperforms any announcement. Nobody else in this category posts it."},{"n":18,"cat":"Accounts","hook":"The credential you are not using.","t":"THE WIF / BATEMAN BACKGROUND\n\nYou worked inside one of the biggest memecoins in the category. That is a real credential and it is currently invisible.\n\nUSE IT AS PERSPECTIVE, NOT AS A CLAIM:\n\n  \"I worked on a top-10 memecoin. What I learned is that\n   the market decided it, not us - we got lucky. That's\n   why this one is built to survive not getting lucky.\"\n\nThat is credible, humble, non-boastful, and it is the kind of thing people quote.\n\nDo not claim credit for outcomes. Claim the lesson.","img":"Never overclaim a past project's success. Claiming the LESSON is unfalsifiable, more interesting, and more persuasive."},{"n":19,"cat":"Podcasts","hook":"Small shows, high conversion.","t":"THE PODCAST ANGLE\n\nSkip crypto podcasts - wrong audience, saturated.\n\nGO FOR:\n  dog training and behaviour shows\n  animal rescue podcasts\n  first responder / firefighting shows\n  small business + nonprofit fundraising shows\n\nTHE PITCH IS THE STORY, NOT THE TOKEN:\n  \"Robinhood has acknowledged three dogs ever. Two became\n   billion dollar coins. The third was a shelter terrier.\n   Happy to talk about what happens to dogs surrendered\n   for having too much drive.\"\n\nA 2,000-listener dog podcast converts better than a 200,000-listener crypto show.","img":"Small shows book fast and record within a week. Start at the bottom and work up."},{"n":20,"cat":"Email","hook":"The channel you own outright.","t":"CAPTURE EMAILS FROM DAY ONE\n\nEvery other channel is rented. Platforms ban, algorithms change, servers die. Email does not.\n\nPUT ON THE SITE:\n  \"One email a month. The dogs, the wallet, what we got\n   wrong. No token talk.\"\n\nThat framing converts far better than \"subscribe for updates\" because it promises restraint.\n\nEven 200 emails is a list you can reach on the day X suspends you - and it is the only asset here nobody can take.","img":"Set up a @toomuch.dog address anyway - it is required for the CoinGecko and CMC listing applications later."},{"n":21,"cat":"Sequencing","hook":"The order matters more than the list.","t":"DO NOT OPEN EVERY CHANNEL AT ONCE\n\nThree people cannot run twelve channels. Attempting it produces twelve dead channels and burns each audience once.\n\nSEQUENCE:\n  WEEK 1   fix the pin. write article 1. create Reddit +\n             Facebook accounts (clocks start).\n  WEEK 2-3 publish articles 1-2. Quora answers. Pinterest\n             pins. warm the FB groups silently.\n  WEEK 4   first FB group story post. Disboard listing.\n  MONTH 2  forums, podcasts, Telegram cross-promo\n  MONTH 3+ Reddit posting once karma allows\n\nOne channel done properly beats five done badly.","img":"The account-creation tasks in week 1 cost minutes and unlock everything later. Do those even if nothing else happens."},{"n":22,"cat":"Sequencing","hook":"The rule that keeps all of this alive.","t":"THE TICKER RULE, EVERYWHERE\n\nFacebook groups, Reddit, Discord, forums, Pinterest, Quora, podcasts, Craigslist:\n\n  THE STORIES GO IN. THE TICKER NEVER DOES.\n\nIf someone asks, answer honestly in DMs or in a comment - never in the original post.\n\nEvery one of these channels bans on first offence, and dog communities talk to each other across platforms. One bad post can close several doors at once.\n\nThis single rule is worth more than every tactic on this page combined.","img":"You are building standing in communities that will carry the story for free. Spending it on a ticker post ends that permanently."},{"n":23,"cat":"Measure","hook":"Know which channel actually works.","t":"ATTRIBUTION, CHEAPLY\n\nUse a distinct path per channel:\n  toomuch.dog/fb    toomuch.dog/rd\n  toomuch.dog/pin   toomuch.dog/q\n  toomuch.dog/tg    toomuch.dog/disc\n\nAll redirect to the same place. Now the server logs tell you where people actually came from.\n\nWithout this you are guessing, and after 30 days you will kill the channel that was working and double down on the one that was not.\n\nAlso ask every new holder how they found it. At 35 holders you can just ask.","img":"Set the redirects up before the first campaign, not after. Retro-fitting attribution is impossible."},{"n":24,"cat":"Measure","hook":"The number that decides everything.","t":"BUY-PATH COMPLETION\n\nOf people who click 'buy', what percentage finish?\n\nRight now nobody knows. It is the most important number in the project and it is unmeasured.\n\nPre-graduation on Flap on Robinhood Chain, a curious person has to: find the chain, bridge to it, find Flap, and buy on the curve. Most will not finish.\n\nIf completion is 5%, then every channel on this page is 20x less effective than it looks - and fixing the path beats adding a twelfth channel.\n\nMEASURE IT BEFORE SPENDING ANOTHER HOUR ON ACQUISITION.","img":"Ask five people who have never bought to try it while you watch. You will learn more in 30 minutes than from a month of posting."},{"n":25,"cat":"Wildcards","hook":"Low probability, high payoff, cheap to try.","t":"THE LOTTERY TICKETS\n\nEach costs under an hour. Any one landing changes everything.\n\n  - furry convention charity application (SDF's call, not ours)\n  - a local news pitch: \"crypto community funds search dogs\"\n  - r/dogs or r/aww hitting front page with a dog story\n  - one SDF handler or volunteer noticing and sharing\n  - a working-dog influencer picking up the 1-in-30 stat\n  - Robinhood's account replying again\n  - a Pinterest pin going evergreen\n\nBuy as many tickets as possible. You cannot predict which one hits - the market decides.","img":"This is the duration-and-optionality doctrine in practice. Stay alive, keep many cheap surfaces live, let one land."},{"n":26,"cat":"Wildcards","hook":"The one that would matter most.","t":"THE SDF REPLY\n\nEverything gets easier the day SDF acknowledges us - even neutrally.\n\nIt cannot be forced, bought or engineered. It can only be earned by donating first, disclosing everything, and being impossible to object to.\n\nWhich is exactly what the whole build has been doing.\n\nSo the highest-leverage 'growth tactic' available is unglamorous: make the donation, publish the pair, send the email, and be the easiest yes a cautious nonprofit has ever had.","img":"No channel on this page beats a single sentence of acknowledgement from the charity. Build toward that."}];
+  var grid=document.getElementById("grid"), filters=document.getElementById("filters");
+  var cats=["All"].concat(DATA.map(function(d){return d.cat;}).filter(function(v,i,a){return a.indexOf(v)===i;}));
+  var active="All";
+  function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML;}
+  function copy(t,b){navigator.clipboard.writeText(t).then(function(){var o=b.textContent;b.textContent="Copied";setTimeout(function(){b.textContent=o;},1300);});}
+  function render(){
+    grid.innerHTML="";
+    DATA.filter(function(d){return active==="All"||d.cat===active;}).forEach(function(d){
+      var never=d.cat==="NEVER", rule=d.cat==="Rule"||d.cat==="Gate";
+      var c=document.createElement("div");
+      c.className="card"+(never?" never":"")+(rule?" rule":"");
+      var head='<div class="card-top"><span class="num">'+String(d.n).padStart(2,"0")+'</span><span class="tag">'+esc(d.cat)+'</span></div>';
+      if(KIND==="replies"){
+        c.innerHTML=head+'<p class="trigger">When we post</p>'+
+          '<p class="why" style="font-style:normal;color:var(--cream)">'+esc(d.hook)+'</p>'+
+          '<span class="prompt-label">'+esc(LABEL)+'</span><div class="replies"></div>';
+        var box=c.querySelector(".replies");
+        d.r.forEach(function(t,i){
+          var row=document.createElement("div");
+          row.className="reply";
+          row.innerHTML='<span class="rn">'+(i+1)+'</span><span class="rt">'+esc(t)+'</span><button>Copy</button>';
+          row.querySelector("button").addEventListener("click",function(){copy(t,this);});
+          box.appendChild(row);
+        });
+      } else if(KIND==="channel"){
+        var li=function(a){return a.map(function(x){return '<li>'+esc(x)+'</li>';}).join("");};
+        c.className="card chan";
+        c.innerHTML=head+
+          '<h3 class="chan-name">'+esc(d.name)+'</h3>'+
+          '<p class="chan-verdict">'+esc(d.verdict)+'</p>'+
+          '<div class="chan-meta"><span>effort <b>'+esc(d.effort)+'</b></span><span>ceiling <b>'+esc(d.ceiling)+'</b></span></div>'+
+          '<div class="chan-split">'+
+            '<div class="chan-pro"><span class="chan-lbl">Pro</span><ul>'+li(d.pros)+'</ul></div>'+
+            '<div class="chan-con"><span class="chan-lbl">Con</span><ul>'+li(d.cons)+'</ul></div>'+
+          '</div>'+
+          '<span class="prompt-label">How to win it</span>'+
+          '<div class="prompt">'+esc(d.algo)+'</div>'+
+          '<div class="btns"><button class="b-main">Copy playbook</button></div>';
+        var NL=String.fromCharCode(10);
+        c.querySelector(".b-main").addEventListener("click",function(){copy([d.name,"",d.verdict,"","PRO","- "+d.pros.join(NL+"- "),"","CON","- "+d.cons.join(NL+"- "),"",d.algo].join(NL),this);});
+      } else {
+        var showBtns=!never;
+        c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
+          '<div class="tweet">'+esc(d.t)+'</div>'+
+          (KIND==="posts"&&!never?'<div class="count">'+d.t.length+' / 280</div>':'')+
+          '<span class="prompt-label">'+esc(LABEL)+'</span>'+
+          '<div class="prompt">'+esc(d.img)+'</div>'+
+          (showBtns?'<div class="btns"><button class="b-main">Copy</button><button class="b-alt">Copy notes</button></div>':'');
+        if(showBtns){
+          c.querySelector(".b-main").addEventListener("click",function(){copy(d.t,this);});
+          c.querySelector(".b-alt").addEventListener("click",function(){copy(d.img,this);});
+        }
+      }
+      grid.appendChild(c);
+    });
+  }
+  cats.forEach(function(cat){
+    var b=document.createElement("button");
+    b.textContent=cat;
+    if(cat===active)b.className="on";
+    b.addEventListener("click",function(){active=cat;[].forEach.call(filters.children,function(x){x.className="";});b.className="on";render();});
+    filters.appendChild(b);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
