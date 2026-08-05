@@ -159,6 +159,15 @@
   .card.chan{gap:.7rem}
   .chan-name{font-size:1.2rem;font-weight:800;letter-spacing:-.03em;color:#fff;margin:.1rem 0 0}
   .chan-verdict{font-size:.92rem;line-height:1.5;color:var(--fur-hi);font-weight:600}
+.chan-status{display:inline-block;margin:.55rem 0 .1rem;font-size:.64rem;font-weight:800;
+  letter-spacing:.11em;text-transform:uppercase;border-radius:999px;padding:.24rem .68rem;
+  border:1px solid transparent}
+.chan-status.slive{background:rgba(219,176,140,.18);color:#F0D9BE;border-color:rgba(219,176,140,.5)}
+.chan-status.sready{background:rgba(255,255,255,.06);color:#C9BFB2;border-color:rgba(255,255,255,.16)}
+.chan-status.sblocked{background:rgba(239,68,68,.14);color:#FCA5A5;border-color:rgba(239,68,68,.4)}
+.chan-status.snotstarted{background:transparent;color:#8B8175;border-color:rgba(255,255,255,.14)}
+.chan-status.sparked{background:transparent;color:#6F675E;border-color:rgba(255,255,255,.09)}
+.chan-status.sdead{background:rgba(0,0,0,.35);color:#7A7168;border-color:rgba(255,255,255,.08);text-decoration:line-through}
   .chan-meta{display:flex;gap:.5rem;flex-wrap:wrap}
   .chan-meta span{
     font-size:.6rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);
@@ -286,7 +295,9 @@
         c.innerHTML=head+
           '<h3 class="chan-name">'+esc(d.name)+'</h3>'+
           '<p class="chan-verdict">'+esc(d.verdict)+'</p>'+
-          '<div class="chan-meta"><span>effort <b>'+esc(d.effort)+'</b></span><span>ceiling <b>'+esc(d.ceiling)+'</b></span></div>'+
+          '<div class="chan-meta"><span>effort <b>'+esc(d.effort)+'</b></span><span>ceiling <b>'+esc(d.ceiling)+'</b></span>'+
+            (d.lane?'<span>lane <b>'+esc(d.lane)+'</b></span>':'')+'</div>'+
+          (d.status?'<div class="chan-status s-'+esc(String(d.status).toLowerCase().replace(/[^a-z]/g,""))+'">'+esc(d.status)+'</div>':'')+
           '<div class="chan-split">'+
             '<div class="chan-pro"><span class="chan-lbl">Pro</span><ul>'+li(d.pros)+'</ul></div>'+
             '<div class="chan-con"><span class="chan-lbl">Con</span><ul>'+li(d.cons)+'</ul></div>'+
@@ -295,7 +306,7 @@
           '<div class="prompt">'+esc(d.algo)+'</div>'+
           '<div class="btns"><button class="b-main">Copy playbook</button></div>';
         var NL=String.fromCharCode(10);
-        c.querySelector(".b-main").addEventListener("click",function(){copy([d.name,"",d.verdict,"","PRO","- "+d.pros.join(NL+"- "),"","CON","- "+d.cons.join(NL+"- "),"",d.algo].join(NL),this);});
+        c.querySelector(".b-main").addEventListener("click",function(){copy([d.name,"",(d.status?"STATUS: "+d.status:"")+(d.lane?"   LANE: "+d.lane:""),"effort "+d.effort+"   ceiling "+d.ceiling,"",d.verdict,"","PRO","- "+d.pros.join(NL+"- "),"","CON","- "+d.cons.join(NL+"- "),"",d.algo].filter(Boolean).join(NL),this);});
       } else {
         var showBtns=!never;
         c.innerHTML=head+'<p class="why">'+esc(d.hook)+'</p>'+
