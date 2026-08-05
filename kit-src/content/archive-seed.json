@@ -1,0 +1,155 @@
+{
+ "_note": "Seed data for the rescue dog archive + map. Two-liner discipline: line 1 = why they were thrown away, line 2 = what they do now. Full writeup lives behind 'expand'. Every entry needs source + snapshot before it ships.",
+
+ "layers": [
+  { "id": "dogs",   "label": "The dogs",    "pin": "face photo" },
+  { "id": "orgs",   "label": "Where they came from", "pin": "building photo" },
+  { "id": "lore",   "label": "Lore",        "pin": "logo" }
+ ],
+
+ "lore": [
+  {
+   "id": "robinhood-hq",
+   "name": "Robinhood Markets",
+   "place": "85 Willow Road, Menlo Park, California",
+   "lat": 37.4530, "lon": -122.1817,
+   "two_liner": [
+    "Named a conference room after a dog motto: Do Only Good Everyday.",
+    "Has acknowledged exactly three dogs. Two became billion dollar coins."
+   ],
+   "source": "https://www.sec.gov/cgi-bin/browse-edgar?CIK=0001783879",
+   "source_note": "Address confirmed from SEC filings, current July 2026."
+  }
+ ],
+
+ "dogs": [
+  {
+   "id": "rip", "name": "Rip", "era": "1940-1946",
+   "place": "Poplar, East London, England", "lat": 51.5085, "lon": -0.0176,
+   "two_liner": [
+    "A stray with no name, picked up off a bombed street by a Civil Defence squad.",
+    "Found buried survivors through the Blitz. Awarded the Dickin Medal in 1945."
+   ],
+   "tags": ["Dickin Medal", "Stray", "WWII"],
+   "source": "https://www.pdsa.org.uk/what-we-do/animal-awards-programme/pdsa-dickin-medal"
+  },
+  {
+   "id": "barry", "name": "Barry", "era": "1800-1814",
+   "place": "Great St Bernard Pass, Switzerland", "lat": 45.8690, "lon": 7.1706,
+   "two_liner": [
+    "Lived on a mountain pass where travellers routinely froze to death.",
+    "Credited with saving more than forty of them. His body is still in Bern."
+   ],
+   "tags": ["Historic", "St Bernard"],
+   "source": "https://www.nmbe.ch/en/exhibitions/barry"
+  },
+  {
+   "id": "bretagne", "name": "Bretagne", "era": "1999-2016",
+   "place": "Cypress, Texas", "lat": 29.9691, "lon": -95.6972,
+   "two_liner": [
+    "Ground Zero was her first assignment ever. She was two years old.",
+    "Believed the last surviving 9/11 search dog. Firefighters saluted her casket."
+   ],
+   "tags": ["9/11", "Katrina", "Golden Retriever"],
+   "source": "https://en.wikipedia.org/wiki/Bretagne_(dog)"
+  },
+  {
+   "id": "frida", "name": "Frida", "era": "2009-2022",
+   "place": "Mexico City, Mexico", "lat": 19.4326, "lon": -99.1332,
+   "two_liner": [
+    "A Mexican Navy Labrador in goggles and boots. 55 rescue operations.",
+    "Found twelve people alive in Haiti. Two cities built her a statue."
+   ],
+   "tags": ["Mexican Navy", "Haiti", "Earthquake"],
+   "source": "https://en.wikipedia.org/wiki/Frida_(dog)"
+  },
+  {
+   "id": "dingo", "name": "Dingo", "era": "2024-",
+   "place": "Stockton, California", "lat": 37.9577, "lon": -121.2908,
+   "two_liner": [
+    "A stray in the heat, days from euthanasia in an overcrowded shelter.",
+    "A foster noticed he would not stop chasing a ball. Now he searches rubble."
+   ],
+   "tags": ["SDF", "In training", "35 lbs"],
+   "org": "City of Stockton Animal Services Center",
+   "source": "https://www.searchdogfoundation.org/dingo-joe-zakar/"
+  },
+  {
+   "id": "luka", "name": "Luka", "era": "2016-",
+   "place": "Tracy, California", "lat": 37.7397, "lon": -121.4252,
+   "two_liner": [
+    "Adopted and returned again and again. Too much dog for a normal family.",
+    "Fifteen deployments and counting. Hurricanes, collapses, explosions."
+   ],
+   "tags": ["SDF", "NY-TF2", "Certified"],
+   "org": "City of Tracy Animal Services",
+   "source": "https://www.searchdogfoundation.org/luka-adam-leckonby/"
+  },
+  {
+   "id": "max", "name": "Max", "era": "2022-",
+   "place": "Wetumpka, Alabama", "lat": 32.5432, "lon": -86.2119,
+   "two_liner": [
+    "Found wandering a neighbourhood. X-rays showed he had been shot with a pellet gun.",
+    "Now serves with San Francisco Fire. The shelter had called him a big love bug."
+   ],
+   "tags": ["SDF", "CA-TF3", "Certified"],
+   "org": "Humane Society of Elmore County",
+   "source": "https://www.searchdogfoundation.org/max-samantha-mar/"
+  },
+  {
+   "id": "draco", "name": "Draco", "era": "2024-",
+   "place": "Provo, Utah", "lat": 40.2338, "lon": -111.6585,
+   "two_liner": [
+    "Too much energy for an apartment. His owner put an ad in the local paper.",
+    "An SDF recruiter read the ad. Trainers called him a natural."
+   ],
+   "tags": ["SDF", "In training"],
+   "org": "Newspaper ad, Provo",
+   "source": "https://www.searchdogfoundation.org/draco-clint-schepe/"
+  },
+  {
+   "id": "mila", "name": "Mila", "era": "2017-",
+   "place": "Kaysville, Utah", "lat": 41.0352, "lon": -111.9386,
+   "two_liner": [
+    "Her family advertised her for weeks. Nobody called. They took her to the shelter.",
+    "A recruiter saw the ad the same day. Six months later she was a search dog."
+   ],
+   "tags": ["SDF", "CA-TF5", "Certified"],
+   "org": "Private donor, Kaysville",
+   "source": "https://www.searchdogfoundation.org/search-team-catf5-mila-tyler-green/"
+  },
+  {
+   "id": "chip", "name": "Chip", "era": "2023-",
+   "place": "Lancaster, California", "lat": 34.6868, "lon": -118.1542,
+   "two_liner": [
+    "Picked up wandering a neighbourhood by Animal Control. No name, no owner.",
+    "Trained through a wildfire evacuation, living at a Girl Scout camp. LAFD now."
+   ],
+   "tags": ["SDF", "LAFD", "Certified"],
+   "org": "Lancaster Animal Care Center",
+   "source": "https://www.searchdogfoundation.org/chip-eric-ingstad/"
+  },
+  {
+   "id": "nico", "name": "Nico", "era": "2019-",
+   "place": "Santa Paula, California", "lat": 34.3542, "lon": -119.0593,
+   "two_liner": [
+    "Washed out of search training. Sent to a family home. Everyone agreed he was not ready.",
+    "Came back years later a different dog. Now works human remains detection."
+   ],
+   "tags": ["SDF", "HRD", "Second chance"],
+   "org": "Hearing Dog Program",
+   "source": "https://www.searchdogfoundation.org/nico-mark-stevenson/"
+  },
+  {
+   "id": "greta", "name": "Greta", "era": "2021-",
+   "place": "Truckee, California", "lat": 39.3280, "lon": -120.1833,
+   "two_liner": [
+    "A stray. The shelter posted her on Facebook because she would not drop a tennis ball.",
+    "An SDF volunteer saw the post. Paired with a former White Sox outfielder turned firefighter."
+   ],
+   "tags": ["SDF", "CA-TF2", "Certified"],
+   "org": "Humane Society of Truckee-Tahoe",
+   "source": "https://www.searchdogfoundation.org/greta-arby-fields/"
+  }
+ ]
+}
