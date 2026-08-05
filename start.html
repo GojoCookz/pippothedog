@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Get started &middot; $PIPPO</title>
-<meta name="description" content="How to get on Robinhood Chain and buy $PIPPO. Two paths, five minutes, no jargon.">
+<meta name="description" content="Four easy ways to buy $PIPPO on Robinhood Chain. Bridge from Solana, BNB or Ethereum with whatever you already hold.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://www.toomuch.dog/start">
 <meta property="og:title" content="Get started &middot; $PIPPO">
-<meta property="og:description" content="How to get on Robinhood Chain and buy $PIPPO. Two paths, five minutes, no jargon.">
+<meta property="og:description" content="Four easy ways to buy $PIPPO on Robinhood Chain. Use whatever you already hold.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.toomuch.dog/start">
 <style>
@@ -25,11 +25,10 @@
     -webkit-font-smoothing:antialiased; padding:0 0 5rem;
     background-image:radial-gradient(900px 480px at 50% -8%,rgba(219,176,140,.10),transparent 70%);
   }
-  .wrap{max-width:760px;margin:0 auto;padding:0 1.15rem}
-  code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .wrap{max-width:860px;margin:0 auto;padding:0 1.15rem}
+  code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 
-  /* header */
-  header{padding:2.6rem 0 1.8rem}
+  header{padding:2.6rem 0 .5rem}
   .back{display:inline-flex;align-items:center;gap:.45rem;color:var(--muted);text-decoration:none;
     font-size:.84rem;font-weight:700;margin-bottom:1.8rem;transition:color .15s}
   .back:hover{color:var(--warm)}
@@ -37,75 +36,77 @@
     color:var(--warm);font-weight:800;margin-bottom:.7rem}
   h1{font-size:clamp(2rem,7vw,2.9rem);line-height:1.08;letter-spacing:-.03em;font-weight:800}
   h1 em{font-style:normal;color:var(--warm)}
-  .lede{color:var(--muted);font-size:1.02rem;margin-top:1rem;max-width:52ch}
+  .lede{color:var(--muted);font-size:1.02rem;margin-top:1rem;max-width:56ch}
   .lede b{color:var(--text)}
-
-  /* time strip */
-  .strip{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.6rem}
+  .strip{display:flex;gap:.55rem;flex-wrap:wrap;margin-top:1.5rem}
   .chip{background:rgba(219,176,140,.11);color:var(--warm-hi);border:1px solid var(--line);
     border-radius:999px;padding:.4rem .85rem;font-size:.78rem;font-weight:700}
 
-  /* path chooser */
-  .paths{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:2.4rem 0 1rem}
-  @media(max-width:600px){.paths{grid-template-columns:1fr}}
-  .path{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.3rem;
-    text-decoration:none;color:inherit;display:block;transition:border-color .18s,transform .18s}
-  .path:hover{border-color:rgba(219,176,140,.5);transform:translateY(-2px)}
-  .path .tag{font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;
-    color:#0B0908;background:var(--warm);border-radius:999px;padding:.2rem .6rem;display:inline-block}
-  .path.b .tag{background:rgba(255,255,255,.1);color:var(--muted)}
-  .path h3{font-size:1.12rem;font-weight:800;margin:.75rem 0 .35rem}
-  .path p{color:var(--muted);font-size:.88rem}
-
-  /* sections */
-  section{margin-top:3.2rem}
-  h2{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.4rem}
+  section{margin-top:3.4rem}
+  h2{font-size:1.5rem;font-weight:800;letter-spacing:-.02em;margin-bottom:.4rem}
   h2 span{color:var(--warm)}
-  .sub{color:var(--dim);font-size:.9rem;margin-bottom:1.5rem}
+  .sub{color:var(--dim);font-size:.92rem;margin-bottom:1.6rem;max-width:64ch}
+  .sub b{color:var(--muted)}
 
-  /* steps */
-  .step{background:var(--card);border:1px solid var(--line);border-radius:20px;
-    padding:1.35rem 1.4rem;margin-bottom:.85rem;display:flex;gap:1.05rem;align-items:flex-start}
-  .n{flex:0 0 auto;width:34px;height:34px;border-radius:999px;background:var(--warm);color:#1A1208;
-    display:grid;place-items:center;font-weight:800;font-size:.95rem;margin-top:.1rem}
-  .step .body{flex:1;min-width:0}
-  .step h4{font-size:1.02rem;font-weight:800;margin-bottom:.3rem}
-  .step p{color:var(--muted);font-size:.9rem}
-  .step p + p{margin-top:.5rem}
+  /* platform cards */
+  .plats{display:grid;grid-template-columns:1fr 1fr;gap:.95rem}
+  @media(max-width:720px){.plats{grid-template-columns:1fr}}
+  .plat{background:var(--card);border:1px solid var(--line);border-radius:20px;
+    padding:1.35rem;display:flex;flex-direction:column;position:relative}
+  .plat.star{border-color:rgba(219,176,140,.48)}
+  .badge{position:absolute;top:-10px;left:1.25rem;background:var(--warm);color:#1A1208;
+    font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+    border-radius:999px;padding:.24rem .68rem}
+  .phead{display:flex;gap:.85rem;align-items:center;margin-bottom:.9rem}
+  .plogo{width:44px;height:44px;border-radius:12px;object-fit:cover;flex:0 0 auto;
+    background:rgba(255,255,255,.05)}
+  .plogo.fb{display:grid;place-items:center;font-size:1.4rem;font-weight:800;color:var(--warm);
+    border:1px solid var(--line)}
+  .phead h3{font-size:1.1rem;font-weight:800;line-height:1.2}
+  .ptag{color:var(--dim);font-size:.76rem;font-weight:600;margin-top:.1rem}
+  .psteps{margin:0 0 1.1rem 1.05rem;padding:0;color:var(--muted);font-size:.86rem;line-height:1.62}
+  .psteps li{margin-bottom:.42rem}
+  .psteps b{color:var(--text)}
+  .plat .go{margin-top:auto}
+
+  .btn{display:inline-block;background:var(--warm);color:#1A1208;text-decoration:none;
+    border-radius:999px;padding:.62rem 1.15rem;font-weight:800;font-size:.85rem;
+    border:0;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--warm-hi)}
+  .btn.ghost{background:transparent;color:var(--warm);border:1px solid rgba(219,176,140,.42)}
+  .btn.ghost:hover{background:rgba(219,176,140,.1)}
+  .btn.lg{padding:.85rem 1.6rem;font-size:.95rem}
+
+  /* diy steps */
+  .step{background:var(--card);border:1px solid var(--line);border-radius:18px;
+    padding:1.2rem 1.3rem;margin-bottom:.8rem;display:flex;gap:1rem;align-items:flex-start}
+  .n{flex:0 0 auto;width:32px;height:32px;border-radius:999px;background:rgba(219,176,140,.16);
+    color:var(--warm-hi);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+  .step h4{font-size:1rem;font-weight:800;margin-bottom:.28rem}
+  .step p{color:var(--muted);font-size:.88rem}
   .step a.inline{color:var(--warm);font-weight:700}
 
-  /* copy rows */
-  .kv{margin-top:.9rem;display:grid;gap:.45rem}
+  .kv{margin-top:.85rem;display:grid;gap:.42rem}
   .row{display:flex;align-items:center;gap:.6rem;background:rgba(0,0,0,.4);
-    border:1px solid rgba(219,176,140,.14);border-radius:12px;padding:.6rem .7rem}
-  .row .k{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);
-    font-weight:800;flex:0 0 92px}
-  .row .v{flex:1;font-size:.83rem;color:var(--text);word-break:break-all;font-family:ui-monospace,"SF Mono",Menlo,monospace}
+    border:1px solid rgba(219,176,140,.14);border-radius:12px;padding:.55rem .68rem}
+  .row .k{font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--warm);
+    font-weight:800;flex:0 0 84px}
+  .row .v{flex:1;font-size:.8rem;word-break:break-all;font-family:ui-monospace,"SF Mono",Menlo,monospace}
   .cp{flex:0 0 auto;background:var(--warm);color:#1A1208;border:0;border-radius:999px;
-    padding:.32rem .72rem;font-size:.72rem;font-weight:800;cursor:pointer;font-family:inherit}
+    padding:.28rem .68rem;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit}
   .cp:hover{background:var(--warm-hi)}
   @media(max-width:560px){
-    .row{flex-wrap:wrap}
-    .row .k{flex:1 1 100%}
-    .row .v{flex:1 1 100%;font-size:.78rem}
+    .row{flex-wrap:wrap}.row .k{flex:1 1 100%}.row .v{flex:1 1 100%;font-size:.76rem}
   }
 
-  /* callouts */
   .note{border-left:2px solid var(--warm);background:rgba(255,255,255,.028);
-    border-radius:0 14px 14px 0;padding:1rem 1.15rem;margin:1.1rem 0;color:var(--muted);font-size:.87rem}
+    border-radius:0 14px 14px 0;padding:.95rem 1.1rem;margin:1rem 0;color:var(--muted);font-size:.86rem}
   .note b{color:var(--text)}
   .warn{border-left-color:#E8A33D}
   .warn b{color:#F5C77E}
 
-  /* cta */
-  .cta{display:inline-block;background:var(--warm);color:#1A1208;text-decoration:none;
-    border-radius:999px;padding:.85rem 1.6rem;font-weight:800;font-size:.95rem;margin-top:.4rem}
-  .cta:hover{background:var(--warm-hi)}
-  .cta.ghost{background:transparent;color:var(--warm);border:1px solid rgba(219,176,140,.42)}
-  .cta.ghost:hover{background:rgba(219,176,140,.1)}
-
   footer{margin-top:4rem;padding-top:2rem;border-top:1px solid rgba(219,176,140,.14);
-    color:var(--dim);font-size:.8rem;line-height:1.8}
+    color:var(--dim);font-size:.79rem;line-height:1.8}
   footer a{color:var(--muted)}
 </style>
 </head>
@@ -115,157 +116,153 @@
 <header>
   <a class="back" href="/">&#8592; toomuch.dog</a>
   <span class="eyebrow">Getting started</span>
-  <h1>How to buy <em>$PIPPO.</em></h1>
-  <p class="lede">Robinhood Chain is new, so most wallets need one small setup step. <b>It takes about five minutes.</b> If you already have Robinhood Wallet, it takes about one.</p>
+  <h1>Four ways to buy <em>$PIPPO.</em></h1>
+  <p class="lede">Pick whichever suits you. All four support Robinhood Chain, and all four let you fund with <b>Solana, BNB or Ethereum</b> and bridge in automatically. Use whatever you already hold.</p>
   <div class="strip">
-    <span class="chip">~5 minutes</span>
-    <span class="chip">No jargon</span>
+    <span class="chip">~3 minutes</span>
+    <span class="chip">No bridging app needed</span>
     <span class="chip">Gas is ETH</span>
   </div>
 </header>
 
-<div class="paths">
-  <a class="path" href="#easy">
-    <span class="tag">Easiest</span>
-    <h3>Robinhood Wallet</h3>
-    <p>Already supports Robinhood Chain. Nothing to set up, no network to add.</p>
-  </a>
-  <a class="path b" href="#manual">
-    <span class="tag">Any wallet</span>
-    <h3>MetaMask &amp; others</h3>
-    <p>Add the network once, bridge some ETH, then you are done forever.</p>
-  </a>
-</div>
+<section>
+  <h2>The <span>easy</span> routes</h2>
+  <p class="sub">These handle the wallet and the bridge for you, so you never touch a network setting. <b>Our referral links are used below &ndash; they cost you nothing and help fund the project.</b></p>
 
-<section id="easy">
-  <h2>Path A <span>&middot; Robinhood Wallet</span></h2>
-  <p class="sub">The short one. Robinhood Wallet supports Robinhood Chain out of the box.</p>
+  <div class="plats">
 
-  <div class="step">
-    <div class="n">1</div>
-    <div class="body">
-      <h4>Open Robinhood Wallet</h4>
-      <p>It is the standalone <b>Robinhood Wallet</b> app, not the main trading app. Robinhood Chain is already in there.</p>
+    <div class="plat star">
+      <span class="badge">Easiest &middot; start here</span>
+      <div class="phead">
+        <img class="plogo" src="assets/basedbot.png" alt="Based Bot" loading="lazy" width="44" height="44">
+        <div><h3>Based Bot</h3><div class="ptag">Telegram bot &middot; wallet + bridge built in</div></div>
+      </div>
+      <ol class="psteps">
+        <li><b>Tap the button</b> &ndash; it opens Telegram. Hit <em>Start</em> and you are set up.</li>
+        <li>It <b>makes you a wallet</b> instantly. Go to Settings and export your private key somewhere safe. Never share it.</li>
+        <li>Send SOL, BNB or ETH to that wallet, then use the bot's <b>Bridge</b> menu to move it onto Robinhood Chain.</li>
+        <li>Paste the <b>$PIPPO contract</b>, pick an amount, buy.</li>
+      </ol>
+      <div class="go"><a class="btn" href="https://t.me/based_eth_bot?start=r_GojoCookz" target="_blank" rel="noopener">Open Based Bot &#8594;</a></div>
     </div>
+
+    <div class="plat">
+      <div class="phead">
+        <img class="plogo" src="assets/axiom.png" alt="Axiom" loading="lazy" width="44" height="44">
+        <div><h3>Axiom</h3><div class="ptag">Pro terminal &middot; charts, limit orders, speed</div></div>
+      </div>
+      <ol class="psteps">
+        <li><b>Sign up</b> with the link below. Takes a minute.</li>
+        <li>Deposit SOL, BNB or ETH and <b>bridge to Robinhood Chain inside Axiom</b>.</li>
+        <li>Search <b>$PIPPO</b> or paste the contract and trade with full charts.</li>
+      </ol>
+      <div class="go"><a class="btn ghost" href="https://axiom.trade/@robinh00d" target="_blank" rel="noopener">Trade on Axiom &#8594;</a></div>
+    </div>
+
+    <div class="plat">
+      <div class="phead">
+        <img class="plogo" src="assets/gmgn.png" alt="GMGN" loading="lazy" width="44" height="44">
+        <div><h3>GMGN</h3><div class="ptag">Fast web trading &middot; PnL tracking &amp; discovery</div></div>
+      </div>
+      <ol class="psteps">
+        <li><b>Open the link</b> &ndash; Robinhood Chain is already selected.</li>
+        <li>Create or connect a wallet and fund it with bridged SOL, BNB or ETH.</li>
+        <li>Paste the <b>$PIPPO contract</b> and trade. Also shows holder data and PnL.</li>
+      </ol>
+      <div class="go"><a class="btn ghost" href="https://gmgn.ai/r/Robinhood?chain=robinhood" target="_blank" rel="noopener">Trade on GMGN &#8594;</a></div>
+    </div>
+
+    <div class="plat">
+      <div class="phead">
+        <div class="plogo fb">&Sigma;</div>
+        <div><h3>Sigma</h3><div class="ptag">Telegram bot &middot; wallet + bridge built in</div></div>
+      </div>
+      <ol class="psteps">
+        <li><b>Tap the button</b> &ndash; opens Telegram, hit <em>Start</em>.</li>
+        <li>It <b>creates a wallet</b> for you. Export and store your private key safely.</li>
+        <li>Send SOL, BNB or ETH, then use the bot's <b>Bridge</b> menu.</li>
+        <li>Paste the <b>$PIPPO contract</b> and buy.</li>
+      </ol>
+      <div class="go"><a class="btn ghost" href="https://t.me/Sigma_buyBot?start=ref=juggsarmy" target="_blank" rel="noopener">Open Sigma &#8594;</a></div>
+    </div>
+
   </div>
-  <div class="step">
-    <div class="n">2</div>
-    <div class="body">
-      <h4>Switch to Robinhood Chain and add some ETH</h4>
-      <p>ETH is the gas token on this chain, same as Ethereum. You need a small amount to pay for transactions.</p>
-    </div>
-  </div>
-  <div class="step">
-    <div class="n">3</div>
-    <div class="body">
-      <h4>Go to Flap and buy</h4>
-      <p>Open the Flap board in the wallet browser, paste the contract address below, and swap.</p>
-      <a class="cta" href="https://flap.sh/robinhood/board" target="_blank" rel="noopener">Open Flap &#8594;</a>
-    </div>
+
+  <div class="kv" style="margin-top:1.2rem">
+    <div class="row"><span class="k">Contract</span><span class="v" id="v-ca">0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777</span><button class="cp" data-t="v-ca">Copy</button></div>
   </div>
 </section>
 
-<section id="manual">
-  <h2>Path B <span>&middot; MetaMask, Rabby, any EVM wallet</span></h2>
-  <p class="sub">One-time setup. After this the chain just lives in your wallet like any other.</p>
+<section>
+  <h2>Prefer full <span>self-custody?</span></h2>
+  <p class="sub">The DIY route. More steps, but the keys are entirely yours.</p>
 
   <div class="step">
     <div class="n">1</div>
-    <div class="body">
+    <div>
+      <h4>Get a wallet</h4>
+      <p>Install <a class="inline" href="https://metamask.io/download/" target="_blank" rel="noopener">MetaMask</a> or Rabby. Write the seed phrase on paper. Never share it with anyone, ever &ndash; nobody from this project will ever ask for it.</p>
+      <p style="margin-top:.5rem">Already have <b>Robinhood Wallet</b>? It supports Robinhood Chain natively &ndash; skip straight to step 3.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">2</div>
+    <div>
       <h4>Add Robinhood Chain</h4>
-      <p>MetaMask now lists it as a featured network, so check the network dropdown first. If it is there, just add it and skip to step 2.</p>
-      <p>Otherwise use <a class="inline" href="https://chainlist.org/chain/4663" target="_blank" rel="noopener">ChainList</a>, or enter it manually:</p>
+      <p>MetaMask lists it as a featured network now, so check the dropdown first. Otherwise use one click:</p>
+      <div style="margin:.75rem 0"><button class="btn" id="addnet">Add Robinhood Chain</button> <span id="addmsg" style="font-size:.8rem;color:var(--dim)"></span></div>
       <div class="kv">
-        <div class="row"><span class="k">Network</span><span class="v" id="v-name">Robinhood Chain</span><button class="cp" data-t="v-name">Copy</button></div>
-        <div class="row"><span class="k">RPC URL</span><span class="v" id="v-rpc">https://rpc.mainnet.chain.robinhood.com</span><button class="cp" data-t="v-rpc">Copy</button></div>
+        <div class="row"><span class="k">RPC</span><span class="v" id="v-rpc">https://rpc.mainnet.chain.robinhood.com</span><button class="cp" data-t="v-rpc">Copy</button></div>
         <div class="row"><span class="k">Chain ID</span><span class="v" id="v-id">4663</span><button class="cp" data-t="v-id">Copy</button></div>
         <div class="row"><span class="k">Symbol</span><span class="v" id="v-sym">ETH</span><button class="cp" data-t="v-sym">Copy</button></div>
         <div class="row"><span class="k">Explorer</span><span class="v" id="v-exp">https://robinhoodchain.blockscout.com</span><button class="cp" data-t="v-exp">Copy</button></div>
       </div>
-      <div class="note"><b>Chain ID 4663 spells HOOD</b> on a phone keypad. That is how you know you have the right one. Testnet is 46630 &ndash; do not use that.</div>
-    </div>
-  </div>
-
-  <div class="step">
-    <div class="n">2</div>
-    <div class="body">
-      <h4>Get ETH onto the chain</h4>
-      <p>Robinhood Chain is an Arbitrum-style Layer 2 on Ethereum. Bridging <b>in</b> is quick &ndash; Across usually lands in under a minute, the canonical Arbitrum bridge takes around ten.</p>
-      <div class="note"><b>Bridging out is the slow direction.</b> Withdrawing via the <b>canonical</b> bridge has a seven day waiting period. That is standard for this type of L2 and it does not apply to third-party routes like Across. Nothing is stuck, it just takes a week by the official road.</div>
+      <div class="note"><b>Chain ID 4663 spells HOOD</b> on a phone keypad. That is how you know it is the right one. Testnet is 46630 &ndash; not that one.</div>
     </div>
   </div>
 
   <div class="step">
     <div class="n">3</div>
-    <div class="body">
+    <div>
+      <h4>Bridge some ETH across</h4>
+      <p>Robinhood Chain is an Arbitrum-style L2. Bridging <b>in</b> is quick &ndash; Across lands in about a minute, the canonical Arbitrum bridge takes roughly ten.</p>
+      <p style="margin-top:.5rem">Bridging <b>out</b> via the canonical bridge has a seven day wait. Standard for this kind of L2, and it does not apply to routes like Across.</p>
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="n">4</div>
+    <div>
       <h4>Buy on Flap</h4>
-      <p>$PIPPO is still on the bonding curve, which means you buy from the curve rather than a normal liquidity pool. Paste the contract address and swap.</p>
-      <div class="kv">
-        <div class="row"><span class="k">Contract</span><span class="v" id="v-ca">0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777</span><button class="cp" data-t="v-ca">Copy</button></div>
+      <p>$PIPPO is still on the bonding curve, so you buy from the curve rather than a normal pool. Paste the contract and swap.</p>
+      <div style="margin-top:.7rem">
+        <a class="btn" href="https://flap.sh/robinhood/board" target="_blank" rel="noopener">Open Flap &#8594;</a>
+        <a class="btn ghost" href="https://robinhoodchain.blockscout.com/token/0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777" target="_blank" rel="noopener">Check the contract</a>
       </div>
-      <a class="cta" href="https://flap.sh/robinhood/board" target="_blank" rel="noopener">Open Flap &#8594;</a>
-      <a class="cta ghost" href="https://robinhoodchain.blockscout.com/token/0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777" target="_blank" rel="noopener">Check the contract</a>
     </div>
   </div>
 </section>
 
 <section>
-  <h2>Before you do <span>anything</span></h2>
-  <p class="sub">Short, and worth ten seconds.</p>
-
-  <div class="note warn">
-    <b>Only ever trust the details on this page or on Robinhood's own docs.</b> Never add a network or approve a transaction because a stranger DM'd you a link. Fake RPCs and fake token pages are the most common way people lose money on a new chain.
-  </div>
-  <div class="note">
-    <b>Always check the contract address character by character.</b> Copycat tokens with near-identical addresses are routine. Ours ends <code>...fcb7777</code>.
-  </div>
-  <div class="note">
-    <b>Only use terminals that genuinely support this chain.</b> The two below do. If a bot cannot find $PIPPO, it does not support Robinhood Chain &ndash; do not paste your keys into it to find out.
-  </div>
-  <div class="note">
-    <b>This is a memecoin.</b> It can go to zero. Donations to the cause are gifts, not returns &ndash; they do not accrue to holders and they are not a reason to buy. Never spend more than you can lose entirely.
-  </div>
-</section>
-
-<section id="terminals">
-  <h2>Trading <span>terminals</span></h2>
-  <p class="sub">Optional. If you would rather use a proper terminal than the Flap board, both of these support Robinhood Chain.</p>
-
-  <div class="step">
-    <div class="n">&#9679;</div>
-    <div class="body">
-      <h4>GMGN</h4>
-      <p>Added full Robinhood Chain support in July 2026 &ndash; web, app and API &ndash; with <b>Flap</b> among its supported launchpads. Charting, holder analysis, limit orders, copy trading.</p>
-      <p>Singapore-based, running since June 2023. Also shows a public holder breakdown for any token, ours included.</p>
-      <a class="cta ghost" href="https://gmgn.ai/?chain=robinhood" target="_blank" rel="noopener">GMGN Robinhood board &#8594;</a>
-    </div>
-  </div>
-
-  <div class="step">
-    <div class="n">&#9679;</div>
-    <div class="body">
-      <h4>BasedBot</h4>
-      <p>Non-custodial multi-chain terminal &ndash; web, Telegram bot and mini app, one account across all three. Robinhood Chain is in the chain selector.</p>
-      <p>Has anti-MEV routing, stop-loss, take-profit and trailing stops. Useful if you care about not getting sandwiched.</p>
-      <a class="cta ghost" href="https://basedbot.app/" target="_blank" rel="noopener">BasedBot &#8594;</a>
-    </div>
-  </div>
-
-  <div class="note">
-    <b>About Flap, since you are buying there.</b> Flap is the launch protocol $PIPPO uses. It came out of an ETHGlobal hackathon win and has taken <b>strategic investment from YZi Labs</b>, Binance's parent company. It is the largest token launchpad on BNB Chain by daily creations.
-  </div>
+  <h2>Ten seconds of <span>safety</span></h2>
+  <div class="note warn"><b>Nobody will ever DM you asking for your seed phrase or private key.</b> Not us, not a mod, not "support". Anyone who does is stealing from you.</div>
+  <div class="note"><b>Check the contract character by character.</b> Copycat tokens with near-identical addresses are routine. Ours ends <code>...fcb7777</code>.</div>
+  <div class="note"><b>Only trust network details from this page or Robinhood's own docs.</b> Never add a network because a stranger sent you a link.</div>
+  <div class="note"><b>This is a memecoin and it can go to zero.</b> Donations to the cause are gifts, not returns &ndash; they do not accrue to holders and they are not a reason to buy. Never spend more than you can lose entirely.</div>
 </section>
 
 <section>
   <h2>Stuck?</h2>
-  <p class="sub">Ask in the group. Somebody will walk you through it, and nobody there will pressure you to buy anything.</p>
-  <a class="cta ghost" href="/">&#8592; Back to toomuch.dog</a>
+  <p class="sub">Ask in the group. Someone will walk you through it, and nobody there will pressure you to buy anything.</p>
+  <a class="btn ghost lg" href="/">&#8592; Back to toomuch.dog</a>
 </section>
 
 <footer>
+  Some links on this page are referral links. They cost you nothing and any rebate goes back into the project.
   $PIPPO is not affiliated with, endorsed by or connected to Robinhood, or to the National Disaster Search Dog Foundation.
   Network details are published by <a href="https://docs.robinhood.com/chain/add-network-to-wallet/" target="_blank" rel="noopener">Robinhood Chain documentation</a> &ndash; verify them there before adding any network.
-  Nothing on this page is financial advice.
+  Nothing here is financial advice.
 </footer>
 
 </div>
@@ -279,11 +276,28 @@
     var el = document.getElementById(b.getAttribute("data-t"));
     if(!el) return;
     navigator.clipboard.writeText(el.textContent.trim()).then(function(){
-      var old = b.textContent;
-      b.textContent = "Copied";
+      var old = b.textContent; b.textContent = "Copied";
       setTimeout(function(){ b.textContent = old; }, 1300);
     });
   });
+
+  var btn = document.getElementById("addnet"), msg = document.getElementById("addmsg");
+  if(btn){
+    btn.addEventListener("click", function(){
+      if(!window.ethereum){ msg.textContent = "No EVM wallet detected - add it manually below."; return; }
+      window.ethereum.request({
+        method: "wallet_addEthereumChain",
+        params: [{
+          chainId: "0x1237",
+          chainName: "Robinhood Chain",
+          nativeCurrency: { name: "Ether", symbol: "ETH", decimals: 18 },
+          rpcUrls: ["https://rpc.mainnet.chain.robinhood.com"],
+          blockExplorerUrls: ["https://robinhoodchain.blockscout.com"]
+        }]
+      }).then(function(){ msg.textContent = "Added."; })
+        .catch(function(){ msg.textContent = "Cancelled - or add it manually below."; });
+    });
+  }
 })();
 </script>
 </body>
