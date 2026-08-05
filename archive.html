@@ -25,86 +25,68 @@
     -webkit-font-smoothing:antialiased;
   }
   #map{position:absolute;inset:0}
+  .maplibregl-canvas{outline:none}
 
-  /* ---- top bar: title + count. nothing else. ---- */
   .bar{
     position:absolute;top:0;left:0;right:0;z-index:5;pointer-events:none;
-    padding:.9rem 1rem;display:flex;align-items:baseline;gap:.7rem;
-    background:linear-gradient(180deg,rgba(11,9,8,.92),rgba(11,9,8,0))
+    padding:.85rem 1rem 1.6rem;display:flex;align-items:baseline;gap:.65rem;
+    background:linear-gradient(180deg,rgba(11,9,8,.95),rgba(11,9,8,0))
   }
-  .bar h1{font-size:1rem;font-weight:800;letter-spacing:-.01em;pointer-events:auto}
+  .bar h1{font-size:.98rem;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
   .bar h1 em{font-style:normal;color:var(--warm)}
-  .bar .n{font-size:.75rem;font-weight:700;color:var(--dim);letter-spacing:.04em}
+  .bar .n{font-size:.72rem;font-weight:700;color:var(--dim);white-space:nowrap}
   .bar a{
     margin-left:auto;pointer-events:auto;color:var(--muted);text-decoration:none;
-    font-size:.76rem;font-weight:700;border:1px solid var(--line);
-    border-radius:999px;padding:.32rem .7rem
+    font-size:.74rem;font-weight:700;border:1px solid var(--line);
+    border-radius:999px;padding:.3rem .66rem;white-space:nowrap;background:rgba(11,9,8,.6)
   }
-  .bar a:hover{color:var(--warm);border-color:rgba(219,176,140,.5)}
+  @media(max-width:420px){ .bar .n{display:none} }
 
-  /* ---- pins ---- */
-  .pin{
-    width:38px;height:38px;border-radius:999px;cursor:pointer;
-    display:grid;place-items:center;font-weight:800;font-size:.92rem;
-    background:#1A1410;color:var(--warm-hi);
-    border:2px solid var(--warm);
-    box-shadow:0 3px 14px rgba(0,0,0,.55);
-    transition:transform .16s
-  }
-  .pin:hover{transform:scale(1.14)}
-  .pin.org{width:26px;height:26px;font-size:.7rem;border-color:rgba(219,176,140,.42);color:var(--muted);background:#141110}
-  .pin.lore{border-color:var(--copper);background:#1C1408;color:var(--copper)}
-
-  /* ---- card ---- */
   .sheet{
     position:absolute;left:0;right:0;bottom:0;z-index:10;
-    background:rgba(14,11,10,.97);backdrop-filter:blur(14px);
+    background:rgba(14,11,10,.98);backdrop-filter:blur(14px);
     border-top:1px solid var(--line);border-radius:20px 20px 0 0;
-    padding:1.15rem 1.15rem 1.5rem;
-    transform:translateY(105%);transition:transform .26s cubic-bezier(.22,1,.36,1);
-    max-height:80vh;overflow-y:auto
+    padding:.9rem 1.15rem 1.5rem;
+    transform:translateY(105%);transition:transform .28s cubic-bezier(.22,1,.36,1);
+    max-height:78vh;overflow-y:auto;will-change:transform
   }
   .sheet.on{transform:translateY(0)}
-  .sheet .grab{width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);margin:0 auto .9rem}
-  .sheet .top{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap;margin-bottom:.15rem}
-  .sheet h2{font-size:1.35rem;font-weight:800;letter-spacing:-.02em}
-  .sheet .place{font-size:.78rem;font-weight:700;color:var(--dim);letter-spacing:.02em}
-  .sheet .era{font-size:.72rem;color:var(--copper);font-weight:700}
-  .two{margin:.8rem 0 0;font-size:1.02rem;line-height:1.55}
-  .two b{display:block;color:var(--text);font-weight:600}
+  .grab{width:38px;height:4px;border-radius:99px;background:rgba(255,255,255,.18);margin:0 auto .85rem}
+  .shead{display:flex;gap:.85rem;align-items:center;margin-bottom:.15rem}
+  .shead img{width:56px;height:56px;border-radius:999px;object-fit:cover;border:2px solid var(--warm);flex:0 0 auto;display:none}
+  .shead img.on{display:block}
+  .shead .who{min-width:0}
+  .shead h2{font-size:1.3rem;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .shead h2 span{font-size:.68rem;color:var(--copper);font-weight:700;margin-left:.4rem}
+  .place{font-size:.76rem;font-weight:700;color:var(--dim);margin-top:.12rem}
+  .two{margin:.85rem 0 0;font-size:1rem;line-height:1.55}
+  .two b{display:block;font-weight:600}
   .two b + b{color:var(--warm-hi);margin-top:.35rem}
-  .tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.85rem}
-  .tags span{
-    font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
-    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.2rem .55rem
-  }
-  .acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1.05rem}
+  .tags{display:flex;gap:.35rem;flex-wrap:wrap;margin-top:.8rem}
+  .tags span{font-size:.63rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:.2rem .5rem}
+  .acts{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}
   .acts button,.acts a{
-    font:inherit;font-size:.8rem;font-weight:800;cursor:pointer;text-decoration:none;
-    border-radius:999px;padding:.52rem 1rem;border:1px solid var(--line);
+    font:inherit;font-size:.79rem;font-weight:800;cursor:pointer;text-decoration:none;
+    border-radius:999px;padding:.5rem .95rem;border:1px solid var(--line);
     background:transparent;color:var(--warm)
   }
   .acts .pri{background:var(--warm);color:#1A1208;border-color:var(--warm)}
-  .acts a:hover,.acts button:hover{border-color:rgba(219,176,140,.55)}
-  .more{
-    display:none;margin-top:1rem;padding-top:1rem;border-top:1px solid rgba(219,176,140,.14);
-    font-size:.9rem;line-height:1.72;color:var(--muted)
-  }
+  .more{display:none;margin-top:.95rem;padding-top:.95rem;border-top:1px solid rgba(219,176,140,.14);
+    font-size:.88rem;line-height:1.72;color:var(--muted)}
   .more.on{display:block}
-  .more .src{margin-top:.9rem;font-size:.74rem;color:var(--dim)}
+  .more .src{margin-top:.85rem;font-size:.72rem;color:var(--dim)}
   .more .src a{color:var(--muted)}
 
-  /* ---- legend ---- */
-  .key{
-    position:absolute;left:1rem;bottom:1rem;z-index:5;display:flex;gap:.9rem;
-    font-size:.7rem;font-weight:700;color:var(--dim);pointer-events:none
+  .hint{
+    position:absolute;left:50%;transform:translateX(-50%);bottom:1.1rem;z-index:4;
+    font-size:.72rem;font-weight:700;color:var(--dim);pointer-events:none;
+    background:rgba(11,9,8,.7);border:1px solid rgba(219,176,140,.14);
+    border-radius:999px;padding:.32rem .8rem;transition:opacity .3s
   }
-  .key i{display:inline-block;width:9px;height:9px;border-radius:99px;margin-right:.3rem;vertical-align:middle}
-  .key .d{background:var(--warm)} .key .o{background:rgba(219,176,140,.4)} .key .l{background:var(--copper)}
-  @media(max-width:560px){ .key{display:none} }
-
-  .maplibregl-ctrl-attrib{font-size:9px;background:rgba(0,0,0,.5)!important}
-  .maplibregl-ctrl-attrib a{color:#7A7168!important}
+  .hint.gone{opacity:0}
+  .maplibregl-ctrl-attrib{font-size:9px;background:rgba(0,0,0,.55)!important}
+  .maplibregl-ctrl-attrib a{color:#6F675E!important}
 </style>
 </head>
 <body>
@@ -117,19 +99,17 @@
   <a href="/">toomuch.dog</a>
 </div>
 
-<div class="key">
-  <span><i class="d"></i>dogs</span>
-  <span><i class="o"></i>where they came from</span>
-  <span><i class="l"></i>lore</span>
-</div>
+<div class="hint" id="hint">tap a dog</div>
 
 <div class="sheet" id="sheet">
   <div class="grab"></div>
-  <div class="top">
-    <h2 id="sName"></h2>
-    <span class="era" id="sEra"></span>
+  <div class="shead">
+    <img id="sImg" alt="">
+    <div class="who">
+      <h2 id="sName"></h2>
+      <div class="place" id="sPlace"></div>
+    </div>
   </div>
-  <div class="place" id="sPlace"></div>
   <div class="two" id="sTwo"></div>
   <div class="tags" id="sTags"></div>
   <div class="acts" id="sActs"></div>
@@ -140,204 +120,327 @@
 <script>
 (function(){
   "use strict";
+  var SDF = "https://www.searchdogfoundation.org/";
 
-  var DATA = [
-  {k:"lore",id:"hq",n:"Robinhood",p:"85 Willow Road, Menlo Park, California",lat:37.4530,lon:-122.1817,
-   a:"Named a conference room after a dog motto: Do Only Good Everyday.",
-   b:"Has acknowledged exactly three dogs. Two became billion dollar coins.",
-   t:["Lore","2015"],
-   m:"In 2015 Robinhood named a conference room at its Menlo Park office after the Dogecoin motto, Do Only Good Everyday. In March 2023 its official account replied to a photo of a scruffy terrier called Pippo with five words: Pippo we have a lot in common. Doge and Shiba both became billion dollar coins. Pippo got a reply and then nothing, for three years.",
-   s:"https://www.sec.gov/cgi-bin/browse-edgar?CIK=0001783879", sl:"SEC filings - address current July 2026"},
-
-  {k:"dog",id:"rip",n:"Rip",p:"Poplar, East London",lat:51.5085,lon:-0.0176,e:"1940-1946",
-   a:"A stray with no name, picked up off a bombed street by a Civil Defence squad.",
-   b:"Found buried survivors through the Blitz. Awarded the Dickin Medal in 1945.",
-   t:["Dickin Medal","Stray","WWII"],
-   m:"Rip was a mongrel found wandering after an air raid in Poplar, East London. A Civil Defence squad took him in. He had no training of any kind. He located many people buried in the rubble of the Blitz and is credited with saving lives that would otherwise have been lost. In 1945 he received the PDSA Dickin Medal, the highest award an animal can be given, often called the animals' Victoria Cross. He is the earliest documented example of the thing this whole archive is about: a dog nobody wanted, doing work nobody else could do.",
-   s:"https://www.pdsa.org.uk/what-we-do/animal-awards-programme/pdsa-dickin-medal", sl:"PDSA Dickin Medal roll of honour"},
-
-  {k:"dog",id:"barry",n:"Barry",p:"Great St Bernard Pass, Switzerland",lat:45.8690,lon:7.1706,e:"1800-1814",
-   a:"Lived on a mountain pass where travellers routinely froze to death.",
-   b:"Credited with saving more than forty of them. His body is still in Bern.",
-   t:["Historic","St Bernard"],
-   m:"Barry der Menschenretter - Barry the people rescuer - worked at the hospice on the Great St Bernard Pass, nearly 2,500 metres up. The canons there had used dogs to find lost travellers since the 1600s. Across roughly 200 years those dogs are credited with saving around 2,000 people. Barry alone is credited with more than forty. He was famous while still alive. After his death his coat was preserved and he remains on display at the Natural History Museum of Bern. The hospice has kept a dog named Barry ever since.",
-   s:"https://www.nmbe.ch/en/exhibitions/barry", sl:"Natural History Museum of Bern"},
-
-  {k:"dog",id:"bretagne",n:"Bretagne",p:"Cypress, Texas",lat:29.9691,lon:-95.6972,e:"1999-2016",
-   a:"Ground Zero was her first assignment ever. She was two years old.",
-   b:"Believed the last surviving 9/11 search dog. Firefighters saluted her casket.",
-   t:["9/11","Katrina","Golden Retriever"],
-   m:"Bretagne was trained from eight weeks old by Denise Corliss, a volunteer firefighter. Ground Zero was the first deployment of either of their careers. They worked there for ten days. She went on to Hurricanes Katrina, Rita and Ivan, retired at nine, and spent her later years as a reading dog at an elementary school, sitting with first graders who were too shy to read aloud. She is believed to have been the last surviving search dog from 9/11. When she was brought in to be euthanised at sixteen, firefighters and search and rescue workers lined the sidewalk and saluted. They saluted again when she was carried out, in a casket draped with a Texas flag.",
-   s:"https://en.wikipedia.org/wiki/Bretagne_(dog)", sl:"Wikipedia, citing NYT and Houston Chronicle"},
-
-  {k:"dog",id:"frida",n:"Frida",p:"Mexico City, Mexico",lat:19.4326,lon:-99.1332,e:"2009-2022",
-   a:"A Mexican Navy Labrador in goggles and boots. Fifty-five rescue operations.",
-   b:"Found twelve people alive in Haiti. Two cities built her a statue.",
-   t:["Mexican Navy","Haiti","Earthquake"],
-   m:"Frida worked for the Mexican Navy in protective goggles, harness and boots, trained to bark when she found someone alive. Her first deployment was the 2010 Haiti earthquake, where she located twelve survivors. She worked the Pemex Tower explosion, a landslide in Ecuador, and both of the 2017 Mexican earthquakes, which is when the country fell in love with her. The Navy records twelve lives saved and forty-three sets of remains recovered across fifty-five operations. She became a national icon, appeared in murals and comic books, and her boots were donated to a museum. Statues of her stand in Puebla and in Mexico City, where her ashes are interred at the base of one of them.",
-   s:"https://en.wikipedia.org/wiki/Frida_(dog)", sl:"Wikipedia, citing Reuters and SEMAR"},
-
-  {k:"dog",id:"luka",n:"Luka",p:"Tracy, California",lat:37.7397,lon:-121.4252,e:"2016-",
-   a:"Adopted and returned again and again. Too much dog for a normal family.",
-   b:"Fifteen deployments and counting. Hurricanes, collapses, explosions.",
-   t:["SDF","NY-TF2","Certified"],
-   m:"Luka was picked up as a stray by animal control in Tracy, California. He was adopted several times and returned every single time, because he was, in the shelter's words, too much dog for the average family to handle. An SDF recruiter recognised that the exact traits making him unadoptable were the traits that make a search dog. Certified in 2019 with New York Task Force 2, he has since deployed to Hurricane Dorian, a structure collapse in Greenwich, a building collapse in Dover, building explosions in Syracuse and Rochester, blizzard pre-staging on Long Island, and repeated missing person searches across New York State.",
-   s:"https://www.searchdogfoundation.org/luka-adam-leckonby/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"dingo",n:"Dingo",p:"Stockton, California",lat:37.9577,lon:-121.2908,e:"2024-",
-   a:"A stray in the heat, days from euthanasia in an overcrowded shelter.",
-   b:"A foster noticed he would not stop chasing a ball. Now he searches rubble.",
-   t:["SDF","In training","35 lbs"],
-   m:"A good samaritan found Dingo wandering a rural neighbourhood in brutal heat and brought him to the Stockton shelter. It was severely overcrowded and he was days away from being euthanised. One of the shelter's fosters noticed he was obsessed with playing ball and suggested they contact SDF. He got what they call a freedom flight. At 35 pounds he is small for the work, but trainers describe him as a natural with a phenomenal bark alert, jumping and spinning with joy any time a ball appears.",
-   s:"https://www.searchdogfoundation.org/dingo-joe-zakar/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"max",n:"Max",p:"Wetumpka, Alabama",lat:32.5432,lon:-86.2119,e:"2022-",
-   a:"Found wandering a neighbourhood. X-rays showed he had been shot with a pellet gun.",
-   b:"Now serves with San Francisco Fire. The shelter had called him a big love bug.",
-   t:["SDF","CA-TF3","Certified"],
-   m:"Max was found exploring a neighbourhood in Wetumpka, Alabama. The local shelter described him as a big love bug who adored playing ball, and an SDF recruiter noticed the same drive. During a routine medical screening after he was accepted, X-rays revealed he had at some point been shot with a pellet gun. He was paired with Samantha Mar of the San Francisco Fire Department, who says her first impression of him was that he was super goofy and full of energy.",
-   s:"https://www.searchdogfoundation.org/max-samantha-mar/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"mila",n:"Mila",p:"Kaysville, Utah",lat:41.0352,lon:-111.9386,e:"2017-",
-   a:"Her family advertised her for weeks. Nobody called. They took her to the shelter.",
-   b:"A recruiter saw the ad the same day. Six months later she was a search dog.",
-   t:["SDF","CA-TF5","Certified"],
-   m:"Mila was about a year old when her family listed her in a local Utah ad hoping to rehome her. After several weeks with no interest at all, they gave up and took her to the shelter. On that same day an SDF recruiter saw the ad and called. Her owners were delighted at the idea of her saving lives. She arrived at the training centre tail wagging and went from wild young dog to certified search and rescue canine in six months, which is exceptionally fast.",
-   s:"https://www.searchdogfoundation.org/search-team-catf5-mila-tyler-green/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"draco",n:"Draco",p:"Provo, Utah",lat:40.2338,lon:-111.6585,e:"2024-",
-   a:"Too much energy for an apartment. His owner put an ad in the local paper.",
-   b:"An SDF recruiter read the ad. Trainers called him a natural.",
-   t:["SDF","In training"],
-   m:"Draco was raised in an apartment in Provo, Utah. As he grew, his energy outpaced anything an apartment could absorb, and his owner placed him for adoption in the local newspaper. An SDF canine recruiter happened to see the ad and arranged an evaluation. During testing Draco made it obvious he wanted to work. A volunteer pilot flew him to the training centre. Trainers describe him as a quick study and a natural, who loves a loud bark alert to win his toy.",
-   s:"https://www.searchdogfoundation.org/draco-clint-schepe/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"chip",n:"Chip",p:"Lancaster, California",lat:34.6868,lon:-118.1542,e:"2023-",
-   a:"Picked up wandering a neighbourhood by Animal Control. No name, no owner.",
-   b:"Trained through a wildfire evacuation, living at a Girl Scout camp. LAFD now.",
-   t:["SDF","LAFD","Certified"],
-   m:"Chip was found wandering in Lancaster, California and taken to the local care center. Shelter volunteers noticed his ball focus and friendly nature, and after he aced every test they put him through, they contacted SDF. His early training coincided with the Mountain Fire evacuation, so he spent part of it living at a Girl Scout camp, which he treated as one long adventure. His handler Eric Ingstad, a Los Angeles City firefighter who now flies their helicopters, took one look and said: this one is going to be a handful.",
-   s:"https://www.searchdogfoundation.org/chip-eric-ingstad/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"nico",n:"Nico",p:"Santa Paula, California",lat:34.3542,lon:-119.0593,e:"2019-",
-   a:"Washed out of search training. Sent to a family home. Not ready, everyone agreed.",
-   b:"Came back years later a different dog. Now works human remains detection.",
-   t:["SDF","HRD","Second chance"],
-   m:"Nico was placed for adoption by a family who could not cope with his non-stop energy and obsession with fetch. SDF recruited him, but after several months of training he signalled he was not ready for the demands of disaster search. He moved into SDF's Lifetime Care programme and spent a few years in a family home. When he eventually came back, staff noticed something had changed: his drive had become unwavering and his confidence had soared. They pivoted his training to human remains detection, and he has thrived. His handler Mark Stevenson says the first day he met him, he was hooked.",
-   s:"https://www.searchdogfoundation.org/nico-mark-stevenson/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"greta",n:"Greta",p:"Truckee, California",lat:39.3280,lon:-120.1833,e:"2021-",
-   a:"A stray. The shelter posted her because she would not drop a tennis ball.",
-   b:"An SDF volunteer saw the post. Paired with a former White Sox player turned firefighter.",
-   t:["SDF","CA-TF2","Certified"],
-   m:"Greta was found as a stray and taken to the Humane Society of Truckee-Tahoe, where staff noticed her friendliness, confidence and total obsession with tennis balls. They mentioned all of it when they posted her on Facebook. An SDF volunteer saw the post and alerted the recruitment team, and the shelter reached out too. Trainers found her a sweet, spicy mix in a small package. She was paired with Arby Fields of California Task Force 2, who played professional baseball for the Chicago White Sox and the Seattle Mariners before becoming a firefighter.",
-   s:"https://www.searchdogfoundation.org/greta-arby-fields/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"leon",n:"Leon",p:"Tri-City, California",lat:37.5091,lon:-121.9358,e:"2024-",
-   a:"An escape artist who kept Houdini-ing out of the backyard looking for something to do.",
-   b:"Turned out the something was disaster search. He rocked it from the first day.",
-   t:["SDF","In training","Malinois mix"],
-   m:"Leon routinely figured out how to get himself out of an enclosed backyard, always looking for something to do. The shelter placed him with a local foster who happened to be a dog trainer experienced with working breeds. SDF asked two California Task Force 4 handlers to test him on rubble at their San Ramon site, and both were delighted. He proved a remarkably quick learner, balancing an intense work ethic on the pile with a soft side that loves a cuddle.",
-   s:"https://www.searchdogfoundation.org/leon-lee-culley/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"luka2",n:"Mattis",p:"Los Angeles, California",lat:34.0522,lon:-118.2437,e:"2018-",
-   a:"So obsessed with a rope toy he would not stop to eat or drink while it was in play.",
-   b:"Every trait that made him a bad pet made him a perfect search dog. Certified 2021.",
-   t:["SDF","CA-TF2","Certified"],
-   m:"Mattis was not a good fit for his family. He was friendly and good with kids and other dogs, but his energy and toy drive were relentless, and his owner's circumstances had changed. The family noted he was so obsessed with a rope toy that he would not stop to eat or drink as long as it was in play. That is a list of disqualifications for a pet and a list of qualifications for a search dog. A friend of the family contacted SDF. He was paired with a Los Angeles County firefighter-paramedic and achieved FEMA certification in October 2021.",
-   s:"https://www.searchdogfoundation.org/search-team-catf2-mattis-nick-medina/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"chirp",n:"Chirp",p:"Yreka, California",lat:41.7354,lon:-122.6344,e:"2020-",
-   a:"A stray. The shelter had just been sent a box of toys and a how-to-screen video by SDF.",
-   b:"They tried it on him on a whim. He passed. Virginia Task Force 2 now.",
-   t:["SDF","VA-TF2","Certified"],
-   m:"Chirp was found as a stray and placed with Rescue Ranch Adoption Center in Yreka, California. By coincidence the shelter had just received a gift box from SDF's recruitment team containing dog toys and instructional videos showing how to screen a dog for search potential. Staff used the toys, followed the video, and put Chirp through his paces. He passed. He gets his name from the squeaking sound he makes when he is excited about finding his hidden person.",
-   s:"https://www.searchdogfoundation.org/chirp-jeremy-demott/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"ruger",n:"Ruger",p:"Los Angeles, California",lat:34.0400,lon:-118.3000,e:"2019-",
-   a:"An elderly owner could not keep up with him. She refused to send him to a shelter.",
-   b:"She put him in the local paper instead. SDF recruiters found the ad.",
-   t:["SDF","CA-TF1","Certified"],
-   m:"Ruger was raised from a puppy by an elderly owner who eventually accepted she could not keep up with his energy. Rather than surrender him to an animal shelter, she placed him for adoption in a local paper, where SDF recruiters discovered him. Trainers say he brings 110 percent every time he is sent to search and that his determination is unmatched. On a field trip to a local park he wanted to bark and search for people there too.",
-   s:"https://www.searchdogfoundation.org/ruger-mark-stevenson/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"nala",n:"Nala",p:"Palmdale, California",lat:34.5794,lon:-118.1165,e:"2020-",
-   a:"Surrendered when her owners relocated and could not take her.",
-   b:"A rescue posted about her ball obsession. SDF called them within a day.",
-   t:["SDF","CA-TF1","Certified"],
-   m:"Nala was surrendered to a shelter in Palmdale by owners who were relocating and said they were not in a position to take her. Southern California Golden Retriever Rescue spotted her, recognised her friendly nature after a short interaction, and placed her with a foster family. When the rescue posted on Facebook about her obsession with a ball, SDF saw it and contacted them immediately. She is described as one of their most engaging dogs, who loves any chance to work.",
-   s:"https://www.searchdogfoundation.org/nala-ed-chea/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"bo",n:"Bo",p:"Taney County, Missouri",lat:36.6531,lon:-93.2185,e:"2023-",
-   a:"Small dog, six foot fence. He cleared it whenever he felt like it.",
-   b:"Now a headstrong urban search and rescue candidate with LA County Fire.",
-   t:["SDF","In training"],
-   m:"Bo entertained his evaluators with high-flying leaps into the air the second he was released to hunt for a toy. Trainers found that while he is on the smaller side, he has the hops to clear a six foot fence and a bark you can hear from a distance. Early training focused on channelling his arousal into a more focused state. He proved naturally confident on the rubble pile and a strong candidate for disaster search.",
-   s:"https://www.searchdogfoundation.org/bo-rebekah-drews/", sl:"Search Dog Foundation"},
-
-  {k:"dog",id:"echo",n:"Echo",p:"Tennessee",lat:35.5175,lon:-86.5804,e:"2019-",
+  var D = [
+  {id:"echo",n:"Echo",p:"Tennessee",lat:35.5175,lon:-86.5804,e:"2019-",img:"photos/echo.jpg",
    a:"Surrendered for having too much energy, then shipped a thousand miles north.",
    b:"A shelter director made one phone call. Fifth graders picked his new name.",
    t:["SDF","NY-TF2","Certified"],
-   m:"Echo was surrendered to a Tennessee shelter for having too much energy, then transported a thousand miles north because somebody hoped he would have better odds up there. A shelter director spotted what he was and made a phone call. He was a star student. A class of fifth graders at Miller Hill Elementary chose his new name - before that he had been called Lolo. He now deploys with New York Task Force 2.",
-   s:"https://www.searchdogfoundation.org/echo-brook-rowley/", sl:"Search Dog Foundation"},
+   m:"Echo was surrendered to a Tennessee shelter for having too much energy, then transported a thousand miles north because somebody hoped he would have better odds up there. A shelter director spotted what he was and made a phone call. He was a star student. A class of fifth graders at Miller Hill Elementary chose his new name - before that he had been called Lolo.",
+   s:SDF+"echo-brook-rowley/",sl:"Search Dog Foundation"},
 
-  {k:"org",id:"sdf",n:"National Disaster Search Dog Foundation",p:"Santa Paula, California",lat:34.3542,lon:-119.0593,
-   a:"A 145 acre training centre with simulated debris piles and a train wreck.",
-   b:"293 teams trained since 1996. America needs 450 and has about half.",
-   t:["Founded 1996","Nonprofit"],
-   m:"Founded by Wilma Melville, a retired schoolteacher who deployed to the Oklahoma City bombing in 1995 with her own search dog and saw how badly short the country was. She set a goal of 168 certified teams, one for every life lost in the bombing. SDF passed it in 2020. It is the only organisation in the United States that recruits rescued dogs, trains them professionally, and partners them with firefighters at no cost to their departments. It receives no government funding.",
-   s:"https://www.searchdogfoundation.org/faqs/", sl:"Search Dog Foundation FAQs"},
+  {id:"bond",n:"Bond",p:"Central Point, Oregon",lat:42.3762,lon:-122.9164,e:"2019-",img:"photos/bond.jpg",
+   a:"Raised to be a service dog with his littermate. Both rejected as too energetic.",
+   b:"The exact trait that disqualified him is the one the job requires. Turkey, 2023.",
+   t:["SDF","CA-TF2","Turkey / Syria"],
+   m:"Bond was raised alongside his littermate to become a service dog. Both were rejected for being too energetic to assist a person. In February 2023 he deployed to the 7.8 magnitude earthquake in Turkey and Syria with his handler J.P. Hilsabeck of LA County Fire.",
+   s:SDF+"search-team-catf2-bond-jp-hilsabeck/",sl:"Search Dog Foundation"},
 
-  {k:"org",id:"stockton",n:"Stockton Animal Services",p:"Stockton, California",lat:37.9500,lon:-121.3000,
-   a:"Severely overcrowded. Dogs there are sometimes days from being euthanised.",
-   b:"Dingo was one of them. A foster noticed him and made a call.",
-   t:["Shelter"], m:"", s:"https://www.searchdogfoundation.org/dingo-joe-zakar/", sl:"Search Dog Foundation"},
+  {id:"cole",n:"Cole",p:"SDF National Training Center",lat:34.3542,lon:-119.0593,e:"2012-2026",img:"photos/cole.jpg",
+   a:"Surrendered under the name Bouncer. A volunteer drove out to test him.",
+   b:"He did well on all the tests. Two decades later, a memorial.",
+   t:["SDF","In memory"],
+   m:"Cole was surrendered under the name Bouncer. A volunteer drove out to evaluate him and wrote back that he had done well on all the tests. He served a full career and died in 2026.",
+   s:SDF,sl:"Search Dog Foundation"},
 
-  {k:"org",id:"pdsa",n:"PDSA Dickin Medal",p:"United Kingdom",lat:52.4862,lon:-1.8904,
-   a:"Instituted 1943. The highest award an animal can receive. The animals' Victoria Cross.",
-   b:"Awarded 75 times. Thirty-eight of them to dogs.",
-   t:["Register","Since 1943"],
-   m:"Established by Maria Dickin, founder of the People's Dispensary for Sick Animals, to recognise animals showing conspicuous gallantry or devotion to duty while serving with armed forces or civil emergency services. Recipients include Rip, the stray who worked the Blitz, and Apollo, who received the medal on behalf of every search and rescue dog at Ground Zero and the Pentagon.",
-   s:"https://www.pdsa.org.uk/what-we-do/animal-awards-programme/pdsa-dickin-medal", sl:"PDSA"}
+  {id:"keila",n:"Keila",p:"Redmond, Oregon",lat:44.2726,lon:-121.1739,e:"2013-2026",img:"photos/keila.jpg",
+   a:"Not even listed for adoption. Pulled off the floor for being too driven for a home.",
+   b:"Her first call was a missing woman with dementia. Found unharmed.",
+   t:["SDF","NY-TF2","Memorial Wall"],
+   m:"Keila was never listed for adoption at all. A behaviourist pulled her from the shelter floor because she was too driven for any normal household. The recruiter took one look and said she would be dynamite. Days into a two week handler course she made it crystal clear which human she wanted. Her first call was a missing woman with dementia, found unharmed. Her name is on the Canine Memorial Wall in Santa Paula.",
+   s:SDF+"keila-2013-2026/",sl:"Search Dog Foundation"},
+
+  {id:"lennie",n:"Lennie",p:"Tooele, Utah",lat:40.5308,lon:-112.2983,e:"2018-",img:"photos/lennie.jpg",
+   a:"Ran loose through a neighbourhood for a week. Animal control could not catch him.",
+   b:"He eventually got in the truck on his own terms. Handed a tennis ball, they knew.",
+   t:["SDF","CA-TF8","Certified"],
+   m:"Lennie evaded animal control for a week before deciding, on his own terms, to hop into the truck. They handed him a tennis ball at the shelter and knew instantly. He was paired with Alma Lowry of San Diego Fire, who was told at sixteen that girls do not do that and has been a firefighter since 1992. He escaped a wire kennel and a plastic crate in his first week home; her son named the steel one Alcatraz.",
+   s:SDF+"lennie-alma-lowry/",sl:"Search Dog Foundation"},
+
+  {id:"emmett",n:"Emmett",p:"Medford, Oregon",lat:42.3265,lon:-122.8756,e:"2018-",img:"photos/emmett.jpg",
+   a:"Picked up as a stray. A pit bull mix, the breed most likely to be put down.",
+   b:"Brave as a lion and strong as a bear, they said. LAFD now.",
+   t:["SDF","CA-TF1","LAFD"],
+   m:"Emmett was picked up as a stray. A pit bull mix, the breed most likely to be euthanised in an American shelter. Trainers described him as brave as a lion and strong as a bear, and he moved through every class in record time. After their first search together he leaned in and licked Kristine Priebe of LAFD across the face, and she hoped from then on it would be him.",
+   s:SDF+"emmett-kristine-priebe/",sl:"Search Dog Foundation"},
+
+  {id:"barney",n:"Barney",p:"Waverly, Iowa",lat:42.7261,lon:-92.4746,e:"2019-",img:"photos/barney.jpg",
+   a:"Washed out of assistance training. The notes: toy obsession, no natural off-switch.",
+   b:"Loud, boisterous, wild and driven. Pre-deployed for Hurricane Milton.",
+   t:["SDF","CA-TF3","Hurricane Milton"],
+   m:"Barney washed out of assistance dog training. The notes said toy obsession and no natural off-switch. Trainers called him loud, boisterous, wild and driven, intense in all the best ways, and said playing with him was a full contact sport. He was paired with Lauren Canning of San Francisco Fire, who brought home a new baby and a young search dog in the same year.",
+   s:SDF+"barney-lauren-canning/",sl:"Search Dog Foundation"},
+
+  {id:"dee",n:"Dee",p:"New England",lat:42.3601,lon:-71.0589,e:"2018-",img:"photos/dee.jpg",
+   a:"Bold and boisterous. The elderly couple who owned her found her too much to live with.",
+   b:"She passed every screening test easily. Santa Barbara County Fire now.",
+   t:["SDF","CA-TF2","Certified"],
+   m:"Dee is described by trainers as bold and boisterous. That drive proved too much for the elderly couple who owned her, and they donated her to SDF. She passed the screening tests easily and made the cross-country drive from New England to Southern California. She is the third search dog for Captain Eric Gray of Santa Barbara County Fire, after Riley and Waffles.",
+   s:SDF+"dee-eric-gray/",sl:"Search Dog Foundation"},
+
+  {id:"rip",n:"Rip",p:"Poplar, East London",lat:51.5085,lon:-0.0176,e:"1940-1946",
+   a:"A stray with no name, picked up off a bombed street by a Civil Defence squad.",
+   b:"Found buried survivors through the Blitz. Awarded the Dickin Medal in 1945.",
+   t:["Dickin Medal","Stray","WWII"],
+   m:"Rip was a mongrel found wandering after an air raid in Poplar, East London. A Civil Defence squad took him in. He had no training of any kind. He located many people buried in the rubble of the Blitz. In 1945 he received the PDSA Dickin Medal, often called the animals' Victoria Cross. He is the earliest documented example of the thing this archive is about: a dog nobody wanted, doing work nobody else could do.",
+   s:"https://www.pdsa.org.uk/what-we-do/animal-awards-programme/pdsa-dickin-medal",sl:"PDSA Dickin Medal roll of honour"},
+
+  {id:"barry",n:"Barry",p:"Great St Bernard Pass, Switzerland",lat:45.8690,lon:7.1706,e:"1800-1814",
+   a:"Lived on a mountain pass where travellers routinely froze to death.",
+   b:"Credited with saving more than forty of them. His body is still in Bern.",
+   t:["Historic","St Bernard"],
+   m:"Barry der Menschenretter - Barry the people rescuer - worked at the hospice on the Great St Bernard Pass, nearly 2,500 metres up. Across roughly 200 years the hospice dogs are credited with saving around 2,000 people. Barry alone is credited with more than forty. He was famous while still alive. His coat was preserved and he remains on display at the Natural History Museum of Bern. The hospice has kept a dog named Barry ever since.",
+   s:"https://www.nmbe.ch/en/exhibitions/barry",sl:"Natural History Museum of Bern"},
+
+  {id:"bretagne",n:"Bretagne",p:"Cypress, Texas",lat:29.9691,lon:-95.6972,e:"1999-2016",
+   a:"Ground Zero was her first assignment ever. She was two years old.",
+   b:"Believed the last surviving 9/11 search dog. Firefighters saluted her casket.",
+   t:["9/11","Katrina","Golden Retriever"],
+   m:"Bretagne was trained from eight weeks old by Denise Corliss, a volunteer firefighter. Ground Zero was the first deployment of either of their careers, and they worked there for ten days. She went on to Hurricanes Katrina, Rita and Ivan, retired at nine, and spent her later years as a reading dog at an elementary school, sitting with first graders too shy to read aloud. She is believed to have been the last surviving search dog from 9/11. When she was brought in to be euthanised at sixteen, firefighters lined the sidewalk and saluted. They saluted again when she was carried out, in a casket draped with a Texas flag.",
+   s:"https://en.wikipedia.org/wiki/Bretagne_(dog)",sl:"Wikipedia, citing NYT and Houston Chronicle"},
+
+  {id:"frida",n:"Frida",p:"Mexico City, Mexico",lat:19.4326,lon:-99.1332,e:"2009-2022",
+   a:"A Mexican Navy Labrador in goggles and boots. Fifty-five rescue operations.",
+   b:"Found twelve people alive in Haiti. Two cities built her a statue.",
+   t:["Mexican Navy","Haiti","Earthquake"],
+   m:"Frida worked for the Mexican Navy in protective goggles, harness and boots, trained to bark when she found someone alive. Her first deployment was the 2010 Haiti earthquake, where she located twelve survivors. She worked the Pemex Tower explosion, a landslide in Ecuador, and both 2017 Mexican earthquakes. The Navy records twelve lives saved and forty-three sets of remains recovered across fifty-five operations. Statues of her stand in Puebla and Mexico City, where her ashes are interred at the base of one.",
+   s:"https://en.wikipedia.org/wiki/Frida_(dog)",sl:"Wikipedia, citing Reuters and SEMAR"},
+
+  {id:"luka",n:"Luka",p:"Tracy, California",lat:37.7397,lon:-121.4252,e:"2016-",
+   a:"Adopted and returned again and again. Too much dog for a normal family.",
+   b:"Fifteen deployments and counting. Hurricanes, collapses, explosions.",
+   t:["SDF","NY-TF2","Certified"],
+   m:"Luka was picked up as a stray by animal control in Tracy, California. He was adopted several times and returned every time, because he was, in the shelter's words, too much dog for the average family to handle. Certified in 2019 with New York Task Force 2, he has since deployed to Hurricane Dorian, a structure collapse in Greenwich, a building collapse in Dover, building explosions in Syracuse and Rochester, blizzard pre-staging on Long Island, and repeated missing person searches across New York State.",
+   s:SDF+"luka-adam-leckonby/",sl:"Search Dog Foundation"},
+
+  {id:"dingo",n:"Dingo",p:"Stockton, California",lat:37.9577,lon:-121.2908,e:"2024-",
+   a:"A stray in the heat, days from euthanasia in an overcrowded shelter.",
+   b:"A foster noticed he would not stop chasing a ball. Now he searches rubble.",
+   t:["SDF","In training","35 lbs"],
+   m:"A good samaritan found Dingo wandering a rural neighbourhood in brutal heat and brought him to the Stockton shelter. It was severely overcrowded and he was days from being euthanised. One of the shelter's fosters noticed he was obsessed with playing ball and suggested they contact SDF. At 35 pounds he is small for the work, but trainers describe him as a natural with a phenomenal bark alert.",
+   s:SDF+"dingo-joe-zakar/",sl:"Search Dog Foundation"},
+
+  {id:"max",n:"Max",p:"Wetumpka, Alabama",lat:32.5432,lon:-86.2119,e:"2022-",
+   a:"Found wandering a neighbourhood. X-rays showed he had been shot with a pellet gun.",
+   b:"Now serves with San Francisco Fire. The shelter had called him a big love bug.",
+   t:["SDF","CA-TF3","Certified"],
+   m:"Max was found exploring a neighbourhood in Wetumpka, Alabama. The local shelter described him as a big love bug who adored playing ball. During a routine medical screening after he was accepted, X-rays revealed he had at some point been shot with a pellet gun.",
+   s:SDF+"max-samantha-mar/",sl:"Search Dog Foundation"},
+
+  {id:"mila",n:"Mila",p:"Kaysville, Utah",lat:41.0352,lon:-111.9386,e:"2017-",
+   a:"Her family advertised her for weeks. Nobody called. They took her to the shelter.",
+   b:"A recruiter saw the ad the same day. Six months later she was a search dog.",
+   t:["SDF","CA-TF5","Certified"],
+   m:"Mila was about a year old when her family listed her in a local Utah ad hoping to rehome her. After several weeks with no interest at all, they gave up and took her to the shelter. On that same day an SDF recruiter saw the ad and called. She went from wild young dog to certified search and rescue canine in six months, which is exceptionally fast.",
+   s:SDF+"search-team-catf5-mila-tyler-green/",sl:"Search Dog Foundation"},
+
+  {id:"draco",n:"Draco",p:"Provo, Utah",lat:40.2338,lon:-111.6585,e:"2024-",
+   a:"Too much energy for an apartment. His owner put an ad in the local paper.",
+   b:"An SDF recruiter read the ad. Trainers called him a natural.",
+   t:["SDF","In training"],
+   m:"Draco was raised in an apartment in Provo. As he grew, his energy outpaced anything an apartment could absorb, and his owner placed him for adoption in the local newspaper. A recruiter happened to see the ad. During testing Draco made it obvious he wanted to work. A volunteer pilot flew him to the training centre.",
+   s:SDF+"draco-clint-schepe/",sl:"Search Dog Foundation"},
+
+  {id:"chip",n:"Chip",p:"Lancaster, California",lat:34.6868,lon:-118.1542,e:"2023-",
+   a:"Picked up wandering by Animal Control. No name, no owner.",
+   b:"Trained through a wildfire evacuation, living at a Girl Scout camp. LAFD now.",
+   t:["SDF","LAFD","Certified"],
+   m:"Chip was found wandering in Lancaster and taken to the local care center. Volunteers noticed his ball focus and friendly nature, and after he aced every test they contacted SDF. His early training coincided with the Mountain Fire evacuation, so he spent part of it living at a Girl Scout camp, which he treated as one long adventure.",
+   s:SDF+"chip-eric-ingstad/",sl:"Search Dog Foundation"},
+
+  {id:"nico",n:"Nico",p:"Santa Paula, California",lat:34.3442,lon:-119.0693,e:"2019-",
+   a:"Washed out of search training. Sent to a family home. Not ready, everyone agreed.",
+   b:"Came back years later a different dog. Now works human remains detection.",
+   t:["SDF","HRD","Second chance"],
+   m:"Nico was placed for adoption by a family who could not cope with his non-stop energy. SDF recruited him, but after several months he signalled he was not ready for the demands of disaster search. He moved into SDF's Lifetime Care programme and spent a few years in a family home. When he eventually came back, staff noticed his drive had become unwavering and his confidence had soared. They pivoted him to human remains detection, and he has thrived.",
+   s:SDF+"nico-mark-stevenson/",sl:"Search Dog Foundation"},
+
+  {id:"greta",n:"Greta",p:"Truckee, California",lat:39.3280,lon:-120.1833,e:"2021-",
+   a:"A stray. The shelter posted her because she would not drop a tennis ball.",
+   b:"An SDF volunteer saw the post. Paired with an ex-White Sox player turned firefighter.",
+   t:["SDF","CA-TF2","Certified"],
+   m:"Greta was found as a stray and taken to the Humane Society of Truckee-Tahoe, where staff noticed her friendliness, confidence and total obsession with tennis balls, and mentioned all of it when they posted her on Facebook. An SDF volunteer saw the post. She was paired with Arby Fields of California Task Force 2, who played professional baseball for the Chicago White Sox and Seattle Mariners before becoming a firefighter.",
+   s:SDF+"greta-arby-fields/",sl:"Search Dog Foundation"},
+
+  {id:"leon",n:"Leon",p:"Fremont, California",lat:37.5091,lon:-121.9358,e:"2024-",
+   a:"An escape artist who kept Houdini-ing out of the yard looking for something to do.",
+   b:"Turned out the something was disaster search. He rocked it from day one.",
+   t:["SDF","In training"],
+   m:"Leon routinely figured out how to get himself out of an enclosed backyard, always looking for something to do. The shelter placed him with a foster who happened to be a dog trainer experienced with working breeds. Two California Task Force 4 handlers tested him on rubble at their San Ramon site and both were delighted.",
+   s:SDF+"leon-lee-culley/",sl:"Search Dog Foundation"},
+
+  {id:"chirp",n:"Chirp",p:"Yreka, California",lat:41.7354,lon:-122.6344,e:"2020-",
+   a:"A stray. The shelter had just been sent a box of toys and a how-to-screen video.",
+   b:"They tried it on him on a whim. He passed. Virginia Task Force 2 now.",
+   t:["SDF","VA-TF2","Certified"],
+   m:"Chirp was found as a stray and placed with Rescue Ranch in Yreka. By coincidence the shelter had just received a gift box from SDF containing dog toys and instructional videos showing how to screen a dog for search potential. Staff used the toys, followed the video, and put Chirp through his paces. He passed. He is named for the squeaking sound he makes when excited about finding his hidden person.",
+   s:SDF+"chirp-jeremy-demott/",sl:"Search Dog Foundation"},
+
+  {id:"ruger",n:"Ruger",p:"Los Angeles, California",lat:34.0400,lon:-118.3000,e:"2019-",
+   a:"An elderly owner could not keep up. She refused to send him to a shelter.",
+   b:"She put him in the local paper instead. Recruiters found the ad.",
+   t:["SDF","CA-TF1","Certified"],
+   m:"Ruger was raised from a puppy by an elderly owner who eventually accepted she could not keep up with his energy. Rather than surrender him to a shelter she placed him for adoption in a local paper, where SDF recruiters found him. Trainers say he brings 110 percent every time and his determination is unmatched. On a field trip to a park he wanted to bark and search for people there too.",
+   s:SDF+"ruger-mark-stevenson/",sl:"Search Dog Foundation"},
+
+  {id:"nala",n:"Nala",p:"Palmdale, California",lat:34.5794,lon:-118.1165,e:"2020-",
+   a:"Surrendered when her owners relocated and could not take her.",
+   b:"A rescue posted about her ball obsession. SDF called them within a day.",
+   t:["SDF","CA-TF1","Certified"],
+   m:"Nala was surrendered to a shelter in Palmdale by owners who were relocating. Southern California Golden Retriever Rescue spotted her and placed her with a foster family. When the rescue posted on Facebook about her obsession with a ball, SDF saw it and contacted them immediately. She is described as one of their most engaging dogs.",
+   s:SDF+"nala-ed-chea/",sl:"Search Dog Foundation"},
+
+  {id:"mattis",n:"Mattis",p:"Los Angeles, California",lat:34.0722,lon:-118.2637,e:"2018-",
+   a:"So obsessed with a rope toy he would not stop to eat or drink while it was in play.",
+   b:"Every trait that made him a bad pet made him a perfect search dog.",
+   t:["SDF","CA-TF2","Certified"],
+   m:"Mattis was not a good fit for his family. Friendly and good with kids and other dogs, but relentless, and his owner's circumstances had changed. The family noted he was so obsessed with a rope toy he would not stop to eat or drink while it was in play. That is a list of disqualifications for a pet and a list of qualifications for a search dog.",
+   s:SDF+"search-team-catf2-mattis-nick-medina/",sl:"Search Dog Foundation"},
+
+  {id:"bo",n:"Bo",p:"Taney County, Missouri",lat:36.6531,lon:-93.2185,e:"2023-",
+   a:"Small dog, six foot fence. He cleared it whenever he felt like it.",
+   b:"Now a headstrong urban search and rescue candidate with LA County Fire.",
+   t:["SDF","In training"],
+   m:"Bo entertained his evaluators with high-flying leaps the second he was released to hunt for a toy. Trainers found that while he is on the smaller side, he has the hops to clear a six foot fence and a bark you can hear from a distance. Early training focused on channelling that arousal into a more focused state.",
+   s:SDF+"bo-rebekah-drews/",sl:"Search Dog Foundation"},
+
+  {id:"hq",n:"Robinhood",p:"85 Willow Road, Menlo Park",lat:37.4530,lon:-122.1817,e:"lore",
+   a:"Named a conference room after a dog motto: Do Only Good Everyday.",
+   b:"Has acknowledged exactly three dogs. Two became billion dollar coins.",
+   t:["Lore"],
+   m:"In 2015 Robinhood named a conference room at its Menlo Park office after the Dogecoin motto, Do Only Good Everyday. In March 2023 its official account replied to a photo of a scruffy terrier called Pippo with five words: Pippo we have a lot in common. Doge and Shiba both became billion dollar coins. Pippo got a reply and then nothing, for three years.",
+   s:"https://www.sec.gov/cgi-bin/browse-edgar?CIK=0001783879",sl:"SEC filings, address current July 2026"},
+
+  {id:"sdf",n:"Search Dog Foundation",p:"Santa Paula, California",lat:34.3642,lon:-119.0493,e:"est. 1996",
+   a:"Founded by a retired schoolteacher who deployed to the Oklahoma City bombing.",
+   b:"She set a goal of 168 teams, one per life lost. They passed it in 2020.",
+   t:["Nonprofit","145 acres"],
+   m:"Wilma Melville deployed to the Oklahoma City bombing in 1995 with her own search dog and saw how badly short the country was. She founded SDF the following year and set a goal of 168 certified teams, one for every life lost in the bombing. They passed it in 2020. SDF is the only organisation in the United States that recruits rescued dogs, trains them professionally, and partners them with firefighters at no cost to their departments. It receives no government funding. America needs an estimated 450 certified teams and has roughly half that.",
+   s:SDF+"faqs/",sl:"Search Dog Foundation FAQs"}
   ];
 
-  var DOGS = DATA.filter(function(d){ return d.k === "dog"; });
-  document.getElementById("count").textContent = DOGS.length + " dogs \u00b7 " + DATA.length + " places";
+  var byId = {};
+  D.forEach(function(d){ byId[d.id] = d; });
+  document.getElementById("count").textContent =
+    D.filter(function(d){return d.e!=="lore"&&d.id!=="sdf";}).length + " dogs";
 
   var map = new maplibregl.Map({
     container: "map",
-    style: {
-      version: 8,
-      sources: { c: {
-        type: "raster", tileSize: 256,
-        tiles: ["https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
-                "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
-                "https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"],
-        attribution: '&copy; OpenStreetMap &copy; CARTO'
-      }},
-      layers: [{ id: "c", type: "raster", source: "c" }]
+    style: { version: 8,
+      sources: { c: { type:"raster", tileSize:256,
+        tiles:["https://a.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
+               "https://b.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png",
+               "https://c.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}.png"],
+        attribution:'&copy; OpenStreetMap &copy; CARTO' }},
+      layers:[{ id:"c", type:"raster", source:"c" }]
     },
-    center: [-40, 38], zoom: 1.7, minZoom: 1.2, maxZoom: 12, attributionControl: true
+    center:[-60,36], zoom:1.9, minZoom:1.3, maxZoom:11,
+    renderWorldCopies:false, fadeDuration:0, attributionControl:true
   });
-  map.addControl(new maplibregl.NavigationControl({ showCompass: false }), "bottom-right");
+  map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
+  map.dragRotate.disable();
+  map.touchZoomRotate.disableRotation();
+
+  /* build a circular icon: photo if we have one, otherwise a letter */
+  function makeIcon(d, cb){
+    var S = 104, r = S/2 - 5;
+    var cv = document.createElement("canvas"); cv.width = cv.height = S;
+    var x = cv.getContext("2d");
+    function ring(){
+      x.beginPath(); x.arc(S/2,S/2,r,0,6.2832);
+      x.lineWidth = 5; x.strokeStyle = d.e === "lore" || d.id === "sdf" ? "#C98E49" : "#DBB08C"; x.stroke();
+    }
+    function letter(){
+      x.beginPath(); x.arc(S/2,S/2,r,0,6.2832); x.closePath();
+      x.fillStyle = "#1A1410"; x.fill();
+      x.fillStyle = "#F0D9BE"; x.font = "800 40px Inter,sans-serif";
+      x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText(d.n.charAt(0), S/2, S/2 + 2);
+      ring(); cb(x.getImageData(0,0,S,S));
+    }
+    if (!d.img) return letter();
+    var im = new Image();
+    im.onload = function(){
+      x.save();
+      x.beginPath(); x.arc(S/2,S/2,r,0,6.2832); x.closePath(); x.clip();
+      var sc = Math.max(S/im.width, S/im.height);
+      var w = im.width*sc, h = im.height*sc;
+      x.drawImage(im, (S-w)/2, (S-h)/2, w, h);
+      x.restore(); ring();
+      cb(x.getImageData(0,0,S,S));
+    };
+    im.onerror = letter;
+    im.src = d.img;
+  }
+
+  map.on("load", function(){
+    var pending = D.length;
+    D.forEach(function(d){
+      makeIcon(d, function(data){
+        try { map.addImage("i_" + d.id, data); } catch(e){}
+        if (--pending === 0) build();
+      });
+    });
+  });
+
+  function build(){
+    map.addSource("pts", {
+      type:"geojson", cluster:true, clusterMaxZoom:5, clusterRadius:52,
+      data:{ type:"FeatureCollection", features: D.map(function(d){
+        return { type:"Feature", properties:{ id:d.id },
+                 geometry:{ type:"Point", coordinates:[d.lon,d.lat] } };
+      })}
+    });
+
+    map.addLayer({ id:"cl", type:"circle", source:"pts", filter:["has","point_count"],
+      paint:{ "circle-color":"#1A1410",
+              "circle-radius":["step",["get","point_count"],22,4,28,8,34],
+              "circle-stroke-width":3, "circle-stroke-color":"#DBB08C" }});
+    map.addLayer({ id:"cl-n", type:"symbol", source:"pts", filter:["has","point_count"],
+      layout:{ "text-field":["get","point_count_abbreviated"], "text-size":15,
+               "text-font":["Open Sans Bold"], "text-allow-overlap":true },
+      paint:{ "text-color":"#F0D9BE" }});
+    map.addLayer({ id:"pt", type:"symbol", source:"pts", filter:["!",["has","point_count"]],
+      layout:{ "icon-image":["concat","i_",["get","id"]],
+               "icon-size":0.42, "icon-allow-overlap":true }});
+
+    map.on("click","cl",function(e){
+      var f = map.queryRenderedFeatures(e.point,{layers:["cl"]})[0];
+      map.getSource("pts").getClusterExpansionZoom(f.properties.cluster_id).then(function(z){
+        map.easeTo({ center:f.geometry.coordinates, zoom:z, duration:520 });
+      });
+    });
+    map.on("click","pt",function(e){ open(byId[e.features[0].properties.id]); hideHint(); });
+    ["cl","pt"].forEach(function(l){
+      map.on("mouseenter",l,function(){ map.getCanvas().style.cursor="pointer"; });
+      map.on("mouseleave",l,function(){ map.getCanvas().style.cursor=""; });
+    });
+    map.on("click", function(e){
+      if (!map.queryRenderedFeatures(e.point,{layers:["cl","pt"]}).length)
+        document.getElementById("sheet").classList.remove("on");
+    });
+  }
+
+  var hint = document.getElementById("hint");
+  function hideHint(){ hint.classList.add("gone"); }
+  setTimeout(hideHint, 6000);
 
   var sheet = document.getElementById("sheet");
   function open(d){
-    document.getElementById("sName").textContent = d.n;
-    document.getElementById("sEra").textContent = d.e || "";
+    if (!d) return;
+    var im = document.getElementById("sImg");
+    if (d.img) { im.src = d.img; im.className = "on"; } else { im.className = ""; }
+    document.getElementById("sName").innerHTML = d.n + (d.e ? '<span>'+d.e+'</span>' : "");
     document.getElementById("sPlace").textContent = d.p;
-    document.getElementById("sTwo").innerHTML = "<b>" + d.a + "</b><b>" + d.b + "</b>";
-    document.getElementById("sTags").innerHTML = (d.t||[]).map(function(x){ return "<span>"+x+"</span>"; }).join("");
+    document.getElementById("sTwo").innerHTML = "<b>"+d.a+"</b><b>"+d.b+"</b>";
+    document.getElementById("sTags").innerHTML = (d.t||[]).map(function(x){return "<span>"+x+"</span>";}).join("");
     var more = document.getElementById("sMore");
     more.className = "more";
-    more.innerHTML = (d.m ? d.m : "") +
-      '<div class="src">Source: <a href="'+d.s+'" target="_blank" rel="noopener">'+(d.sl||"link")+'</a></div>';
-    var acts = document.getElementById("sActs");
-    acts.innerHTML = "";
+    more.innerHTML = (d.m||"") + '<div class="src">Source: <a href="'+d.s+'" target="_blank" rel="noopener">'+(d.sl||"link")+'</a></div>';
+    var acts = document.getElementById("sActs"); acts.innerHTML = "";
     if (d.m) {
-      var b = document.createElement("button");
-      b.className = "pri"; b.textContent = "Full story";
+      var b = document.createElement("button"); b.className="pri"; b.textContent="Full story";
       b.addEventListener("click", function(){
         more.classList.toggle("on");
         b.textContent = more.classList.contains("on") ? "Less" : "Full story";
@@ -345,21 +448,10 @@
       acts.appendChild(b);
     }
     var a = document.createElement("a");
-    a.href = d.s; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Source \u2192";
+    a.href=d.s; a.target="_blank"; a.rel="noopener"; a.textContent="Source \u2192";
     acts.appendChild(a);
     sheet.classList.add("on");
   }
-  map.on("click", function(){ sheet.classList.remove("on"); });
-
-  DATA.forEach(function(d){
-    if (typeof d.lat !== "number" || typeof d.lon !== "number") return;
-    var el = document.createElement("div");
-    el.className = "pin" + (d.k === "org" ? " org" : d.k === "lore" ? " lore" : "");
-    el.textContent = d.n.charAt(0);
-    el.title = d.n;
-    el.addEventListener("click", function(ev){ ev.stopPropagation(); open(d); });
-    new maplibregl.Marker({ element: el }).setLngLat([d.lon, d.lat]).addTo(map);
-  });
 })();
 </script>
 </body>
