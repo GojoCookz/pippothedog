@@ -291,6 +291,18 @@
   .step h4{font-size:1rem;font-weight:800}
   .step p{color:var(--muted);font-size:.85rem;line-height:1.5}
 
+  /* compact replacements for the gutted blocks */
+  .origin-line{
+    max-width:62ch;margin:0 auto;text-align:center;font-size:.98rem;line-height:1.7;
+    color:#A99B89
+  }
+  .origin-line b{color:#F2E9DC;font-weight:700}
+  .origin-line a{color:#DBB08C;font-weight:700;white-space:nowrap}
+  .cause-line{
+    max-width:60ch;font-size:1.02rem;line-height:1.75;color:#A99B89;margin:1.1rem 0 2.2rem
+  }
+  .cause-line b{color:#F0D9BE;font-weight:800}
+
   /* hall of fame deck controls */
   .deck-nav{
     display:flex;align-items:center;gap:.7rem;margin:.2rem auto 1.6rem;
@@ -1968,72 +1980,15 @@ nav .links a{white-space:nowrap}
 
 <!-- the origin tweet: static card, no third-party JS -->
 <section class="origin reveal">
-  <span class="eyebrow">The whole reason this exists</span>
-  <a class="rh-tweet" href="https://x.com/RobinhoodApp/status/1641821420815794176" target="_blank" rel="noopener">
-    <div class="rh-head">
-      <span class="rh-av" aria-hidden="true">R</span>
-      <span class="rh-who">
-        <b>Robinhood<svg class="rh-vf" viewBox="0 0 22 22" aria-label="Verified"><path d="M20.4 11c0-1.1-.6-2.1-1.5-2.6.2-1-.1-2.1-.9-2.9-.8-.8-1.9-1.1-2.9-.9C14.6 3.7 13.6 3 12.5 3h-3C8.4 3 7.4 3.7 6.9 4.6c-1-.2-2.1.1-2.9.9-.8.8-1.1 1.9-.9 2.9C2.2 8.9 1.6 9.9 1.6 11s.6 2.1 1.5 2.6c-.2 1 .1 2.1.9 2.9.8.8 1.9 1.1 2.9.9.5.9 1.5 1.6 2.6 1.6h3c1.1 0 2.1-.7 2.6-1.6 1 .2 2.1-.1 2.9-.9.8-.8 1.1-1.9.9-2.9.9-.5 1.5-1.5 1.5-2.6zm-4.9-1.9-4.6 6.1c-.2.2-.4.4-.7.4s-.5-.1-.7-.3l-2.6-2.6.6-.6 2.6 2.2 4.6-5.8.8.6z"/></svg></b>
-        <span>@RobinhoodApp</span>
-      </span>
-      <svg class="rh-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.9 1.2h3.7l-8.1 9.2L24 22.8h-7.4l-5.8-7.6-6.7 7.6H.4l8.6-9.9L0 1.2h7.6l5.2 6.9ZM17.6 20.6h2L6.5 3.3H4.3Z"/></svg>
-    </div>
-    <p class="rh-body"><b>Pippo we have a lot in common.</b></p>
-    <p class="rh-sub">Use your #RobinhoodCashCard at @Allbirds and get 5% cash back into your Robinhood spending account.</p>
-    <p class="rh-date">31 March 2023 &middot; View on X &#8594;</p>
-  </a>
-  <p class="origin-note">They said it first. We just took it seriously.</p>
+  <p class="origin-line">March 2023, Robinhood&#8217;s account replied to a photo of a scruffy terrier: <b>&#8220;Pippo we have a lot in common.&#8221;</b> <a href="https://x.com/RobinhoodApp/status/1641821420815794176" target="_blank" rel="noopener">See the post &#8594;</a></p>
 </section>
 
 <!-- cause -->
 <section id="cause" class="reveal">
 
-  <div class="cause-top">
-    <div class="cause-top-copy">
-      <span class="eyebrow">The Cause</span>
-      <h2 class="cause-hed">They said he was <em>too much.</em></h2>
-      <blockquote class="mfm-quote">
-        <p><span class="dim">&#8220;Others say they&#8217;re &#8216;too much.&#8217;</span><br>We say they&#8217;re <span class="hit">MEANT FOR MORE.&#8221;</span></p>
-        <cite>National Disaster Search Dog Foundation</cite>
-      </blockquote>
-      <div class="lede">
-        <p>Too loud. Too intense. Too obsessive. Returned twice, surrendered, written off - the exact traits that get a dog abandoned at a shelter are the exact traits that let it find a living person under ten feet of collapsed concrete.</p>
-        <p class="kick">Nobody wanted him. Now he is the reason somebody&#8217;s kid came home.</p>
-      </div>
-    </div>
-
-    <figure class="cause-photo">
-      <img loading="lazy" decoding="async" src="photos/bond.jpg" alt="Search Dog Bond with handler J.P. Hilsabeck on rubble" width="800" height="600">
-      <figcaption><b>Bond</b> was rejected as a service dog for being too energetic. He deployed to the 7.8 earthquake in Turkey and Syria. <a href="https://www.searchdogfoundation.org/search-team-catf2-bond-jp-hilsabeck/" target="_blank" rel="noopener">Photo &amp; story: SDF &#8594;</a></figcaption>
-    </figure>
-  </div>
-
-  <div class="odds">
-    <div class="odds-grid" id="dots30" aria-hidden="true"></div>
-    <div class="odds-copy">
-      <b>1 in 30</b>
-      <p>Out of every thirty dogs evaluated, one becomes a disaster search dog.</p>
-      <p class="soft">The twenty-nine who don&#8217;t are never sent back. SDF places every one of them in a family home or another working career, for life. <b>No dog it rescues is ever rescued twice.</b></p>
-    </div>
-  </div>
-
-  
-
-
-
-  <div class="goal">
-    <div class="goal-top">
-      <h3 id="goalTitle">SDF is raising $600,000 by September 15</h3>
-      <em id="goalTag">independent community support &#183; not affiliated</em>
-    </div>
-    <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
-    <div class="goal-legend">
-      <span>community contributed: <b id="goalRaised">$0</b></span>
-      <span>goal: <b id="goalTarget">$600,000</b></span>
-    </div>
-  </div>
-
-
+  <span class="eyebrow">The Cause</span>
+  <h2 class="cause-hed">They said he was <em>too much.</em></h2>
+  <p class="cause-line">The traits that get a dog surrendered are the traits that let it find a living person under ten feet of collapsed concrete. <b>1 in 30 shelter dogs can do this job.</b> The other 29 are never sent back.</p>
 
   <div class="vault">
     <span class="vault-tag">Public donation wallet</span>
@@ -2242,15 +2197,15 @@ nav .links a{white-space:nowrap}
 <!-- trade -->
 <section id="trade" class="reveal">
   <h2>How to get <em>$PIPPO</em></h2>
-  <p class="section-sub">Launching on Flap. One address, posted here first.</p>
+  <p class="section-sub">Live on Robinhood Chain. Four ways to buy, two of which bridge for you.</p>
 
   <div class="ca-panel">
     <span class="ca-tag">Contract address</span>
     <div class="ca-box" id="caBox">0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777</div>
     <p class="ca-warn">Live on Robinhood Chain. This is the only address. Anything else is not us.</p>
     <div class="cause-cta">
-      <a class="btn warm" href="https://flap.sh" target="_blank" rel="noopener">Flap.sh</a>
-      <a class="btn ghost-warm" href="#cause">Where the money goes</a>
+      <a class="btn warm" href="/start">How to buy &#8594;</a>
+      <a class="btn ghost-warm" href="https://flap.sh/robinhood/board" target="_blank" rel="noopener">Open Flap</a>
     </div>
   </div>
 </section>
@@ -2269,7 +2224,6 @@ nav .links a{white-space:nowrap}
 </main>
 <footer>
   <div class="big small-print">$PIPPO 🐾 do only good every day</div>
-  <div style="margin:.4rem 0 1.2rem"><a href="#cause" class="btn ghost" style="font-size:.85rem">See the Cause</a></div>
   <div class="socials" style="margin:0 0 1.4rem">
     <a class="social-btn" href="https://x.com/PippoOnHood" target="_blank" rel="noopener">Follow on X</a>
     <a class="social-btn is-soon" role="link" aria-disabled="true" tabindex="-1" title="X Community - link coming soon">𝕏 Join the Community <span class="soon">SOON</span></a>
