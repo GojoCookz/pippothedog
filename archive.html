@@ -335,7 +335,7 @@
         attribution:'&copy; OpenStreetMap &copy; CARTO' }},
       layers:[{ id:"c", type:"raster", source:"c" }]
     },
-    center:[-60,36], zoom:1.6, minZoom:1, maxZoom:11,
+    center:[-60,36], zoom:1.6, minZoom:1.6, maxZoom:11,
     renderWorldCopies:false, fadeDuration:0, attributionControl:true
   });
   map.addControl(new maplibregl.NavigationControl({showCompass:false}), "bottom-right");
@@ -376,12 +376,14 @@
 
   window.__map = map;
 
+  /* frame to North America - 24 of 26 are there. Europe is a pan away.
+     fitting the whole Atlantic forces zoom 1 and crushes everything into one blob. */
   function frame(){
     var b = new maplibregl.LngLatBounds();
-    D.forEach(function(d){ b.extend([d.lon, d.lat]); });
+    D.forEach(function(d){ if (d.lon < -60) b.extend([d.lon, d.lat]); });
     map.fitBounds(b, {
-      padding: { top: 80, bottom: 120, left: 46, right: 46 },
-      duration: 0, maxZoom: 4
+      padding: { top: 74, bottom: 96, left: 34, right: 34 },
+      duration: 0, maxZoom: 5
     });
   }
   window.addEventListener("resize", function(){ clearTimeout(window.__rt); window.__rt = setTimeout(frame, 220); });
