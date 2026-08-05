@@ -291,6 +291,19 @@
   .step h4{font-size:1rem;font-weight:800}
   .step p{color:var(--muted);font-size:.85rem;line-height:1.5}
 
+  /* proactive dev disclosure */
+  .split-note.dev-disc{
+    border-left:2px solid rgba(219,176,140,.42);
+    padding:.85rem 1rem;margin-top:.9rem;
+    background:rgba(255,255,255,.03);border-radius:12px;line-height:1.66
+  }
+  .split-note.dev-disc code{
+    font-size:.86em;color:var(--cream);word-break:break-all;
+    background:rgba(0,0,0,.34);padding:.1rem .34rem;border-radius:5px
+  }
+  .split-note.dev-disc a{color:var(--warm);font-weight:700;white-space:nowrap}
+  .split-note.dev-disc a:hover{color:var(--warm-hi)}
+
   /* receipt proof pair */
   .rcpt .proof{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
   .rcpt .flag{
@@ -1872,11 +1885,12 @@ nav .links a{white-space:nowrap}
     </div>
     <div class="split-strip">
     <div class="ss"><b>50%</b><span>you</span></div>
-    <div class="ss"><b>40%</b><span>the dogs</span></div>
-    <div class="ss"><b>10%</b><span>burned</span></div>
-    <div class="ss zero"><b>0%</b><span>the team</span></div>
+    <div class="ss"><b>50%</b><span>the dogs</span></div>
+    <div class="ss zero"><b>0%</b><span>team cut of the tax</span></div>
   </div>
-  <p class="split-note">3% trading tax. Dividends paid in ETH on Robinhood Chain. Every split is a contract parameter you can read yourself.</p>
+  <p class="split-note">3% trading tax, split evenly. Flap takes a separate 1% protocol fee on the bonding curve, so 4% total pre&#8209;graduation. Dividends paid in ETH on Robinhood Chain. Every split is a contract parameter you can read yourself.</p>
+
+  <p class="split-note dev-disc"><b>Dev holdings, stated up front:</b> the dev wallet holds <b>3%</b> of supply (30,000,000 $PIPPO) at <code>0x6c8daBe40898b5c362933b01eCcF9Ee61593E0Da</code>. It earns the same dividends per token as any other holder, and takes no separate cut of the tax. One wallet, no vesting cliff, nothing hidden. <a href="https://robinhoodchain.blockscout.com/address/0x6c8daBe40898b5c362933b01eCcF9Ee61593E0Da" target="_blank" rel="noopener">Check it yourself &#8594;</a></p>
 
   <div class="relaunch live">
     <span class="dot"></span>
