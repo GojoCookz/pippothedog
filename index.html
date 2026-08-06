@@ -2055,6 +2055,16 @@ footer{padding-top:2rem !important;padding-bottom:2rem !important}
 }
 .stack-hint.gone{opacity:0}
 @media(max-width:400px){ .stack{width:94vw;height:70vh} }
+
+.archive-cta{max-width:min(92vw,560px);margin:1.6rem auto 0}
+.archive-cta a{
+  display:block;text-decoration:none;padding:1.05rem 1.2rem;border-radius:16px;
+  border:1px solid rgba(219,176,140,.28);background:rgba(255,255,255,.03);
+  transition:border-color .18s,background .18s
+}
+.archive-cta a:hover{border-color:rgba(219,176,140,.6);background:rgba(219,176,140,.07)}
+.archive-cta b{display:block;color:#F0D9BE;font-size:1rem;font-weight:800}
+.archive-cta span{display:block;color:#A99B89;font-size:.83rem;line-height:1.6;margin-top:.3rem}
 </style>
 
 
@@ -2074,6 +2084,7 @@ footer{padding-top:2rem !important;padding-bottom:2rem !important}
   <div class="links">
     <a href="#roster"><span class="nv-lg">Hall of Fame</span><span class="nv-sm">Dogs</span></a>
     <a href="#cause"><span class="nv-lg">The Cause</span><span class="nv-sm">Cause</span></a>
+    <a href="/archive"><span class="nv-lg">The Archive</span><span class="nv-sm">Map</span></a>
     <a href="#trade" class="nv-drop">Trade</a>
     <a href="#lore" class="nv-drop">Lore</a>
     <a href="#trade" class="btn"><span class="nv-lg">Buy $PIPPO</span><span class="nv-sm">Buy</span></a>
@@ -2274,6 +2285,13 @@ footer{padding-top:2rem !important;padding-bottom:2rem !important}
     <button class="sbtn" id="sNext" aria-label="Next dog">&#8594;</button>
   </div>
   <p class="stack-hint" id="stackHint">swipe the card</p>
+
+  <div class="archive-cta">
+    <a href="/archive">
+      <b>See all 26 on the map &#8594;</b>
+      <span>Every pin is a place that gave a dog away. Stockton. Poplar, 1940. A mountain pass in Switzerland.</span>
+    </a>
+  </div>
 
   <p class="credit-line">Every photo and detail belongs to the <a href="https://www.searchdogfoundation.org/" target="_blank" rel="noopener">National Disaster Search Dog Foundation</a> and links back to their profile. They have endorsed nothing. If they ask us to remove it, we remove it the same day.</p>
 

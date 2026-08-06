@@ -236,6 +236,7 @@ function kitPage(cfg, rows) {
 
 // ---------------- HUB ----------------
 const TILES = [
+  ["00", "Silly + Pete READ ME", "/urgent", "What changed, what you can no longer say, and the one thing that blocks everything. Start here.", "comm"],
   ["01", "Tier 1 - Main account", "/marketing", "The brand voice. Long-form, sourced, full punctuation. 30 posts.", "main"],
   ["02", "Tier 2 - Amplify", "/amplify", "When the main account posts, you reply. 30 triggers, 90 replies.", "comm"],
   ["03", "Tier 3 - KOL replies", "/raid", "Replies for other people's threads. Ticker included. 30 scenarios.", "comm"],
@@ -260,6 +261,7 @@ const TILES = [
   ["22", "Persuasion / NEPQ", "/persuasion", "The question framework for the SDF call, partners, contributors and press. Plus objection handling.", "admin"],
   ["23", "Distribution map", "/distribution", "Every channel ranked by fit - search, Facebook groups, Pinterest, Quora, Discord discovery, forums, Telegram funnels, account architecture.", "comm"],
   ["24", "Lanes + roles", "/lanes", "Team composition. Five lanes, what each owns, the default action on a dead day, and what breaks when someone goes quiet.", "comm"],
+  ["25", "The Archive (public)", "/archive", "The rescue dog map. 26 pins, 22 with real photos. No ticker anywhere on it - this is the one dog communities can share.", "comm"],
 ];
 
 const hubBody = `
@@ -303,10 +305,10 @@ const hubScript = `
 (function(){
   "use strict";
   var GRANTS={
-    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts","/community","/persuasion","/distribution","/lanes"],
+    admin:["/marketing","/amplify","/raid","/press","/ops","/plan","/questions","/presentation","/pitches","/call","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/raiders","/accounts","/community","/persuasion","/distribution","/lanes","/urgent","/archive"],
     main:["/marketing"],
     press:["/press"],
-    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts","/community","/distribution","/lanes"]
+    comm:["/amplify","/raid","/onboarding","/warroom","/tiktok","/telegram","/instagram","/stocktwits","/calendar","/listings","/accounts","/community","/distribution","/lanes","/urgent","/archive"]
   };
   var TILES=${JSON.stringify(TILES)};
   function cookie(n){
@@ -736,3 +738,20 @@ kitPage({
   ],
   note: `<b>Two people are carrying, and that is the actual risk.</b> Card 02. If either goes dark the project stops rather than slows. The fix is not effort - it is writing down what the carries know so a lane can be picked up cold. That is what the 489 cards are for, and they should be used that way.<br><br><b>Do not retire the raid lane, repoint it.</b> Card 17. Same people, different target: Disboard bumping, Quora answers, Pinterest, forum posts to earn signature rights. Repetitive and assignable, but pointed at channels that compound instead of an audience that is 85-90% service sellers.<br><br><b>Capacity, honestly:</b> card 22. Three people can run content plus community plus proof plus ONE acquisition channel. Not twelve. Pick one this month - Facebook rescue groups or SEO - and add the second only when the first is on rails.`,
 }, JSON.parse(readFileSync(T + "lanes.json", "utf8")));
+
+kitPage({
+  file: "urgent.html", kind: "press", label: "Notes", expect: 12,
+  title: "$PIPPO - Silly + Pete READ ME",
+  eyebrow: "Start here &middot; what changed and what you can no longer say",
+  h1: "Read <em>this first.</em>",
+  sub: "A lot moved in one session. Some of it changes what you are allowed to say, not just how the site looks. Six cards will get you current.",
+  rulesTitle: "The five that matter",
+  rules: [
+    ["The tax split was wrong and is fixed", "Card 02. It is 3% split 50/50 - half holders, half charity. Not 50/40/10. We were understating the charity share. There is no burn pre-bond."],
+    ["'Every trade saves a dog' is dead", "Card 02. Zero trades have saved any dog. It was baked into a JPG so no text search found it for weeks. Do not put it back in a graphic."],
+    ["Never state anything about Pippo's origin", "Card 09. We do not know if he was a rescue. He is the namesake, not a case study. The narrative pulls you toward calling him one - do not."],
+    ["Nothing has been donated. $0.", "Card 05. If we ever seed it personally it gets labelled SEED, separately from tax proceeds. Never imply otherwise."],
+    ["The ticker never goes in a dog community", "Card 09. Reddit, Facebook groups, Nextdoor, forums, Discord. The stories go in, the ticker never does. It burns the standing permanently."],
+  ],
+  note: `<b>The audience was wrong the whole time.</b> Card 06. All 28 replies on our pinned post were spam soliciting business from us, ~85-90% of a follower sample were reply guys and promo sellers, and 2,395 views produced 35 holders. Meanwhile Robinhood Chain has <b>1.7% overlap with existing crypto users</b> - twelve times below the floor of any protocol measured. These are new people with a Robinhood Wallet, not degens.<br><br><b>One thing blocks four others:</b> the charity wallet address. The site is built and waiting - the moment it exists the live balance turns on and the proof story works. Everything else can proceed without it.<br><br><b>If you do one thing, do card 12.</b> Message the shelters that gave up the dogs on our map. Twelve messages, no gatekeeper, no permission needed, and they will post about it themselves.`,
+}, JSON.parse(readFileSync(T + "urgent.json", "utf8")));
