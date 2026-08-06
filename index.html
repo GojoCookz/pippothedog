@@ -2065,6 +2065,74 @@ footer{padding-top:2rem !important;padding-bottom:2rem !important}
 .archive-cta a:hover{border-color:rgba(219,176,140,.6);background:rgba(219,176,140,.07)}
 .archive-cta b{display:block;color:#F0D9BE;font-size:1rem;font-weight:800}
 .archive-cta span{display:block;color:#A99B89;font-size:.83rem;line-height:1.6;margin-top:.3rem}
+
+/* ================= DESIGN SYSTEM - final override block =================
+   Was: 14 heading sizes, 48 bordered surfaces, 21 rounded boxes, two visual
+   languages. Now: 4 type sizes, borders only where something is interactive,
+   photography carries the scroll. ====================================== */
+:root{
+  --d1: clamp(2.9rem, 8vw, 5.4rem);
+  --d2: clamp(1.55rem, 3.2vw, 2.15rem);
+  --d3: 1.06rem;
+  --cap: .78rem;
+  --sp: clamp(3.4rem, 8vw, 6.5rem);
+}
+
+/* --- rhythm --- */
+#cause, #roster, #trade, section.closer{
+  padding-top:var(--sp) !important; padding-bottom:var(--sp) !important;
+}
+section.origin{ padding-top:calc(var(--sp)*.5) !important; padding-bottom:calc(var(--sp)*.5) !important }
+.strip-wrap{ padding-top:calc(var(--sp)*.55) !important }
+
+/* --- one type scale --- */
+.cause-hed, .hof-title, #trade h2, .closer-punch{
+  font-size:var(--d1) !important; line-height:.98 !important;
+  letter-spacing:-.035em !important; font-weight:800 !important; color:#F7F1E8 !important;
+}
+.closer-punch{ font-size:var(--d2) !important; line-height:1.28 !important; color:#F0D9BE !important }
+.vault h3, .rcpt-head h3, .goal-top h3{
+  font-size:var(--d2) !important; letter-spacing:-.02em !important; line-height:1.2 !important;
+}
+.cause-line, .roster-lede, #trade .section-sub, .closer-line, .origin-line{
+  font-size:var(--d3) !important; line-height:1.7 !important;
+}
+.split-note, .credit-line, .cause-note, .ca-warn, .closer-src, .dog-credit{
+  font-size:var(--cap) !important; line-height:1.65 !important;
+}
+
+/* --- strip the boxes. content sits on the page. --- */
+.vault, .rcpt, .rcpt-empty, .cause-note, .ca-panel, .card, .step,
+.split-strip .ss, .credit-box{
+  background:transparent !important; border:0 !important; box-shadow:none !important;
+  border-radius:0 !important;
+}
+.vault{ border-top:1px solid rgba(219,176,140,.16) !important; padding:2rem 0 0 !important }
+.rcpt{ border-bottom:1px solid rgba(219,176,140,.1) !important; border-radius:0 !important;
+       padding:.85rem 0 !important }
+.cause-note{ border-left:2px solid rgba(219,176,140,.3) !important; padding:.2rem 0 .2rem 1rem !important }
+.ca-panel{ padding:0 !important }
+.split-strip{ gap:2.4rem !important; border:0 !important; background:transparent !important }
+.split-strip .ss{ padding:0 !important }
+
+/* keep borders ONLY where something is interactive */
+.btn, .sbtn, .archive-cta a, .vault-addr, .ca-box, .stack .dog, .social-btn, .copy-btn{
+  border-width:1px !important;
+}
+.stack .dog{ background:#141110 !important; border:1px solid rgba(219,176,140,.22) !important;
+             border-radius:20px !important; box-shadow:0 20px 50px rgba(0,0,0,.55) !important }
+.archive-cta a{ border-radius:14px !important }
+
+/* --- full-bleed photo plates --- */
+.plate{ position:relative; height:min(62svh,540px); overflow:hidden; isolation:isolate; display:flex; align-items:flex-end }
+.plate img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  object-position:center 38%; filter:grayscale(.28) contrast(1.05) brightness(.7); z-index:-2 }
+.plate-fade{ position:absolute; inset:0; z-index:-1;
+  background:linear-gradient(to bottom, #0B0908 0%, rgba(11,9,8,.15) 32%, rgba(11,9,8,.55) 76%, #0B0908 100%) }
+.plate-line{ position:relative; padding:0 6vw 3.4rem; font-size:var(--d2);
+  font-weight:700; color:#E9DFD2; letter-spacing:-.02em; max-width:24ch; line-height:1.25 }
+.plate-line b{ color:#F0D9BE; font-weight:800 }
+@media(max-width:640px){ .plate{ height:min(52svh,420px) } .plate-line{ padding-bottom:2.4rem } }
 </style>
 
 
@@ -2127,6 +2195,13 @@ footer{padding-top:2rem !important;padding-bottom:2rem !important}
 <!-- the origin tweet: static card, no third-party JS -->
 <section class="origin reveal">
   <p class="origin-line">March 2023, Robinhood&#8217;s account replied to a photo of a scruffy terrier: <b>&#8220;Pippo we have a lot in common.&#8221;</b> <a href="https://x.com/RobinhoodApp/status/1641821420815794176" target="_blank" rel="noopener">See the post &#8594;</a></p>
+</section>
+
+<section class="plate">
+  <img loading="lazy" decoding="async" src="photos/bond.jpg"
+       alt="Search Dog Bond working a rubble pile with handler J.P. Hilsabeck">
+  <div class="plate-fade"></div>
+  <p class="plate-line"><b>1 in 30</b> shelter dogs can do this job.</p>
 </section>
 
 <!-- cause -->
@@ -2333,6 +2408,13 @@ footer{padding-top:2rem !important;padding-bottom:2rem !important}
 
 
 
+
+<section class="plate">
+  <img loading="lazy" decoding="async" src="photos/emmett.jpg"
+       alt="Search Dog Emmett with handler Kristine Priebe on rubble">
+  <div class="plate-fade"></div>
+  <p class="plate-line">The other <b>29</b> are never sent back.</p>
+</section>
 
 <!-- trade -->
 <section id="trade" class="reveal">
