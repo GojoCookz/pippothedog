@@ -2196,6 +2196,110 @@ section.origin{ padding-top:calc(var(--sp)*.5) !important; padding-bottom:calc(v
   #cause > *, #roster > *, #trade > *{ max-width:74% }
   .cause-hed, .hof-title, #trade h2{ max-width:13ch !important }
 }
+
+/* ================= WARM LIGHT MODE =================
+   Was near-black. Dark reads as crypto. Golden hour reads as a film about dogs,
+   and it is much closer to how SDF's own material looks. Palette taken from
+   Silly's banner. ==================================================== */
+:root{
+  --bg:#F5EEE3; --bg-card:#EDE3D5; --bg-card2:#E7DAC9;
+  --border:rgba(51,40,29,.15);
+  --text:#33281D; --muted:#6E5F4C;
+  --surface-1:rgba(51,40,29,.045); --surface-2:rgba(51,40,29,.022);
+  --line:rgba(51,40,29,.11); --line-hi:rgba(176,120,50,.42);
+  --rh-green:#B07832; --rh-lime:#8C5A1E; --green-soft:#C08B45;
+  --warm:#B07832; --warm-hi:#8C5A1E;
+  --cream:#33281D; --cream-dim:#6E5F4C;
+  --shadow:0 24px 48px -28px rgba(70,50,25,.26);
+  --inset:inset 0 1px 0 rgba(255,255,255,.5);
+}
+html,body{ background:#F5EEE3 !important; color:#33281D !important }
+body{ background-image:radial-gradient(1200px 620px at 50% -10%, rgba(200,150,70,.16), transparent 68%) !important }
+
+/* --- nav --- */
+nav{ background:rgba(245,238,227,.9) !important; border-bottom:1px solid rgba(51,40,29,.12) !important }
+nav a{ color:#5C4E3E !important }
+nav a.btn{ background:#B07832 !important; color:#FBF6EE !important }
+.tape{ background:#EDE3D5 !important; border-bottom:1px solid rgba(51,40,29,.1) !important }
+.tape span{ color:#7A6A56 !important }
+
+/* --- hero, lit rather than crushed --- */
+.cine-img{ filter:saturate(1.04) contrast(1.02) brightness(1.02) !important }
+.cine-grad{
+  background:
+    linear-gradient(to top, #F5EEE3 3%, rgba(245,238,227,.92) 24%, rgba(245,238,227,.35) 58%, rgba(245,238,227,.15) 100%),
+    linear-gradient(to right, rgba(245,238,227,.86), rgba(245,238,227,.05) 66%) !important;
+}
+.cine-black{ background:#F5EEE3 !important }
+.cine h1{ color:#A87226 !important; text-shadow:0 2px 24px rgba(245,238,227,.7) }
+.cine-kick{ color:#8C5A1E !important }
+.cine-line{ color:#4A3B2A !important; letter-spacing:.18em; text-transform:uppercase; font-weight:700; font-size:clamp(.86rem,2vw,1.05rem) !important }
+.cine-line b{ color:#33281D !important }
+.cine-punch{ color:#6E5F4C !important; font-weight:500 !important; font-size:clamp(.95rem,2.2vw,1.15rem) !important }
+.cine-credit{ color:rgba(51,40,29,.45) !important }
+.cine h1::after{ background:linear-gradient(to right,#B07832,rgba(176,120,50,0)) !important }
+.cine-scroll{ background:linear-gradient(to bottom,rgba(176,120,50,.85),transparent) !important }
+
+/* --- photo plates: warm, not darkened --- */
+.plate img{ filter:saturate(1.02) contrast(1.02) brightness(1) !important }
+.plate-fade{
+  background:linear-gradient(to bottom, #F5EEE3 0%, rgba(245,238,227,.12) 30%, rgba(245,238,227,.72) 74%, #F5EEE3 100%) !important;
+}
+.plate-line{ color:#33281D !important }
+.plate-line b{ color:#A87226 !important }
+
+/* --- type --- */
+.cause-hed, .hof-title, #trade h2{ color:#A87226 !important }
+.cause-hed em, .hof-title em, #trade h2 em{ color:#33281D !important }
+.closer-punch{ color:#A87226 !important }
+.sec-label{ color:#8A7862 !important }
+.sec-label i{ background:#B07832 !important }
+.cause-line, .roster-lede, .origin-line, .closer-line{ color:#5B4C3B !important }
+.cause-line b, .roster-lede b, .origin-line b{ color:#33281D !important }
+.split-note, .credit-line, .cause-note, .closer-src, .dog-credit, .stack-hint{ color:#7A6A56 !important }
+.split-strip .ss b{ color:#A87226 !important }
+.split-strip .ss span{ color:#7A6A56 !important }
+
+/* --- swipe cards --- */
+.stack .dog{
+  background:#FBF6EE !important; border:1px solid rgba(51,40,29,.14) !important;
+  box-shadow:0 18px 44px -18px rgba(70,50,25,.3) !important;
+}
+.stack .dog-body h3{ color:#33281D !important }
+.stack .dog-body .meta{ color:#8A7862 !important }
+.stack .dog-body .reject{ color:#5B4C3B !important }
+.stack .dog-body .turn{ color:#5B4C3B !important }
+.tags span{ background:rgba(176,120,50,.12) !important; color:#7A5A2A !important; border-color:rgba(176,120,50,.28) !important }
+
+/* --- controls --- */
+.sbtn{ background:rgba(51,40,29,.04) !important; border-color:rgba(51,40,29,.2) !important; color:#8C5A1E !important }
+.sbtn:hover{ background:rgba(176,120,50,.14) !important; border-color:rgba(176,120,50,.55) !important }
+.scount{ color:#8A7862 !important } .scount b{ color:#33281D !important }
+.btn{ background:#B07832 !important; color:#FBF6EE !important; border-color:#B07832 !important }
+.btn:hover{ background:#8C5A1E !important }
+.btn.ghost, .btn.ghost-warm{ background:transparent !important; color:#8C5A1E !important; border-color:rgba(176,120,50,.5) !important }
+.btn.ghost:hover{ background:rgba(176,120,50,.1) !important }
+
+/* --- surfaces & rules --- */
+.vault{ border-top-color:rgba(51,40,29,.14) !important }
+.vault h3, .rcpt-head h3{ color:#33281D !important }
+.vault > p, .rcpt-head span{ color:#6E5F4C !important }
+.vault-addr, .ca-box{ background:rgba(51,40,29,.05) !important; border-color:rgba(51,40,29,.14) !important; color:#33281D !important }
+.rcpt{ border-bottom-color:rgba(51,40,29,.1) !important }
+.rcpt .amt{ color:#A87226 !important } .rcpt .when, .rcpt .who{ color:#6E5F4C !important }
+.rcpt-empty{ color:#8A7862 !important; border-color:rgba(51,40,29,.18) !important }
+.fold summary{ border-top-color:rgba(51,40,29,.14) !important; color:#33281D !important }
+.archive-cta a{ border-left-color:rgba(176,120,50,.5) !important }
+.archive-cta b{ color:#8C5A1E !important } .archive-cta span{ color:#6E5F4C !important }
+.relaunch.live{ border-color:rgba(176,120,50,.4) !important }
+.relaunch.live b{ color:#33281D !important } .relaunch.live span{ color:#7A5A2A !important }
+.social-btn{ background:transparent !important; border-color:rgba(51,40,29,.18) !important; color:#5C4E3E !important }
+footer{ border-top-color:rgba(51,40,29,.14) !important; color:#7A6A56 !important }
+footer a{ color:#8C5A1E !important }
+.mfm-quote{ border-left-color:rgba(176,120,50,.4) !important }
+.cause-note{ border-left-color:rgba(176,120,50,.4) !important; color:#6E5F4C !important }
+.cause-note b{ color:#33281D !important }
+::selection{ background:rgba(176,120,50,.28); color:#33281D }
 </style>
 
 
@@ -2231,8 +2335,8 @@ section.origin{ padding-top:calc(var(--sp)*.5) !important; padding-bottom:calc(v
   <div class="cine-copy">
     <span class="cine-kick">Pippo &middot; the third dog Robinhood named</span>
     <h1>Too&nbsp;much.</h1>
-    <p class="cine-line">That&#8217;s the shelter note on a search dog.</p>
-    <p class="cine-punch">It&#8217;s also what they said about you.</p>
+    <p class="cine-line">Not too much. <b>Exactly enough.</b></p>
+    <p class="cine-punch">That&#8217;s the shelter note on a search dog. It&#8217;s also what they said about you.</p>
     <div class="cine-cta">
       <a class="btn" href="https://donate.searchdogfoundation.org/1170" target="_blank" rel="noopener">Help a search dog</a>
       <a class="btn ghost" href="#roster">Meet the dogs</a>
