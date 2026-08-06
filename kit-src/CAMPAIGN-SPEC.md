@@ -392,3 +392,84 @@ and notes rot.
 **Before stating any number, balance, follower count, fee split or account state:
 check it.** Never quote a stored figure as current. Say "unverified" or go look.
 
+
+
+---
+
+## 14. Feedback loop formulas
+
+Supplied by Gojo from the platform-thinking work. These are load-bearing.
+Apply them BEFORE building anything, not as a review afterwards.
+
+### 14.1 Idle asset hunting loop
+
+The engine for finding new value in what you already own. Three steps:
+
+1. **Identify idle assets** - existing but untapped. Customer base, data,
+   relationships, credentials, archives.
+2. **Design a value proposition per new side** - each new player type gets its
+   own reason to show up, consistent with the core identity.
+3. **Get players on board** - the hard part. This is the chicken-or-egg problem.
+
+**Applied here.** Idle assets we already hold and were not using:
+- 293 documented SDF dog stories, free and sourced
+- Robinhood's own 2023 tweet - a credential nobody else can claim
+- 22 real dog photos
+- the WIF/Bateman background as perspective, not a boast
+- the shelters themselves, who will amplify for free if told
+
+### 14.2 Virtuous loop of network effects
+
+More content -> more end users -> more contributors -> more content.
+
+**Applied here:** more dog stories -> more dog people -> more people submitting
+photos and stories -> more dog stories. The archive is built to run this loop.
+The missing-photo CTA is the on-ramp for step three.
+
+### 14.3 Viral content engagement formula
+
+The one to check every piece of content against:
+
+1. **Curiosity hook** - a name or statement that spikes interest immediately.
+2. **Huge TAM** - ground it in a massive, relatable problem.
+3. **Research with credibility** - data that forces the audience to listen.
+4. **Close and open loops** - close the current curiosity gap while opening the
+   next one. This is what sustains attention rather than spending it.
+5. **Trim dead space** - remove everything non-essential. Drive to the payoff.
+
+**Scored against our own material:**
+
+| Element | Ours | Status |
+|---|---|---|
+| Curiosity hook | "Too much." / three dogs, two became billion dollar coins | strong |
+| Huge TAM | most people love dogs. America needs 450 search teams, has half. | strong |
+| Credibility | 450 vs 225 teams, 1 in 30, $130k per dog, all sourced | strong |
+| Close/open loops | **weak** - we state facts and stop | FIX |
+| Trim dead space | improving, was 1,703 words | ongoing |
+
+**Point 4 is the gap.** We answer every question we raise in the same breath.
+Nothing pulls the reader forward. Each block should resolve the previous
+curiosity and open a new one.
+
+### 14.4 Pitch narrative formula - the children's story
+
+Seven beats, in order. Use for any deck or long-form pitch:
+
+1. **The hook** - the injustice or the surprise
+2. **The evidence** - research that proves the demand is real
+3. **The practical solution** - what it actually is, concretely
+4. **Traction** - proof of execution speed
+5. **The ask** - one number, one milestone
+
+Keep it at a level a child could follow. If a beat needs a caveat, it is
+the wrong beat.
+
+### 14.5 How to use these
+
+Before building anything, answer:
+- which idle asset does this activate?
+- which loop does it feed?
+- what curiosity does it open, and where does that get resolved?
+- what dead space can be cut before it ships?
+
+If a thing cannot answer those, it is decoration.
