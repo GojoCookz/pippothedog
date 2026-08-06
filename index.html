@@ -2324,6 +2324,24 @@ footer a{ color:#8C5A1E !important }
   .plate{ height:min(64svh,480px) !important }
   .plate-line{ padding-bottom:2.6rem !important; font-size:clamp(1.5rem,7vw,2rem) !important }
 }
+
+/* ---- loop hinges: the line that opens the next section ---- */
+.hinge{
+  margin-top:1.9rem !important; padding-left:1.1rem;
+  border-left:2px solid rgba(176,120,50,.45);
+  font-size:clamp(1.02rem,2.1vw,1.2rem) !important; line-height:1.55 !important;
+  color:#6E5F4C !important; max-width:36ch !important; text-align:left !important;
+}
+.hinge b{ color:#33281D !important; font-weight:800 }
+.plate-sub{
+  position:relative; padding-left:7vw; padding-bottom:4rem; margin-top:-3.2rem;
+  font-size:clamp(.92rem,1.9vw,1.05rem); line-height:1.55;
+  color:#5B4C3B; max-width:30ch; letter-spacing:0;
+}
+@media(max-width:640px){
+  .plate-sub{ padding-bottom:2.6rem; margin-top:-2rem }
+  .hinge{ margin-top:1.5rem !important }
+}
 </style>
 
 
@@ -2385,14 +2403,16 @@ footer a{ color:#8C5A1E !important }
 
 <!-- the origin tweet: static card, no third-party JS -->
 <section class="origin reveal">
-  <p class="origin-line">March 2023, Robinhood&#8217;s account replied to a photo of a scruffy terrier: <b>&#8220;Pippo we have a lot in common.&#8221;</b> <a href="https://x.com/RobinhoodApp/status/1641821420815794176" target="_blank" rel="noopener">See the post &#8594;</a></p>
+  <p class="origin-line">March 2023. Robinhood&#8217;s account replied to a photo of a scruffy terrier: <b>&#8220;Pippo we have a lot in common.&#8221;</b> <a href="https://x.com/RobinhoodApp/status/1641821420815794176" target="_blank" rel="noopener">See the post &#8594;</a></p>
+  <p class="hinge">They have acknowledged three dogs, ever. Two became billion dollar coins.<br><b>Nobody built anything for the third one.</b></p>
 </section>
 
 <section class="plate">
   <img loading="lazy" decoding="async" src="photos/bond.jpg"
        alt="Search Dog Bond working a rubble pile with handler J.P. Hilsabeck">
   <div class="plate-fade"></div>
-  <p class="plate-line"><b>1 in 30</b> shelter dogs can do this job.</p>
+  <p class="plate-line">Only <b>1 in 30</b> makes it.</p>
+  <p class="plate-sub">The other twenty-nine are the part nobody talks about.</p>
 </section>
 
 <!-- cause -->
@@ -2400,7 +2420,9 @@ footer a{ color:#8C5A1E !important }
 
   <span class="sec-label"><i></i>01 &middot; The cause</span>
   <h2 class="cause-hed">They said he was <em>too much.</em></h2>
-  <p class="cause-line">The traits that get a dog surrendered are the traits that let it find a living person under ten feet of collapsed concrete. <b>1 in 30 shelter dogs can do this job.</b> The other 29 are never sent back.</p>
+  <p class="cause-line">Every one of them is placed. A family, or another working career, for life. <b>No dog SDF rescues is ever returned to a shelter.</b></p>
+  <p class="cause-line">The one that makes it does something no human and no machine can. The traits that got it surrendered &#8212; the obsession, the drive, the refusal to quit &#8212; are the exact traits the job requires.</p>
+  <p class="hinge">Eight of them have names, handlers, and deployment records.<br><b>Here they are.</b></p>
 
   <div class="vault">
     <span class="vault-tag">Public donation wallet</span>
@@ -2442,7 +2464,7 @@ footer a{ color:#8C5A1E !important }
   <div class="hof-head">
     <span class="sec-label"><i></i>02 &middot; The roster</span>
     <h2 class="hof-title">Hall of <em>Fame</em></h2>
-    <p class="roster-lede">Robinhood named three dogs. <b>Here are eight nobody tweeted about.</b> Every one was given up, surrendered, or washed out for being <b>too much</b>. Every one now does a job no human can do.</p>
+    <p class="roster-lede">Every one was given up, surrendered, or washed out for being <b>too much</b>. Every one now finds people under collapsed buildings.</p>
   </div>
   </div>
 
@@ -2553,6 +2575,8 @@ footer a{ color:#8C5A1E !important }
   </div>
   <p class="stack-hint" id="stackHint">swipe the card</p>
 
+  <p class="hinge">Each of these dogs cost about <b>$130,000</b> to find, train and house.<br>SDF takes no government funding.</p>
+
   <div class="archive-cta">
     <a href="/archive">
       <b>See all 26 on the map &#8594;</b>
@@ -2605,7 +2629,8 @@ footer a{ color:#8C5A1E !important }
   <img loading="lazy" decoding="async" src="photos/emmett.jpg"
        alt="Search Dog Emmett with handler Kristine Priebe on rubble">
   <div class="plate-fade"></div>
-  <p class="plate-line">The other <b>29</b> are never sent back.</p>
+  <p class="plate-line">So who pays for it?</p>
+  <p class="plate-sub">Not the government. Not the fire departments. It is donated, every dollar.</p>
 </section>
 
 <!-- trade -->
