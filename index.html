@@ -1916,6 +1916,58 @@ section.origin{padding-top:1.6rem !important;padding-bottom:1.6rem !important}
 #cause .vault{margin-top:1.4rem}
 .rcpt-head{margin-top:1.4rem}
 footer{padding-top:2rem !important;padding-bottom:2rem !important}
+
+/* ================= cinematic hero ================= */
+.cine{
+  position:relative;height:100svh;min-height:520px;max-height:900px;
+  display:flex;align-items:flex-end;overflow:hidden;isolation:isolate
+}
+.cine-img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  object-position:center 32%;filter:grayscale(.22) contrast(1.06) brightness(.82);
+  transform:scale(1.03);z-index:-2
+}
+.cine-grad{
+  position:absolute;inset:0;z-index:-1;
+  background:
+    linear-gradient(to top, #0B0908 2%, rgba(11,9,8,.86) 26%, rgba(11,9,8,.34) 56%, rgba(11,9,8,.5) 100%),
+    linear-gradient(to right, rgba(11,9,8,.7), rgba(11,9,8,0) 62%)
+}
+.cine-copy{position:relative;padding:0 6vw 8vh;max-width:min(94vw,900px)}
+.cine-kick{
+  display:block;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
+  font-weight:700;color:#DBB08C;margin-bottom:1.4rem
+}
+.cine h1{
+  font-size:clamp(3.6rem,13vw,8.5rem);line-height:.86;letter-spacing:-.045em;
+  font-weight:800;color:#F7F1E8;margin:0 0 1.5rem
+}
+.cine-line{font-size:clamp(1rem,2.4vw,1.3rem);color:#C9BFB2;line-height:1.4;max-width:34ch}
+.cine-punch{
+  font-size:clamp(1.15rem,2.9vw,1.6rem);color:#F0D9BE;font-weight:700;
+  line-height:1.35;max-width:34ch;margin-top:.5rem
+}
+.cine-cta{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2.2rem}
+.cine-credit{
+  position:absolute;right:6vw;bottom:2.2vh;font-size:.66rem;letter-spacing:.04em;
+  color:rgba(242,233,220,.42);text-align:right;max-width:60vw
+}
+.cine-scroll{
+  position:absolute;left:6vw;bottom:3vh;width:1px;height:42px;
+  background:linear-gradient(to bottom,rgba(219,176,140,.8),transparent);
+  animation:cs 2.4s ease-in-out infinite
+}
+@keyframes cs{0%,100%{opacity:.25;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+@media(max-width:640px){
+  .cine{height:92svh}
+  .cine-copy{padding:0 6vw 9vh}
+  .cine-kick{margin-bottom:1rem;font-size:.62rem;letter-spacing:.22em}
+  .cine h1{margin-bottom:1.1rem}
+  .cine-credit{left:6vw;right:auto;text-align:left;bottom:1.4vh;font-size:.6rem}
+  .cine-scroll{display:none}
+}
+.strip-wrap{padding:2.6rem 6vw 0;max-width:1180px;margin-inline:auto}
+@media(max-width:640px){ .strip-wrap{padding:2rem 6vw 0} }
 </style>
 
 
@@ -1942,59 +1994,36 @@ footer{padding-top:2rem !important;padding-bottom:2rem !important}
 </nav>
 <main id="main">
 
-<div class="banner reveal show">
-  <img fetchpriority="high" decoding="async" src="banner-hero.jpg" alt="Robinhood x Pippo the Dog - Good boy. Smart moves. Invest in treats. We moon.">
-</div>
-
-<header>
-  <div>
-    <span class="kicker">PIPPO &#183; THE THIRD DOG ROBINHOOD NAMED</span>
-    <h1>We&#8217;re not a dog coin. <em>We&#8217;re a rescue.</em></h1>
-
-    <figure class="hero-dog">
-      <img loading="eager" decoding="async" src="photos/echo.jpg" width="800" height="600"
-           alt="Search Dog Echo with handler Brook Rowley on a rubble training pile">
-      <figcaption>
-        <b>Echo was surrendered in Tennessee for having too much energy.</b>
-        <span>Shipped a thousand miles north because someone hoped he&#8217;d have better odds up there. He now finds living people under collapsed concrete.</span>
-        <a href="https://www.searchdogfoundation.org/" target="_blank" rel="noopener">Photo &amp; story: Search Dog Foundation &#8594;</a>
-      </figcaption>
-    </figure>
-
-    <div class="hero-cta">
+<section class="cine">
+  <img class="cine-img" fetchpriority="high" decoding="async" src="photos/echo.jpg"
+       alt="Search Dog Echo working a rubble pile with handler Brook Rowley">
+  <div class="cine-grad"></div>
+  <div class="cine-copy">
+    <span class="cine-kick">Pippo &middot; the third dog Robinhood named</span>
+    <h1>Too&nbsp;much.</h1>
+    <p class="cine-line">That&#8217;s the shelter note on a search dog.</p>
+    <p class="cine-punch">It&#8217;s also what they said about you.</p>
+    <div class="cine-cta">
       <a class="btn" href="https://donate.searchdogfoundation.org/1170" target="_blank" rel="noopener">Help a search dog</a>
       <a class="btn ghost" href="#roster">Meet the dogs</a>
     </div>
-    <p class="door-note">That button goes straight to SDF. <b>Your money never touches us.</b></p>
+  </div>
+  <div class="cine-credit">Search Dog Echo &amp; Brook Rowley &middot; photo: Search Dog Foundation</div>
+  <div class="cine-scroll" aria-hidden="true"></div>
+</section>
 
-    <div class="split-strip">
+<section class="strip-wrap">
+  <div class="split-strip">
     <div class="ss"><b>50%</b><span>you</span></div>
     <div class="ss"><b>50%</b><span>the dogs</span></div>
     <div class="ss zero"><b>0%</b><span>team cut of the tax</span></div>
   </div>
   <p class="split-note">3% tax, split evenly, plus Flap&#8217;s separate 1% on the curve. Dev holds <b>3%</b> in <a href="https://robinhoodchain.blockscout.com/address/0x6c8daBe40898b5c362933b01eCcF9Ee61593E0Da" target="_blank" rel="noopener">one public wallet</a> and takes no cut of the tax.</p>
-
   <div class="relaunch live">
     <span class="dot"></span>
-    <div>
-      <b>Live on Robinhood Chain.</b>
-      <span>0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777</span>
-    </div>
+    <div><b>Live on Robinhood Chain.</b><span>0xc58b002d3ee1ea4bc81cecf3278bcd288fcb7777</span></div>
   </div>
-    <div class="socials" style="justify-content:flex-start;margin-top:1rem">
-      <a class="social-btn" href="https://x.com/PippoOnHood" target="_blank" rel="noopener">@PippoOnHood</a>
-      <a class="social-btn is-soon" role="link" aria-disabled="true" tabindex="-1" title="X Community - link coming soon">𝕏 Community <span class="soon">SOON</span></a>
-      <a class="social-btn is-soon" role="link" aria-disabled="true" tabindex="-1" title="Telegram - link coming soon">✈️ Telegram <span class="soon">SOON</span></a>
-    </div>
-  </div>
-  <div class="hero-img">
-    <span class="hero-badge">certified good boy 🐾</span>
-    <img src="pippo-token.jpg" alt="Pippo, a scruffy tan and white terrier, smiling at the camera">
-  </div>
-</header>
-
-
-
+</section>
 
 <!-- the origin tweet: static card, no third-party JS -->
 <section class="origin reveal">
