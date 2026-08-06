@@ -1968,6 +1968,51 @@ footer{padding-top:2rem !important;padding-bottom:2rem !important}
 }
 .strip-wrap{padding:2.6rem 6vw 0;max-width:1180px;margin-inline:auto}
 @media(max-width:640px){ .strip-wrap{padding:2rem 6vw 0} }
+
+/* ================= the opening ================= */
+/* black, then the picture comes up under a slow push-in, then the words arrive
+   one at a time. slow on purpose. cinematic means unhurried. */
+.cine-black{
+  position:absolute;inset:0;z-index:0;background:#050403;pointer-events:none;
+  animation:lift 2.6s cubic-bezier(.4,0,.2,1) .25s forwards
+}
+@keyframes lift{ to{ opacity:0 } }
+
+.cine-img{
+  animation:push 26s ease-out .25s forwards;
+  will-change:transform
+}
+@keyframes push{ from{ transform:scale(1.14) } to{ transform:scale(1.02) } }
+
+.cine-copy > *{ opacity:0; animation:rise 1.15s cubic-bezier(.2,.7,.3,1) forwards }
+.cine-kick { animation-delay:1.30s }
+.cine h1   { animation-delay:1.70s }
+.cine-line { animation-delay:2.45s }
+.cine-punch{ animation-delay:2.95s }
+.cine-cta  { animation-delay:3.55s }
+@keyframes rise{
+  from{ opacity:0; transform:translateY(22px) }
+  to  { opacity:1; transform:none }
+}
+
+.cine-credit,.cine-scroll{ opacity:0; animation:fadein 1.4s ease 4.2s forwards }
+@keyframes fadein{ to{ opacity:1 } }
+.cine-scroll{ animation:fadein 1.4s ease 4.2s forwards, cs 2.4s ease-in-out 5.6s infinite }
+
+/* a hairline that draws itself under the headline as it lands */
+.cine h1::after{
+  content:"";display:block;height:2px;width:0;margin-top:1.1rem;
+  background:linear-gradient(to right,#DBB08C,rgba(219,176,140,0));
+  animation:draw 1.6s cubic-bezier(.2,.7,.3,1) 2.3s forwards
+}
+@keyframes draw{ to{ width:min(46vw,340px) } }
+
+@media (prefers-reduced-motion: reduce){
+  .cine-black{ animation:none; opacity:0 }
+  .cine-img{ animation:none; transform:scale(1.02) }
+  .cine-copy > *,.cine-credit,.cine-scroll{ animation:none; opacity:1 }
+  .cine h1::after{ animation:none; width:min(46vw,340px) }
+}
 </style>
 
 
@@ -1998,6 +2043,7 @@ footer{padding-top:2rem !important;padding-bottom:2rem !important}
   <img class="cine-img" fetchpriority="high" decoding="async" src="photos/echo.jpg"
        alt="Search Dog Echo working a rubble pile with handler Brook Rowley">
   <div class="cine-grad"></div>
+  <div class="cine-black" aria-hidden="true"></div>
   <div class="cine-copy">
     <span class="cine-kick">Pippo &middot; the third dog Robinhood named</span>
     <h1>Too&nbsp;much.</h1>
