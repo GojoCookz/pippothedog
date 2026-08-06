@@ -2300,6 +2300,30 @@ footer a{ color:#8C5A1E !important }
 .cause-note{ border-left-color:rgba(176,120,50,.4) !important; color:#6E5F4C !important }
 .cause-note b{ color:#33281D !important }
 ::selection{ background:rgba(176,120,50,.28); color:#33281D }
+
+/* ---- plate fixes: it was floating in a box, washed out, and cropping heads ---- */
+.plate{
+  width:100vw !important; margin-left:calc(50% - 50vw) !important;
+  margin-right:calc(50% - 50vw) !important; max-width:none !important;
+  height:min(74svh,640px) !important;
+}
+/* faces sit high. 24% was still clipping foreheads. */
+.plate img{ object-position:center 18% !important; filter:saturate(1.02) contrast(1.06) brightness(.94) !important }
+/* the copy needs a real scrim on a bright photo or it is unreadable */
+.plate-fade{
+  background:
+    linear-gradient(to bottom, #F5EEE3 0%, rgba(245,238,227,.05) 26%, rgba(245,238,227,.05) 52%, rgba(245,238,227,.88) 88%, #F5EEE3 100%),
+    linear-gradient(to right, rgba(245,238,227,.9) 0%, rgba(245,238,227,.35) 42%, rgba(245,238,227,0) 70%) !important;
+}
+.plate-line{
+  padding-left:7vw !important; padding-bottom:4rem !important;
+  font-size:clamp(1.7rem,4vw,2.8rem) !important; line-height:1.14 !important;
+  max-width:16ch !important; letter-spacing:-.03em !important;
+}
+@media(max-width:640px){
+  .plate{ height:min(64svh,480px) !important }
+  .plate-line{ padding-bottom:2.6rem !important; font-size:clamp(1.5rem,7vw,2rem) !important }
+}
 </style>
 
 
@@ -2374,7 +2398,6 @@ footer a{ color:#8C5A1E !important }
 <!-- cause -->
 <section id="cause" class="reveal">
 
-  <span class="eyebrow">The Cause</span>
   <span class="sec-label"><i></i>01 &middot; The cause</span>
   <h2 class="cause-hed">They said he was <em>too much.</em></h2>
   <p class="cause-line">The traits that get a dog surrendered are the traits that let it find a living person under ten feet of collapsed concrete. <b>1 in 30 shelter dogs can do this job.</b> The other 29 are never sent back.</p>
