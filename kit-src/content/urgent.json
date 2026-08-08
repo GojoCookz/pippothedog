@@ -1,25 +1,86 @@
 [
-{"n":1,"cat":"Read first","hook":"Silly and Pete - read these six cards, then the rest when you need them.","t":"WHY THIS PAGE EXISTS\n\nA lot changed in one session. Some of it changes what you are allowed to SAY, not just what the site looks like.\n\nThe fastest version:\n\n1. Two public claims were wrong and are now fixed. Do not repeat the old ones.\n2. The site was cut by 41% and rebuilt cinematic.\n3. There is a new public archive at /archive - a map of rescue dogs.\n4. The buy page /start now leads with Robinhood Wallet, not bots.\n5. Nothing is donated yet. $0. Do not imply otherwise.\n6. One thing blocks almost everything: the charity wallet address.","img":"If you only read one card, read 02. It is the one that can get us in trouble."},
-
-{"n":2,"cat":"STOP saying this","hook":"Two claims were wrong on the live site. They are fixed. Do not reintroduce them.","t":"THE TAX SPLIT WAS WRONG\n\nOLD (wrong):  50% holders / 40% dogs / 10% burned\nNEW (right):  3% tax, split 50/50 - half holders, half the charity wallet\n              plus CoinBarrel's separate 1% on the curve = 4% total pre-graduation\n\nWe were UNDERSTATING the charity share. It is 50, not 40. There is no burn pre-bond.\n\n\"EVERY TRADE SAVES A DOG\" IS GONE\n\nIt was on the banner. It is not true - zero trades have saved any dog. The tax accumulates in a wallet and nothing has been donated. It was flagged in our own plan doc as a claim to fix and it survived weeks because it was baked into a JPG and no text search could find it.\n\nDo not use it. Do not put it back in a graphic.","img":"If either of these appears in a post, a Telegram pin, or a graphic, kill it. Any correction is cheap now and expensive after someone screenshots it."},
-
-{"n":3,"cat":"STOP saying this","hook":"Three more claims that were quietly false.","t":"FIXED ACROSS THE KIT - 11 PLACES\n\n1. \"Fees route to SDF automatically, written into the contract\"\n   FALSE. The contract routes to a WALLET. Getting it to SDF is a manual step\n   we do ourselves, because they do not take crypto.\n   This was in the SDF CALL SCRIPT. We would have said it to the charity.\n\n2. \"Routes to a registered 501(c)(3) at the contract level\"\n   FALSE. Same reason. Now reads \"a dedicated charity wallet, and nothing has\n   ever been withdrawn from it.\"\n\n3. \"The dev wallet points at the charity, not at us\"\n   UNVERIFIED. The dev wallet holds 3% of supply and dividends. It points\n   nowhere. Replaced with what we can actually show.\n\nThe honest version is always the shorter one. Say what the contract does, then say what we do by hand.","img":"Pattern to notice: every one of these overstated automation. When unsure, describe the manual step. It is more credible, not less."},
-
-{"n":4,"cat":"New and public","hook":"Three public pages. Know what each is for.","t":"WHAT IS LIVE\n\ntoomuch.dog\n  Cinematic. Opens on Pippo, full screen, with a timed reveal.\n  Headline is \"Too much.\" Hall of Fame is now a SWIPEABLE CARD STACK -\n  drag left or right like a dating app.\n  Primary button goes to SDF's own donation page, NOT to the token.\n\ntoomuch.dog/start\n  How to buy. Leads with ROBINHOOD WALLET because it supports the chain\n  natively and most of our real audience already has the app.\n  The four bots are demoted to \"other tools\".\n\ntoomuch.dog/archive\n  A map of rescue dogs. 26 pins, 22 with real photos.\n  Historical dogs plus SDF's roster. Free, no token on the page.\n  This is the thing dog communities can share without touching crypto.","img":"The archive is the one to lead with in dog spaces. It has no ticker on it anywhere, by design."},
-
-{"n":5,"cat":"The blocker","hook":"One missing thing blocks four others.","t":"THE CHARITY WALLET ADDRESS\n\nWe do not have it published. Because of that:\n\n  - the live balance on the site cannot be wired\n  - \"nothing has ever been withdrawn\" cannot be proven\n  - three kit claims stay softened\n  - the strongest thing we own is invisible\n\nThe site is built and waiting. The moment the address exists, the balance goes live and the whole proof story turns on.\n\nEVERYTHING ELSE we can do without it. This one we cannot.","img":"Ask Gojo. Until then, never imply a donation has happened."},
-
-{"n":6,"cat":"The audience","hook":"We have been aiming at the wrong people the whole time.","t":"IT IS $HOOD RETAIL, NOT CRYPTO TWITTER\n\nThe audit:\n  - all 28 replies on our pinned post were spam, soliciting business from us\n  - ~85-90% of a 53-follower sample were reply guys, raiders and promo sellers\n  - zero dog people in that sample\n  - 2,395 views produced 35 holders\n\nAnd on-chain: Robinhood Chain has 1.7% overlap with existing crypto users.\nTwelve times below the floor of any protocol measured. These are NEW people.\n68,340 wallets hold over $1,000 and almost none appear on other chains.\n\nSo: normies with a Robinhood Wallet. Not degens.\nThey want a story and a chart. We have the story.","img":"Practical effect: stop optimising for crypto X. It is the crypto services industry talking at us, not buyers."},
-
-{"n":7,"cat":"Voice","hook":"What the project sounds like now.","t":"THE LINE THAT WORKS\n\n\"Too loud. Too intense. Too much.\n That's the shelter note on a search dog.\n It's also what they said about you.\"\n\n2,395 views. Everything else we posted did 164-285.\n\nUSE IT. It is the hook, the headline, and the whole thesis in three lines.\n\nTHE ORDER THAT WORKS\n  1. HOOK   - the lore. Robinhood named three dogs. Bullish, shareable.\n  2. CLUB   - the cause. Makes the bag safe to post about publicly.\n  3. PROOF  - the wallet. Makes it survive being checked.\n\nWe had this backwards for weeks - leading with proof, which is unshareable.","img":"The lore converts once per person. The dogs are renewable. Lore opens the door, dogs are why they stay."},
-
-{"n":8,"cat":"Content","hook":"The dogs are the content engine. Use them.","t":"INFINITE FAN SERVICE\n\n293 teams trained since 1996. 104 active. 302 deployments.\nNew teams certify constantly - 15 passed in Feb 2026 alone.\n\nThe account should post DOGS. Forever. The coin is in the bio.\n\nCTA on every dog post: \"good boy\" / \"good girl\".\nTwo words, zero friction, nobody feels stupid saying it to a dog, and it\ngenerates the comment volume the algorithm reads as engagement.\n\nWe hold 22 real photos and 45 parsed SDF profiles ready to write up.","img":"One inductee a week, same day, same format. The number goes up. People come back to see who is next."},
-
-{"n":9,"cat":"Hard rules","hook":"The four that are not negotiable.","t":"DO NOT BREAK THESE\n\n1. NEVER post the ticker in a dog community.\n   Reddit, Facebook groups, Nextdoor, forums, Discord. The stories go in,\n   the ticker never does. It bans the account and burns the standing\n   permanently, and those communities talk to each other.\n\n2. NEVER state anything about Pippo's own origin.\n   We do not know if he was a rescue. He is the namesake, not a case study.\n   Safe: \"a scruffy terrier called Pippo\". Unsafe: anything about where he came from.\n\n3. NEVER imply a donation has happened.\n   It has not. $0. If we ever seed it personally, it gets labelled SEED,\n   separately from tax proceeds.\n\n4. NEVER let the charity wallet pay for anything but the charity.\n   Creator fees can pay hosting. The charity wallet cannot. Ever.","img":"Rule 2 is the one that catches people. The narrative pulls you toward calling Pippo a rescue. He is not documented as one."},
-
-{"n":10,"cat":"Where to look","hook":"The kit pages that matter for you two.","t":"START HERE\n\n/lanes        who owns what. five lanes, and the default action for a dead day.\n/community    the ladder, CTA design, and the 35 DMs. built for our actual size.\n/distribution every channel ranked. Facebook groups and search are the big misses.\n/warroom      31 channels, each with a STATUS. X reply sections are marked DEAD\n              on purpose so nobody proposes them again.\n/persuasion   admin only. the SDF call, objection handling, the boundary card.\n\nAlso in git: kit-src/CAMPAIGN-SPEC.md section 13 - the strategic doctrine.\nIf a tactic contradicts something in there, the tactic is wrong.","img":"The war room now records its own errors. When a verdict flips, the card says why, so nobody re-litigates it."},
-
-{"n":11,"cat":"Open questions","hook":"Things nobody has answered yet.","t":"UNRESOLVED\n\n1. \"Made with AI\" appears on three X posts, on real dogs' stories.\n   Needs a decision, not a shrug. Own it, use real photos, or go typographic.\n\n2. Buy-path completion is UNMEASURED. Of people who click buy, how many finish?\n   If it is 5%, every channel is worth 20x less than it looks.\n\n3. Graduation. 341.5M of 1B distributed. No chart until we graduate, and\n   normies evaluate everything by chart. That is structural, not a copy problem.\n\n4. No CPA on the constructive receipt question. Funds in a wallet we control\n   may be taxable income even if 100% is forwarded.\n\n5. Charitable solicitation registration - collecting for a charity we have no\n   documented relationship with carries real state-level exposure in the US.","img":"1 and 2 are cheap and ours to fix. 4 and 5 need professionals and should not be guessed at."},
-
-{"n":12,"cat":"If you do one thing","hook":"The highest-leverage move that needs nobody's permission.","t":"TELL THE SHELTERS\n\nEvery dog on the archive has a documented shelter of origin:\n\n  Stockton Animal Services      Dingo, days from euthanasia\n  Lancaster Animal Care Center  Chip, stray\n  City of Tracy Animal Services Luka, returned again and again\n  Humane Society Truckee-Tahoe  Greta, spotted on their own Facebook post\n  Humane Society Elmore County  Max, found with a pellet round in him\n  Rescue Ranch, Yreka           Chirp\n  Berrien County Animal Services Checkers, Draco\n\nMessage them. Not a campaign - twelve messages.\n\n\"You gave up a dog called Dingo. He searches rubble now. We put him on a map.\"\n\nA shelter that finds out it produced a search dog will post about it, to their\nown audience, in their own voice, with more credibility than we will ever have.\n\nNo gatekeeper. No karma. No wallet address needed.","img":"This is community entry with nothing to ask permission for. It is the only item on the list that is free, immediate, and unblocked."}
+ {
+  "n": 1,
+  "cat": "Read first",
+  "hook": "Silly and Pete - read these six cards, then the rest when you need them.",
+  "t": "WHY THIS PAGE EXISTS\n\nA lot changed in one session. Some of it changes what you are allowed to SAY, not just what the site looks like.\n\nThe fastest version:\n\n1. Two public claims were wrong and are now fixed. Do not repeat the old ones.\n2. The site was cut by 41% and rebuilt cinematic.\n3. There is a new public archive at /archive - a map of rescue dogs.\n4. The buy page /start now leads with Robinhood Wallet, not bots.\n5. Nothing is donated yet. $0. Do not imply otherwise.\n6. One thing blocks almost everything: the charity wallet address.",
+  "img": "If you only read one card, read 02. It is the one that can get us in trouble."
+ },
+ {
+  "n": 2,
+  "cat": "STOP saying this",
+  "hook": "The tokenomics changed twice. This is the current one.",
+  "t": "THE TOKENOMICS CHANGED. TWICE. THIS IS CURRENT.\n\nRELAUNCHED ON COINBARREL. New contract:\n0x36133083e939cfa883e2de9b1f26ba982cb2b63c\n\n3% trading tax:\n  2%  the dogs         <- two thirds of the tax\n  1%  buyback + burn   <- CoinBarrel\n  0%  holders          <- NO DIVIDENDS. gone entirely.\n  0%  the team\n\nDEAD - do not repeat any of these:\n  • half the tax pays holders\n  • dividends paid in ETH\n  • 50/50, or 50% holders\n  • 50/40/10\n  • EVERY TRADE SAVES A DOG\n\nThe old contract 0xc58b...7777 is superseded. Never link it.\nDev wallet is now 0xfA6C3630A04071a4B2A729f5ad9E02b8597F98E0 - still 3%, still disclosed.",
+  "img": "If any of the dead lines appear in a post, a pin or a graphic, kill it. We have now corrected this three times - each correction is cheap, a screenshot is not."
+ },
+ {
+  "n": 3,
+  "cat": "STOP saying this",
+  "hook": "Three more claims that were quietly false.",
+  "t": "FIXED ACROSS THE KIT - 11 PLACES\n\n1. \"Fees route to SDF automatically, written into the contract\"\n   FALSE. The contract routes to a WALLET. Getting it to SDF is a manual step\n   we do ourselves, because they do not take crypto.\n   This was in the SDF CALL SCRIPT. We would have said it to the charity.\n\n2. \"Routes to a registered 501(c)(3) at the contract level\"\n   FALSE. Same reason. Now reads \"a dedicated charity wallet, and nothing has\n   ever been withdrawn from it.\"\n\n3. \"The dev wallet points at the charity, not at us\"\n   UNVERIFIED. The dev wallet holds 3% of supply and dividends. It points\n   nowhere. Replaced with what we can actually show.\n\nThe honest version is always the shorter one. Say what the contract does, then say what we do by hand.",
+  "img": "Pattern to notice: every one of these overstated automation. When unsure, describe the manual step. It is more credible, not less."
+ },
+ {
+  "n": 4,
+  "cat": "New and public",
+  "hook": "Three public pages. Know what each is for.",
+  "t": "WHAT IS LIVE\n\ntoomuch.dog\n  Cinematic. Opens on Pippo, full screen, with a timed reveal.\n  Headline is \"Too much.\" Hall of Fame is now a SWIPEABLE CARD STACK -\n  drag left or right like a dating app.\n  Primary button goes to SDF's own donation page, NOT to the token.\n\ntoomuch.dog/start\n  How to buy. Leads with ROBINHOOD WALLET because it supports the chain\n  natively and most of our real audience already has the app.\n  The four bots are demoted to \"other tools\".\n\ntoomuch.dog/archive\n  A map of rescue dogs. 26 pins, 22 with real photos.\n  Historical dogs plus SDF's roster. Free, no token on the page.\n  This is the thing dog communities can share without touching crypto.",
+  "img": "The archive is the one to lead with in dog spaces. It has no ticker on it anywhere, by design."
+ },
+ {
+  "n": 5,
+  "cat": "The blocker",
+  "hook": "One missing thing blocks four others.",
+  "t": "THE CHARITY WALLET ADDRESS\n\nWe do not have it published. Because of that:\n\n  - the live balance on the site cannot be wired\n  - \"nothing has ever been withdrawn\" cannot be proven\n  - three kit claims stay softened\n  - the strongest thing we own is invisible\n\nThe site is built and waiting. The moment the address exists, the balance goes live and the whole proof story turns on.\n\nEVERYTHING ELSE we can do without it. This one we cannot.",
+  "img": "Ask Gojo. Until then, never imply a donation has happened."
+ },
+ {
+  "n": 6,
+  "cat": "The audience",
+  "hook": "We have been aiming at the wrong people the whole time.",
+  "t": "IT IS $HOOD RETAIL, NOT CRYPTO TWITTER\n\nThe audit:\n  - all 28 replies on our pinned post were spam, soliciting business from us\n  - ~85-90% of a 53-follower sample were reply guys, raiders and promo sellers\n  - zero dog people in that sample\n  - 2,395 views produced 35 holders\n\nAnd on-chain: Robinhood Chain has 1.7% overlap with existing crypto users.\nTwelve times below the floor of any protocol measured. These are NEW people.\n68,340 wallets hold over $1,000 and almost none appear on other chains.\n\nSo: normies with a Robinhood Wallet. Not degens.\nThey want a story and a chart. We have the story.",
+  "img": "Practical effect: stop optimising for crypto X. It is the crypto services industry talking at us, not buyers."
+ },
+ {
+  "n": 7,
+  "cat": "Voice",
+  "hook": "What the project sounds like now.",
+  "t": "THE LINE THAT WORKS\n\n\"Too loud. Too intense. Too much.\n That's the shelter note on a search dog.\n It's also what they said about you.\"\n\n2,395 views. Everything else we posted did 164-285.\n\nUSE IT. It is the hook, the headline, and the whole thesis in three lines.\n\nTHE ORDER THAT WORKS\n  1. HOOK   - the lore. Robinhood named three dogs. Bullish, shareable.\n  2. CLUB   - the cause. Makes the bag safe to post about publicly.\n  3. PROOF  - the wallet. Makes it survive being checked.\n\nWe had this backwards for weeks - leading with proof, which is unshareable.",
+  "img": "The lore converts once per person. The dogs are renewable. Lore opens the door, dogs are why they stay."
+ },
+ {
+  "n": 8,
+  "cat": "Content",
+  "hook": "The dogs are the content engine. Use them.",
+  "t": "INFINITE FAN SERVICE\n\n293 teams trained since 1996. 104 active. 302 deployments.\nNew teams certify constantly - 15 passed in Feb 2026 alone.\n\nThe account should post DOGS. Forever. The coin is in the bio.\n\nCTA on every dog post: \"good boy\" / \"good girl\".\nTwo words, zero friction, nobody feels stupid saying it to a dog, and it\ngenerates the comment volume the algorithm reads as engagement.\n\nWe hold 22 real photos and 45 parsed SDF profiles ready to write up.",
+  "img": "One inductee a week, same day, same format. The number goes up. People come back to see who is next."
+ },
+ {
+  "n": 9,
+  "cat": "Hard rules",
+  "hook": "The four that are not negotiable.",
+  "t": "DO NOT BREAK THESE\n\n1. NEVER post the ticker in a dog community.\n   Reddit, Facebook groups, Nextdoor, forums, Discord. The stories go in,\n   the ticker never does. It bans the account and burns the standing\n   permanently, and those communities talk to each other.\n\n2. NEVER state anything about Pippo's own origin.\n   We do not know if he was a rescue. He is the namesake, not a case study.\n   Safe: \"a scruffy terrier called Pippo\". Unsafe: anything about where he came from.\n\n3. NEVER imply a donation has happened.\n   It has not. $0. If we ever seed it personally, it gets labelled SEED,\n   separately from tax proceeds.\n\n4. NEVER let the charity wallet pay for anything but the charity.\n   Creator fees can pay hosting. The charity wallet cannot. Ever.",
+  "img": "Rule 2 is the one that catches people. The narrative pulls you toward calling Pippo a rescue. He is not documented as one."
+ },
+ {
+  "n": 10,
+  "cat": "Where to look",
+  "hook": "The kit pages that matter for you two.",
+  "t": "START HERE\n\n/lanes        who owns what. five lanes, and the default action for a dead day.\n/community    the ladder, CTA design, and the 35 DMs. built for our actual size.\n/distribution every channel ranked. Facebook groups and search are the big misses.\n/warroom      31 channels, each with a STATUS. X reply sections are marked DEAD\n              on purpose so nobody proposes them again.\n/persuasion   admin only. the SDF call, objection handling, the boundary card.\n\nAlso in git: kit-src/CAMPAIGN-SPEC.md section 13 - the strategic doctrine.\nIf a tactic contradicts something in there, the tactic is wrong.",
+  "img": "The war room now records its own errors. When a verdict flips, the card says why, so nobody re-litigates it."
+ },
+ {
+  "n": 11,
+  "cat": "Open questions",
+  "hook": "Things nobody has answered yet.",
+  "t": "UNRESOLVED\n\n1. \"Made with AI\" appears on three X posts, on real dogs' stories.\n   Needs a decision, not a shrug. Own it, use real photos, or go typographic.\n\n2. Buy-path completion is UNMEASURED. Of people who click buy, how many finish?\n   If it is 5%, every channel is worth 20x less than it looks.\n\n3. Graduation. 341.5M of 1B distributed. No chart until we graduate, and\n   normies evaluate everything by chart. That is structural, not a copy problem.\n\n4. No CPA on the constructive receipt question. Funds in a wallet we control\n   may be taxable income even if 100% is forwarded.\n\n5. Charitable solicitation registration - collecting for a charity we have no\n   documented relationship with carries real state-level exposure in the US.",
+  "img": "1 and 2 are cheap and ours to fix. 4 and 5 need professionals and should not be guessed at."
+ },
+ {
+  "n": 12,
+  "cat": "If you do one thing",
+  "hook": "The highest-leverage move that needs nobody's permission.",
+  "t": "TELL THE SHELTERS\n\nEvery dog on the archive has a documented shelter of origin:\n\n  Stockton Animal Services      Dingo, days from euthanasia\n  Lancaster Animal Care Center  Chip, stray\n  City of Tracy Animal Services Luka, returned again and again\n  Humane Society Truckee-Tahoe  Greta, spotted on their own Facebook post\n  Humane Society Elmore County  Max, found with a pellet round in him\n  Rescue Ranch, Yreka           Chirp\n  Berrien County Animal Services Checkers, Draco\n\nMessage them. Not a campaign - twelve messages.\n\n\"You gave up a dog called Dingo. He searches rubble now. We put him on a map.\"\n\nA shelter that finds out it produced a search dog will post about it, to their\nown audience, in their own voice, with more credibility than we will ever have.\n\nNo gatekeeper. No karma. No wallet address needed.",
+  "img": "This is community entry with nothing to ask permission for. It is the only item on the list that is free, immediate, and unblocked."
+ }
 ]
